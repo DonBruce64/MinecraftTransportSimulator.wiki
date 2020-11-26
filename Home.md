@@ -3,5 +3,17 @@ This wiki contains a full instruction set of how to create packs for MTS.  Each 
 
 Table of Contents:
 * Introduction (Things to Know)
-* Pack Formatting
-* _Add other categories here._
+* Pack Structure
+* Models
+* Animations
+* Lights
+* Vehicles
+* Parts
+* Instruments
+* Decors
+* Poles
+* Booklets
+* Custom Items
+* Skins
+* Item Textures/JSONs
+* Sounds
