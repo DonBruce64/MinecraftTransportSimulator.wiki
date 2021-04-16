@@ -16,7 +16,7 @@ These variables work on anything you create.
 
 In addition to the above variables, you may also specify a [[light name|Pack Making: Models: Lights#Names]] as a variable.  The format is lowercase like a regular variable.  In this case, the variable returns 0 when the light is off, and 1 when the light is on.  This is irrespective of the light's [[blink rate|Pack Making: Models: Lights#Blink Rates]], so keep this in mind.
 
-#Vehicle Variables
+# Vehicle Variables
 These variables are available only on vehicles.
 * acceleration – The change in velocity of the vehicle.
 * aileron – The current aileron angle, in degrees.
@@ -71,6 +71,7 @@ These variables are available only on vehicles.
 * yaw – The yaw of the vehicle, in degrees.
 You can also specify any created [[doors|Pack Making: JSON: Doors]] as variables.  The value for the door will be 0 if the door is closed, and 1 if the door is open.  You can use this in conjunction with duration/delay code to get smooth animations and finer details should you wish.
 
+# Part Variables
 These variables are used on parts.  The part to use them on must be specified as defined according to the [[Variable Hierarchy|Pack Making: JSON: Animations#Variable Hierarchy]].  Each variable is prefixed by the part type that uses it.
 ## All Parts
 * part_present – 1 if the part specified is present, 0 if not.
@@ -141,4 +142,23 @@ Propellers:
 * seat_rider_yaw – Current yaw of the rider of this seat relative to the vehicle, in degrees. This allows things like cameras that aren’t tied to a gun, or moving spotlights.
 * seat_rider_pitch – Like above, but for pitch.
 
-##
+# Block Variables
+These variables are used on blocks like decor and poles.  Each variable is specific to a specific block type, as listed below.
+
+## All Blocks
+* redstone_active – 1 if any redstone is being provided to this decor, 0 if none is.
+* redstone_level – The actual redstone signal strength being provided to this decor.
+## Poles
+* slab_present_up – 1 if a top-slab block is above this block, 0 otherwise.
+* slab_present_down – 1 if a bottom-slab block is below this block, 0 otherwise.
+The following variables are <axis>-based, and can have the following suffixes: up, down, north, south, east, west, northeast, northwest, southeast, southwest.
+* neighbor_present_<axis> – 1 if a block is present at this axis relative to the block.
+* solid_present_<axis> – 1 if a block with a solid face is present at this axis relative to the block.  Note that the entire block may not be solid; this is only for the face.  Sideways stairs are one such block that may return 1 here sometimes depending on orientation.
+## Fuel Pumps
+* fuelpump_active – 1 if pump is connected to a vehicle, 0 if not.
+* fuelpump_stored – The current amount of fuel stored in the fuel pump, in mb.
+* fuelpump_dispensed – The amount of fuel dispensed from the fuel pump, in mb.
+## Radios
+* radio_active – 1 if radio is playing, 0 if not.
+* radio_volume – The volume of the radio, from 0 to 10.  No, it does not go to 11.
+* radio_preset – The currently-selected preset.  Or -1 if no preset is selected.
