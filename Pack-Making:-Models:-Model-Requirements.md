@@ -20,7 +20,7 @@ For block-based models like decor and signs, the model will be centered at 0,0,0
 
 # Special Functions
 There are some things that can be done with models that is beyond the normal rendering of a texture on a model and require you to modify your model in special ways.  These are:
-* [[Making parts of your model animate.|Pack Making: JSON: Animations]]
+* [[Making parts of your model animate.|Pack Making: JSON: Animated Objects]]
 * [[Making parts of your model support translucency.|Pack Making: Models: Translucency]]
 * [[Adding dynamic treads to your model.|Pack Making: Models: Treads]]
 * [[Lighting up parts of your model.|Pack Making: Models: Lights]]
