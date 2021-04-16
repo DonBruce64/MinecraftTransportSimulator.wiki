@@ -7,6 +7,7 @@ If you're a new pack creator, head on over to the [[introduction|Pack Making: Ge
 * [Pack Conventions](https://www.dropbox.com/s/hg3mw86d4r340dv/MTS%20Part%20Pack%20Conventions.pdf?dl=1)
 * [Conventions](https://www.dropbox.com/s/hg3mw86d4r340dv/MTS%20Part%20Pack%20Conventions.pdf?dl=1)
 * [Official Content Pack](https://github.com/DonBruce64/MTSOfficialPack) useful as a JSON reference.
+* [FMT](https://fexcraft.net/app/fmt) A good modeling program that's currently in support with a dev who is active with MTS.
 
 # Starting Info:
 * [[Introduction|Pack Making: General: Introduction]]
