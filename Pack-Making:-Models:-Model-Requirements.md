@@ -21,6 +21,7 @@ For block-based models like decor and signs, the model will be centered at 0,0,0
 # Special Functions
 There are some things that can be done with models that is beyond the normal rendering of a texture on a model.  These are:
 * [[Making parts of your model animate.|Pack Making: Models: Animations]]
+* [[Adding dynamic treads to your model.|Pack Making: Models: Treads]]
 * [[Lighting up parts of your texture.|Pack Making: Models: Lights]]
 * [[Adding windows that can have their visibility toggled.|Pack Making: Models: Windows]]
 * [[Making parts of your model able to pull textures from online sources.|Pack Making: Models: Online Textures]]
