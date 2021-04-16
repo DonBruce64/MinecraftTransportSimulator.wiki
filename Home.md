@@ -1,7 +1,12 @@
 # Welcome to the MTS (IV) wiki!
 If you're here for mod information, that's in the in-game manual.  This wiki currently only contains information on how to make packs.  (Though if you want to contribute to one for the mod, it wouldn't be opposed!)
 
-If you're a new pack creator, head on over to the introduction.  If you're an old hand, see the menu below or the sidebar to the right.
+If you're a new pack creator, head on over to the [[introduction|Pack Making: General: Introduction]] section first.  If you're an old hand, see the menus below or the sidebar to the right.
+
+#Useful Links
+* [Pack Conventions](https://www.dropbox.com/s/hg3mw86d4r340dv/MTS%20Part%20Pack%20Conventions.pdf?dl=1)
+* [Conventions](https://www.dropbox.com/s/hg3mw86d4r340dv/MTS%20Part%20Pack%20Conventions.pdf?dl=1)
+* [Official Content Pack](https://github.com/DonBruce64/MTSOfficialPack) useful as a JSON reference.
 
 # Starting Info:
 * [[Introduction|Pack Making: General: Introduction]]
