@@ -11,6 +11,7 @@ Vehicles inherit the following core JSON sections:
 * [[doors|Pack Making: JSON: Doors]]
 * [[effects|Pack Making: JSON: Potion Effects]]
 * [[connections|Pack Making: JSON: Connections]]
+* [[rendering|Pack Making: JSON: Rendering]]
 
 # Motorized
 This section is for all vehicles and defines things like fuel capacity and where to put instruments and controls.
