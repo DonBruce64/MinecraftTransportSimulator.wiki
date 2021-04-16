@@ -4,10 +4,9 @@ If you're here for mod information, that's in the in-game manual.  This wiki cur
 If you're a new pack creator, head on over to the [[introduction|Pack Making: General: Introduction]] section first.  If you're an old hand, see the menus below or the sidebar to the right.
 
 #Useful Links
-* [Pack Conventions](https://www.dropbox.com/s/hg3mw86d4r340dv/MTS%20Part%20Pack%20Conventions.pdf?dl=1)
-* [Conventions](https://www.dropbox.com/s/hg3mw86d4r340dv/MTS%20Part%20Pack%20Conventions.pdf?dl=1)
-* [Official Content Pack](https://github.com/DonBruce64/MTSOfficialPack) useful as a JSON reference.
-* [FMT](https://fexcraft.net/app/fmt) A good modeling program that's currently in support with a dev who is active with MTS.
+* [Conventions](https://www.dropbox.com/s/hg3mw86d4r340dv/MTS%20Part%20Pack%20Conventions.pdf?dl=1): Current community pack conventions.
+* [Official Content Pack](https://github.com/DonBruce64/MTSOfficialPack): Useful as a JSON reference.
+* [FMT](https://fexcraft.net/app/fmt): A good modeling program that's currently in support with a dev who is active with MTS.
 
 # Starting Info:
 * [[Introduction|Pack Making: General: Introduction]]
