@@ -8,6 +8,7 @@ Parts inherit the following core JSON sections:
 * [[parts|Pack Making: JSON: Part Slots]]
 * [[collision|Pack Making: JSON: Collision]]
 * [[doors|Pack Making: JSON: Doors]]
+* [[effects|Pack Making: JSON: Potion Effects]]
 * [[connections|Pack Making: JSON: Connections]]
 * [[rendering|Pack Making: JSON: Rendering]]
 
