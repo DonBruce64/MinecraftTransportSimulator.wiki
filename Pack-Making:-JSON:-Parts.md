@@ -4,6 +4,7 @@ Note that for every part, their JSON parameters and their prefix must match.  So
 
 # Inherited JSON
 Parts inherit the following core JSON sections:
+* [[general|Pack Making: JSON: General]]
 * [[definitions|Pack Making: JSON: Definitions]]
 * [[parts|Pack Making: JSON: Part Slots]]
 * [[collision|Pack Making: JSON: Collision]]
