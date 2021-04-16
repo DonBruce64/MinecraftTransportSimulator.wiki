@@ -24,4 +24,5 @@ There are some things that can be done with models that is beyond the normal ren
 * [[Lighting up parts of your texture.|Pack Making: Lights]]
 * [[Adding windows that can have their visibility toggled.|Pack Making: Models: Windows]]
 * [[Making parts of your model able to pull textures from online sources.|Pack Making: Models: Online Textures]]
+
 All of these will require your model to be set up appropriately to make use of them, so if you plan on doing so ensure you have read the section and understand what is required.
