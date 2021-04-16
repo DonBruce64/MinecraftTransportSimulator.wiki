@@ -1,0 +1,14 @@
+Text objects are used to render text on models.  This can be used for license plates on cars, tail numbers on planes, status information on fuel pumps, etc.  Every entry in the `text` section is a text object, and therefore you can have multiple objects for different things.  For example, you may want to make a bus with light-up route signs with multiple characters, but also with two license plates that are limited to 7 characters.  Text objects have the following parameters:
+* pos – An entry of x, y, and z coordinates that define the center point of where the text should render.  Text may be left or right aligned by specifying the proper parameter.  
+* rot – An entry of x, y, and z rotations that tell MTS how to rotate this text.  By default all text faces +z, on the model.
+* scale – The scale of the text.  1.0 will render text about ½ block high, as 1 text character pixel equates to one block texture pixel, and text is 8-pixels high.
+* fieldName – The name for this text field.  If two text fields share a name, then they both will be combined in the text GUI into one entry, and changing the text in the GUI will affect both of them.  Useful for license plates and route signs.
+* defaultText – The default text to display.  This is what the field will have when the model is first placed down, and will persist until a player changes it.  Required, but may be blank.
+* maxLength – The max number of characters this entry can have.
+* color – A hexadecimal color code.  This tells MTS what color this text should be.
+* attachedTo – If set, this text will be assumed to be part of the specified Animated Model Object, and will offset itself to always be in the same position relative to the object.  Useful for text on doors, trunks, or anything else that moves.
+* lightsUp – If true, then this text will light up when the model is lit up.
+* renderPosition – The mode for this text to render.  Position 0 is centered text, with the text anchored at the top-center, position 1 is left-aligned, where pos is the top-left point of the text.  Mode 2 is right-aligned, where pos is the top-right point.
+* colorInherited – If true, then this text will get its color from the definition section's secondColor parameter, if one exists.
+* autoScale – If true, this text will be auto-scaled to fit inside the wrapWidth rather than actually wrapping to another line.  Has no effect unless you specify a wrapWidth!
+* wrapWidth – If this is set, the rendered text will automatically wrap once it hits this many pixels in width.  Note that scaled text will still wrap based on the non-scaled pixel width, so adjust your wrapWidth accordingly if you're scaling text.
