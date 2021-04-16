@@ -1,0 +1,144 @@
+Below is a listing of all animation variables currently supported in MTS:
+
+# Global Variables
+These variables work on anything you create.
+* rain_strength – This variable is 0 normally, but will become 1 if raining, and 2 when thundering.  Note that this variable will return 0 if it's raining in the world, but no rain is falling at the position where this variable is checked.  Example: inside a cave.
+* rain_sin – Like rain, but a sin variable that cycles between a value of 0 and 1 when raining at a frequency of 1 second.  If it's thundering, this frequency reduces to ½ second.
+* rain_cos – Like rain_sin, except the cosine value.
+* light_sunlight – The amount of sunlight at the position of this model.  0 is no sunlight, 1 is full sun.
+* light_total – The amount of light at the position of this model.  This includes both sunlight and block-based light.  0 is no light, 1 is full light.
+* tick – A running clock representing the number of ticks that have elapsed in the world. Useful for things that need to spin or move at a constant rate.
+* tick_sin – Returns a value between -1 and 1 based on the sine of the current tick.
+* tick_cos – Like tick_sin, except the cosine value.
+* time – The current time in the world.  This is the same number as you'd get/set via commands.
+* ground_distance – How far down the ground is from the object this variable is on.
+* cycle_XXX_YYY – This variable cycles between 0 and 1 at the interval specified.  It is unique, in that it has different formatting than most.  The formatting consists of two different numbers: XXX and YYY.  The first number, XXX, defines how long the cycle should run before repeating.  The second number, YYY, defines how many ticks to wait in the cycle before setting the variable to 1.  As an example, a variable named cycle_40_10 would result in a variable that would be off for 10 ticks, then on for 30 ticks, for a total of a 40-tick cycle time.
+
+In addition to the above variables, you may also specify a [[light name|Pack Making: Models: Lights#Names]] as a variable.  The format is lowercase like a regular variable.  In this case, the variable returns 0 when the light is off, and 1 when the light is on.  This is irrespective of the light's [[blink rate|Pack Making: Models: Lights#Blink Rates]], so keep this in mind.
+
+#Vehicle Variables
+These variables are available only on vehicles.
+* acceleration – The change in velocity of the vehicle.
+* aileron – The current aileron angle, in degrees.
+* altitude – How high this vehicle is, in blocks.  Affected by the config setting seaLvlOffset, which will reduce this value so 0 is at sea level.
+* beacon_bearing_setpoint – The bearing of the selected beacon, in degrees.
+* beacon_bearing_delta– The delta between the aircraft’s bearing, and the beacon’s bearing, in degrees.
+* beacon_direction – The angle to the selected beacon, in degrees.
+* beacon_glideslope_setpoint – The glideslope of the selected beacon.
+* beacon_glideslope_actual – The glideslope of the vehicle, to the selected beacon.
+* beacon_glideslope_delta – The difference between the selected beacon glideslope, and the vehicle’s actual glideslope.
+* brake – The brake of the vehicle.  0 is no brake, 1 is full brake.
+* door – This variable toggles states only if the vehicle's parking brake is on and the vehicle isn't locked.  If so, it has a value of 1.  Otherwise 0.
+* electric_power – The current level of electric power in the vehicle. Vehicles start with 12V, but can go up to 14V when running, or 0V when dead.
+* electric_usage – The usage of electricity, in V per second.
+* elevator – The current elevator angle, in degrees.
+* flaps_actual – The actual flap angle, in degrees.
+* flaps_setpoint – The current flap setpoint, in degrees.
+* flaps_moving – 1 if the flaps are moving to their set-point.  0 if the flaps are at their setpoint.
+* fuel – The fuel currently in the vehicle. 0 is no fuel, 1 is fully-fueled.
+* fueling – 1 if the vehicle is being fueled by a fuel pump, 0 otherwise.
+* gear_setpoint – The current command to the landing gear.  0 is down, 1 is up.
+* gear_moving – 1 if the gear is moving from up to down.  0 if it's stationary (in either the up or down position).
+* heading – Similar to yaw, but formatted to be a value between 1 and 360, increasing in the clockwise direction, like real-world headings. Use this for text objects representing vehicle heading. Note that by default, 360 represents South to be in line with the Minecraft “0” heading you see in the F3 screen. To change to the real-world North = 360 system, set north360 to “true” in the config.
+* hookup – 0 if this vehicle is not attached as a trailer, 1 if it is hooked up as a trailer.
+* hookup_pitch – The pitch angle between the vehicle towing this trailer and the trailer, or 0 if the vehicle isn't being towed.
+* hookup_roll – The roll angle between the vehicle towing this trailer and the trailer, or 0 if the vehicle isn't being towed.
+* hookup_yaw – The yaw angle between the vehicle towing this trailer and the trailer, or 0 if the vehicle isn't being towed.
+* horn – The horn status.  0 is off, 1 is on.
+* lift_reserve – How much lift this vehicle has.  A unit-less number with stall occurring at a value of about -17 when no flaps are deployed.  A value of 0 indicates that the plane has no lift either positive or negative.  This is not the same as a stall.  In level flight this value will be positive as the plane is generating lift.
+* locked – The locked (key) status.  0 if un-locked, 1 if locked.
+* missile_incoming – Returns 1 if a missile is tracking your vehicle, or 0 otherwise. Useful for making a missile warning system
+* missile_#_direction – Returns the direction of an incoming missile relative to the direction the vehicle is pointing, in degrees. 0 is straight forward, and it increases counter-clockwise. The number allows displaying the direction to multiple missiles. The numbers are ordered by how close they are to the vehicle. missile_1 is the closest missile, missile_2 is the next closest, etc.
+* missile_#_distance – Like above, but for distance to the missile, in blocks. Using missile distance and direction together allow making a radar-style display that shows multiple missiles’ distance and direction relative to the vehicle.
+* p_brake – The status of the parking brake.  0 is off, 1 is on.
+* pitch – The pitch of the vehicle, in degrees.
+* roll – The roll of the vehicle, in degrees.
+* reverser – 0 normally, and 1 when reverse thrust is activated.
+* rudder – The current rudder angle, in degrees.  Invert for steering wheels.
+* slip – The amount of slip the aircraft is experiencing.  A unit-less value that normally bounces between the limits of -1 and 1.
+* speed – The speed of the vehicle, in blocks/second.  Will return a positive value, even if the vehicle is going backwards.
+* throttle – The throttle of the vehicle.  0 is no throttle, 1 is full throttle.
+* trailer – The trailer status.  0 is no trailer is attached, 1 is if a trailer is attached.
+* trailer_pitch – The pitch angle between this vehicle and the trailer it is towing, or 0 if it is not towing a trailer.
+* trailer_roll – The roll angle between this vehicle and the trailer it is towing, or 0 if it is not towing a trailer.
+* trailer_yaw – The yaw angle between this vehicle and the trailer it is towing, or 0 if it is not towing a trailer.
+* trim_aileron – The current aileron trim, in degrees.
+* trim_elevator – The current elevator trim, in degrees.
+* trim_rudder – The current rudder trim, in degrees.
+* turn_coordinator – The current change in roll and yaw.  Unit-less.
+* turn_indicator – Like the above, but in this case it's only the current change in yaw.
+* vertical_speed – The vertical speed of the vehicle.  Either positive or negative depending on vehicle motionY.
+* yaw – The yaw of the vehicle, in degrees.
+You can also specify any created [[doors|Pack Making: JSON: Doors]] as variables.  The value for the door will be 0 if the door is closed, and 1 if the door is open.  You can use this in conjunction with duration/delay code to get smooth animations and finer details should you wish.
+
+These variables are used on parts.  The part to use them on must be specified as defined according to the [[Variable Hierarchy|Pack Making: JSON: Animations#Variable Hierarchy]].  Each variable is prefixed by the part type that uses it.
+## All Parts
+* part_present – 1 if the part specified is present, 0 if not.
+## Engines
+* engine_rotation – The current engine rotation, in degrees.  This is a constantly-increasing number that matches the engine RPM designed for things that need to rotate with the engine speed, such as fans and output shafts.
+* engine_sin - Returns a value between -1 and 1 based on the sine of the current engine  angle.  Useful for reciprocating parts that move back and forth.
+* engine_cos – Like engine_sin, except the cosine value.
+* engine_driveshaft_rotation – Like engine_rotation, but in this case it takes gearing into account, should the engine have gears, and the axleRatio of cars if the engine is on a car.  Useful for driveshafts and things that don't turn at the raw engine RPM.
+* engine_driveshaft_sin – Returns a value between -1 and 1 based on the sine of the current driveshaft angle.  Useful for reciprocating parts that move back and forth.
+* engine_driveshaft_cos – Like driveshaft_sin, except the cosine value.
+* engine_rpm – The current RPM of the engine.  Note that if this value is above 15000 MTS will divide it by 10.  This allows for gauges to work on wider ranges of RPM.
+* engine_rpm_max – The max RPM of the engine.  Note that if this value is above 15000 MTS will divide it by 10.  This allows for gauges to work on wider ranges of RPM.
+* engine_rpm_safe – The max safe RPM of the engine.  Note that if this value is above 15000 MTS will divide it by 10.  This allows for gauges to work on wider ranges of RPM.
+* engine_rpm_percent – The current RPM divided by the max RPM of the engine. This value should be between 0 and 1.
+* engine_rpm_percent_safe – Like above, but divided by the max safe RPM of the engine. This allows showing unsafe RPM percentages as those greater than 100%. This value should be roughly between 0 and 1.1.
+* engine_fuel_flow – The fuel flow to the engine, in buckets/minute.
+* engine_temp – The engine temperature, in Celsius.  30C /86F is the cold start temp, under which revving an engine fast will cause damage.  115.5C/240F is the overheat temp #1 at which point engine damage starts to occur and smoke starts forming.  121.1C/250F is the point at which larger smoke appears and engine damage becomes more rapid. At 132C/270F engines experiences critical failure and blow up.
+* engine_pressure – The current pressure, in PSI of the engine.  For combustion engines, this is the oil pressure, with values before 40PSI causing damage.  For steam engines, this is the boiler pressure.
+* engine_gear – The current gear of the engine.  Valid only for engines that have gears (not aircraft).  Will be 0 if the vehicle is in neutral, and -1 if the vehicle is in reverse.
+* engine_gearshift – Is always 0 degrees when in neutral gear.  Is -5 degrees when in reverse for manuals, -15 for automatics.  For automatics, is +15 degrees when in forwards gear.  For manuals, increments 5 degrees for every gear.  e.g., gear 4 is 20 degrees.
+* engine_gearshift_hvertical – Used to rotate the gearshift forwards and backwards for H-pattern shifters.  Ranges from -15 to 15 depending on the selected gear and number of gears in the transmission.  Is 0 degrees when in neutral gear.
+* engine_gearshift_hhorizontal – Used to rotate the gearshift left and right for H-pattern shifters.  If an engine with only two gears (R, N, 1) is present, this will always be 0.  Otherwise, 5 degrees will be put between all columns, except when there's only 3 or 4 gears, in which case it will be 10.  So for a 5-speed this will range from -5 to 5, with a stop at 0 for gears 3 and 4.  Is 0 degrees when in neutral gear.
+* engine_clutch_upshift – This variable is normally 0, but goes to 1 whenever the engine is shifted up.  It stays at this value for the duration of clutchTime as specified in the engine.  If clutchTime is 0, then this variable will always return 0.
+* engine_clutch_downshift – Like engine_clutch_upshift, but for downshifting.
+* engine_magneto – Current magneto state.  0 if off 1 if on.  For engines without their own magneto button, this will return 1 when the key is in the ON position.
+* engine_starter – Current starter state.  0 if off 1 if on.
+* engine_running – 1 if the engine is running, 0 if it is not.
+* engine_jumper_cable – 1 if the engine is connected to another engine via a jumper cable.  0 if it's not.
+* engine_hours – The number of hours accumulated on the engine.
+## Guns
+* gun_inhand – 1 if the gun is a hand-held variant and is currently in the hands of a user.  Useful for activating cameras that should only be available in hand-held mode.
+* gun_active – 1 if the gun is active (selected), 0 it it's not.  Note that guns without controllers cannot be active as there's nobody controlling them.
+* gun_firing – 1 if the gun is firing bullets, 0 it it's not.  Note that a gun will still be marked as firing even if there are no bullets to fire, as it's trying to fire bullets. 
+* gun_fired – 1 on the tick the gun fires a bullet, 0 otherwise.  Useful for triggering sounds when a bullet is fired.
+* gun_pitch – Current gun pitch, in degrees.
+* gun_yaw – Current gun yaw, in degrees.
+* gun_pitching – 1 if the gun is changing pitch, 0 if it's not.
+* gun_yawing – 1 if the gun is changing yaw, 0 if it's not.
+* gun_cooldown – Current gun cooldown value.  A value of 1 indicates the gun has just fired a shot, a value of 0 indicates it could fire a shot this tick.
+* gun_windup_time – Current gun windup time value.  This goes from 0 to the gun’s set windup time as the gun winds up.
+* gun_windup_rotation – Rotational value for windup.  This value is incremented by the current gun_windup_time every tick.  For example, a gun with a windupTime of 20 will have this variable increment by 20 each tick when fully wound-up.  Useful for animating the rotating barrel of wound-up guns.
+* gun_windup_complete – 1 if the gun’s windup is complete, 0 if not.  Note that this does not mean the gun will fire, such as if it’s out of bullets.
+* gun_muzzle_#_firing – Current gun cooldown value from above, but only returns this value if the bullet was fired from muzzlePosition ‘#’, where the first position in the muzzlePositions list is muzzle 1. This allows animating things like recoil and muzzle flashes on a multi-barreled gun. Only works if using the muzzle positions described in 8.6.0.
+* gun_reload – Current gun reload value.  A value of 1 indicates the gun has just started reloading, a value of 0 indicates it is not doing any reloading and can be fired.
+* gun_ammo_count – Current gun ammo count.  Note that this does NOT take ammo stored in crates in the vehicle that this gun could pull from into account.  This is only the gun's internal ammo count.
+* gun_ammo_percent – Like above, but instead a value from 0-1 representing the current ammo versus the capacity.
+
+## Interactables
+* interactable_count – The count of items in this interactable's inventory.  If the interactable does not have an inventory, or is a tank, then 0 is returned.
+* interactable_percent – The percentage of slots occupied in this interactable's inventory, or the percentage the tank is full.  Note that this does not check how full the stacks are in the inventory, only if they are present.  Therefore, a value of 1 is returned for an inventory that contains 7 stacks of dirt with only one dirt per stack.
+* interactable_capacity – The inventory units for this inventory.
+Propellers:
+* propeller_pitch_deg – Current propeller pitch, in degrees.
+* propeller_pitch_in – Current propeller pitch, in inches.
+* propeller_pitch_percent – Current propeller pitch.  Ranges from 0 to no pitch to 1 for max pitch.  Will return a negative value for negative pitch if reverse thrust is activated.
+* propeller_rotation – The current rotation of the propeller, in degrees.  This takes the engine gearing into account so it may not match the engine RPM.
+
+## Ground Devices
+* ground_rotation – Current rotation, in degrees.  0 for not-wheels.
+* ground_onground – 1 if the ground device is on the ground, 0 if in the air.
+* ground_inliquid – 1 if the ground device is in liquid, 0 if not.
+* ground_isflat – 1 if the ground device is flat, 0 if not.
+* ground_striking – 1 if the ground device has just struck a block.  More formally, this happens when the ground device changes RPM suddenly, like when an airplane lands and the wheels start turning.  Only valid for ground devices flagged as isWheel.
+* ground_skidding – 1 if the ground device is turning, but slipping on the block below it.  Used for skidding animations for burnouts.
+
+## Seats
+* seat_occupied – 1 if the seat has a rider, 0 if it doesn’t.
+* seat_rider_yaw – Current yaw of the rider of this seat relative to the vehicle, in degrees. This allows things like cameras that aren’t tied to a gun, or moving spotlights.
+* seat_rider_pitch – Like above, but for pitch.
+
+##
