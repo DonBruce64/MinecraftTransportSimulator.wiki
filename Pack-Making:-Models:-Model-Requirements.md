@@ -19,10 +19,10 @@ For parts, centering is defined via the communal pack conventions located [here]
 For block-based models like decor and signs, the model will be centered at 0,0,0, with that point being the center-ground of the model.  So for a model of 1 block in size, you'd extend -0.5->0.5 in the X and Z directions, and 1.0 in the Y-direction.  This is done to ensure proper rotation of the model when placed, which is not possible with normal MC-based centering on the edge of blocks.
 
 # Special Functions
-There are some things that can be done with models that is beyond the normal rendering of a texture on a model.  These are:
-* [[Making parts of your model animate.|Pack Making: Models: Animations]]
+There are some things that can be done with models that is beyond the normal rendering of a texture on a model and require you to modify your model in special ways.  These are:
+* [[Making parts of your model animate.|Pack Making: JSON: Animations]]
 * [[Adding dynamic treads to your model.|Pack Making: Models: Treads]]
-* [[Lighting up parts of your texture.|Pack Making: Models: Lights]]
+* [[Lighting up parts of your model.|Pack Making: Models: Lights]]
 * [[Adding windows that can have their visibility toggled.|Pack Making: Models: Windows]]
 * [[Making parts of your model able to pull textures from online sources.|Pack Making: Models: Online Textures]]
 
