@@ -6,7 +6,7 @@ The `animatedObjects` JSON section is located in the `rendering` section of JSON
 * applyAfter – If set, this object's animations will be applied directly after the listed object.  This allows for complex animations, and saves on duplicate JSON where you want to “attach” one object to another and have them move together.  Note that this does NOT work with animations applied to things other than model objects, such as part movement.
 * animations – A listing of one or more animations.
 
-## Animation JSON Parameters 
+## Animations 
 * animationType – The type of animation this definition will perform.  Valid types are `rotation`, `translation`, `scaling`, `visibility`, `inhibitor`, and `activator`. Inhibitors and activators are somewhat unique in that they doesn’t actually cause an animation. Rather, an inhibitor prevents any animations that come after it if the criteria (clamps) are met, and an activator negates the effects of a previous inhibitor if its criteria are met. Combined, these allow for complex logic.
 * variable – The [[variable|Pack Making: JSON: Animation Variables]] to use in animation.  Note that this variable must follow the [Animation Hierarchy](#animation-hierarchy)
 * centerPoint – The x, y, z position that this animation should be performed at.  If this is `rotation` animationType, it is the rotation point.  If this is a `scaling` animation, this center point at which to scale the object.  For any other type, this may be omitted as it is not used.
