@@ -3,11 +3,11 @@ Sometimes, you just want to have something shiny to place in the world that can'
 # Inherited JSON
 Decors inherit the following core JSON sections:
 * [[general|Pack Making: JSON: General]]
-* [[definitions|Pack Making: JSON: Definitions]
+* [[definitions|Pack Making: JSON: Definitions]]
 * [[rendering|Pack Making: JSON: Rendering]]
 
 # Decor
-The decor section has the following parameters:
+The `decor` section has the following parameters:
 * type – This parameter is optional.  If included, the decor will be created with specific functionality.  The following special types are currently supported:
 > * beacon – Will make the decor have beacon functionality.
 > * signal_controller – Will make the decor have signal controller functionality.
