@@ -8,6 +8,7 @@ If you're a new pack creator, head on over to the introduction.  If you're an ol
 * [[Master File|Pack Making: General: Master File]]
 * [[File Structure|Pack Making: General: File Structure]]
 * [[Items|Pack Making: General: Item Textures and JSONs]]
+* [[Conventions|Pack Making: General: Conventions]]
 
 # Models
 * [[Models|Pack Making: Models: Model Requirements]]
