@@ -101,7 +101,7 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 * resetPosition – If true, this gun will return to its default yaw and pitch if it not active. This is useful for anyone who likes to keep their large assortment of weapons nice and tidy.
 * defaultPitch – Used when resetPosition is true. Defaults to 0 if not set.
 * defaultYaw – Used when resetPosition is true. Defaults to 0 if not set.
-* particleObjects – A list of [[particleObjects|Pack Making: JSON: Particles]].  If present in a gun JSON, these particles will be spawned as a bullet is fired. This allows things like gun smoke.
+* particleObjects – A list of [[particles|Pack Making: JSON: Particles]].  If present in a gun JSON, these particles will be spawned as a bullet is fired. This allows things like gun smoke.
 * handHeld – If set and true, then this gun part will be able to be held and fired from the player's hand.  All animations, and lighting applies here, so keep this in mind. If this is set, then handHeldNormalOffset and handHeldAimingOffset MUST be included!  Note that custom cameras will work when hand-held, but they will not be activated via the standard F5 cycling.  Instead, they will be activated when the player sneaks.  This is intended to allow for scopes and the like.
 * handHeldNormalOffset – The offset where this gun will be when held normally by the player.  An offset of 0,0,0 will render the gun in the center of the player's right shoulder rotation point.  For reference, this is 0.3125 blocks to the right, and 1.375 blocks from the bottom-center of the player's feet.
 * handHeldAimingOffset – Like the normal offset, but this applies when the player starts sneaking/aiming.
