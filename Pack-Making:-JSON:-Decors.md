@@ -3,7 +3,8 @@ Sometimes, you just want to have something shiny to place in the world that can'
 # Inherited JSON
 Decors inherit the following core JSON sections:
 * [[general|Pack Making: JSON: General]]
-* [[definitions|Pack Making: JSON: Definitions]]
+* [[definitions|Pack Making: JSON: Definitions]
+* [[rendering|Pack Making: JSON: Rendering]]
 
 # Decor
 The decor section has the following parameters:
