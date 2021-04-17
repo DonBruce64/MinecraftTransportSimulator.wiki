@@ -13,6 +13,7 @@ The `item` section is common to all items, and has the following parameters:
 * type – This parameter is optional.  If included, the item will be created with specific functionality.  The following special types are currently supported:
 > * booklet – Creates a booklet, which is a book-like item.
 > * food – Creates an item that can be eaten.
+> * weapon – Creates an item that can be used as a weapon.
 > * scanner – Creates an item that functions like a parts scanner.
 > * wrench – Creates an item that functions like a wrench.
 > * paint_gun – Creates an item that functions like a paint gun.
@@ -46,3 +47,8 @@ This section is only present on food items.  It has the following parameters:
 * saturationAmount – How much saturation this food has.  May be a decimal.
 * saturationAmount – How much saturation this food has.  May be a decimal.
 * effects – A optional list of [[effects|Pack Making: JSON: Potion Effects]].
+
+# Weapon
+This section is only present on weapons.  It has the following parameters:
+* attackDamage – How much damage this weapon will inflict when it hits an entity.
+* attackCooldown – How long, in ticks, between each strike of this weapon.
