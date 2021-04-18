@@ -75,6 +75,7 @@ You can also specify any created [[doors|Pack Making: JSON: Doors]] as variables
 These variables are used on parts.  The part to use them on must be specified as defined according to the [[Variable Hierarchy|Pack Making: JSON: Animations#Variable Hierarchy]].  Each variable is prefixed by the part type that uses it.
 ## All Parts
 * part_present – 1 if the part specified is present, 0 if not.
+
 ## Engines
 * engine_rotation – The current engine rotation, in degrees.  This is a constantly-increasing number that matches the engine RPM designed for things that need to rotate with the engine speed, such as fans and output shafts.
 * engine_sin - Returns a value between -1 and 1 based on the sine of the current engine  angle.  Useful for reciprocating parts that move back and forth.
@@ -101,6 +102,8 @@ These variables are used on parts.  The part to use them on must be specified as
 * engine_running – 1 if the engine is running, 0 if it is not.
 * engine_jumper_cable – 1 if the engine is connected to another engine via a jumper cable.  0 if it's not.
 * engine_hours – The number of hours accumulated on the engine.
+* engine_piston_x_y – This variable becomes 1 based on the total number of engine pistons (y), relative to the specified piston number (x).  It does this only for 1 cam cycle, with each cam cycle being the "section" the piston takes relative to the engine's speed.  For example: `engine_piston_1_2` tells MTS this is piston 1 of a two-piston engine, and that for each revolution of the engine, the particle can spawn in half of it.
+
 ## Guns
 * gun_inhand – 1 if the gun is a hand-held variant and is currently in the hands of a user.  Useful for activating cameras that should only be available in hand-held mode.
 * gun_active – 1 if the gun is active (selected), 0 it it's not.  Note that guns without controllers cannot be active as there's nobody controlling them.
@@ -148,16 +151,19 @@ These variables are used on blocks like decor and poles.  Each variable is speci
 ## All Blocks
 * redstone_active – 1 if any redstone is being provided to this decor, 0 if none is.
 * redstone_level – The actual redstone signal strength being provided to this decor.
+
 ## Poles
 * slab_present_up – 1 if a top-slab block is above this block, 0 otherwise.
 * slab_present_down – 1 if a bottom-slab block is below this block, 0 otherwise.
 The following variables are <axis>-based, and can have the following suffixes: up, down, north, south, east, west, northeast, northwest, southeast, southwest.
 * neighbor_present_<axis> – 1 if a block is present at this axis relative to the block.
 * solid_present_<axis> – 1 if a block with a solid face is present at this axis relative to the block.  Note that the entire block may not be solid; this is only for the face.  Sideways stairs are one such block that may return 1 here sometimes depending on orientation.
+
 ## Fuel Pumps
 * fuelpump_active – 1 if pump is connected to a vehicle, 0 if not.
 * fuelpump_stored – The current amount of fuel stored in the fuel pump, in mb.
 * fuelpump_dispensed – The amount of fuel dispensed from the fuel pump, in mb.
+
 ## Radios
 * radio_active – 1 if radio is playing, 0 if not.
 * radio_volume – The volume of the radio, from 0 to 10.  No, it does not go to 11.
