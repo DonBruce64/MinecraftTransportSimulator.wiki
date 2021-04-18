@@ -102,6 +102,8 @@ These variables are used on parts.  The part to use them on must be specified as
 * engine_running – 1 if the engine is running, 0 if it is not.
 * engine_jumper_cable – 1 if the engine is connected to another engine via a jumper cable.  0 if it's not.
 * engine_hours – The number of hours accumulated on the engine.
+* engine_oilleak – 1 if the engine has an oil leak, 0 if not.
+* engine_fuelleak – 1 if the engine has a fuel leak, 0 if not.
 * engine_piston_#_%_cam – This variable becomes 1 based on the total number of engine pistons (%), relative to the specified piston number (#).  It does this only for 1 cam cycle, with each cam cycle being the "section" the piston takes relative to the engine's speed.  For example: `engine_piston_1_2` tells MTS this is piston 1 of a two-piston engine, and that for each revolution of the engine, the particle can spawn in half of it.
 
 ## Guns
