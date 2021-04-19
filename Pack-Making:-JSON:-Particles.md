@@ -1,14 +1,24 @@
-Particles are used to spawn particles.  No big surprise here.  Each particle object consists of the following parameters:
-* type: A string describing which type of particle to use. Currently this can be `smoke` or `flame`.
-* scale: How big to spawn each particle. A value of 1.0 will result in 1 pixel of the particle texture per 1 pixel in-game.
-* toScale: Like above, but tells the particle to gradually change from its initial scale to this value. Defaults to 0.0, so it will shrink to nothing if this is not set. Not valid for engines.
-* pos: The position where this particle should be spawned relative to the vehicle or bullet.
-* velocityVector: The velocity of the particle, where +Z is straight ahead relative to the vehicle, gun, or bullet that is producing it.
-* quantity: Integer representing how many of this particle to spawn at a time. Defaults to 1.
+Particles are used to spawn particles.  No big surprise here.  Particles consist of a few different types, each with their own behavior.  However, if you wish to modify that behavior you may do so by specifying one of the optional parameters.  This allows for things like suspended smoke and color-changing effects.
+# Required Parameters
+* type – Which type of particle to use.  Can be one of the following:
+> * `smoke` – The standard smoke particle.  Slowly floats up.
+> * `flame` – The standard flame particle.  Slowly gets bigger and floats up a bit.  Slso will be rendered bright, even at night.
+> * `drip` – The standard water/drip particle.  Falls down until it hits a block, then stops.
+> * `bubble` – The standard bubble particle.  Slowly floats up in water.  De-spawns when in air.
+> * `break` – Block breakage particles, spawned to match the texture of the block below the particle's spawning location.
+* activeAnimations - A listing of [[animations|Pack Making: JSON: Animations]] for determining if this particle should spawn.  Particles will only spawn when they first become active, unless spawnEveryTick is set.
 
-The following only affects `smoke` type particles:
-* color: A string in hexadecimal format representing the particle’s color.
-* toColor: Like above, but tells the particle to gradually change from its initial color to this value. Defaults to be the same as the initial color. Not valid for engines.
-* transparency: A number between 0.0 and 1.0 describing how transparent the particle should be
-* toTransparency: Like above, but tells the particle to gradually change from its initial transparency to this value. Defaults to 0.0, so it will fade to nothing if not set. Not valid for engines.
-* duration: How long, in ticks, the smoke particle should remain. Normally this is around 13, but it can be longer for things like aerobatic smoke trails. Not valid for engines.
+# Optional Parameters
+* spawnEveryTick - Foces this particle to spawn every tick it is active.  Useful for constant particle flows, like smoke.
+* color - A string in hexadecimal format representing the particle's color.  Defaults to white if not set, which essentially does no color modification.
+* toColor - Like above, but tells the particle to gradually change from its initial color to this value.  Defaults to be the same as the initial color if not set.
+* transparency - A number between 0.0 and 1.0 describing how transparent the particle should be.  If this is not set (or has a value of 0), it is assumed to be 1.0.
+* toTransparency - Like above, but tells the particle to gradually change from its initial transparency to this value.  If transparency is not set, this value is ignored.  If transparency is set, and this value is not set (or has a value of 0) then this defaults to 1.0.  Otherwise, it is used as-is.
+* scale - "How big to spawn each particle.  A value of 1.0 will result in 1 pixel of the particle texture per 1 pixel in-game.  This is the default if this is not set.
+* toScale - Like above, but tells the particle to gradually change from its initial scale to this value.  If scale is not set, this value is ignored.  If scale is set, and this value is not set (or has a value of 0) then this defaults to 1.0.  Otherwise, it is used as-is.
+* pos - The position where this particle should be spawned relative to the spawning object.  May be left out if the particle should spawn at the same position.
+* initialVelocity - The initial velocity of the particle, where +Z is straight ahead relative to the thing that is producing it.  May be omitted to make a particle that doesn't spawn with any initial velocity except the velocity of the object spawning it.
+* movementVelocity - The velocity to apply every tick to the particle.  This can be used to make smoke float up, oil drip down, etc.  If not set, the default particle velocity is used.
+* terminalVelocity - The max velocity this particle can have in any axis.  Used to prevent particles from going to fast if they move a long way.  If not set, velocity will be assumed to be infinite.
+* quantity - How many of this particle to spawn at a time. Defaults to 1.
+* duration - How long, in ticks, the particle should remain.  If not set, the age will be auto-calculated the same way it would be if spawned naturally in-game.
