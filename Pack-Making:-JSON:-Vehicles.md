@@ -10,7 +10,7 @@ Vehicles inherit the following core JSON sections:
 * [[collision|Pack Making: JSON: Collision]]
 * [[doors|Pack Making: JSON: Doors]]
 * [[effects|Pack Making: JSON: Potion Effects]]
-* [[connections|Pack Making: JSON: Connections]]
+* [[connectionGroups|Pack Making: JSON: Connections]]
 * [[rendering|Pack Making: JSON: Rendering]]
 
 # Motorized
