@@ -11,13 +11,14 @@ Each entry in the `connectionGroups` contains the following:
 * name - The name of this group.  Will be displayed in the panel.
 * canIntiateConnections - If set, a button will appear on the panel for making all the connections in this group.
 * canIntiateSubConnections - Normally vehicles towing vehicle/trailers can't connect or disconnect trailers on the things they are towing.  If this is set, any buttons that would appear on the towed vehicle/trailer will also appear on the main vehicle's panel.  Useful for multi-trailer semi trucks.
-* hookup - If true, this group will be considered to contain hookups.  If false, then it will be considered as full of hitches.
+* hookup - If true, this group will be considered to contain hookups.  If false, then it will be considered to contain hitches.
 * connections - The list of connections for this group.
 
 # Connections
 * type – The type of connection.  This can be anything you want, but it is recommended to follow the [[conventions|Pack Making: General: Conventions]] to allow your pack to be compatible with other packs wishing to use the same connection.  Check the conventions `Tow` is a common one in use for a hitch position on vehicles that allows them to be towed by a tow truck, for example.
 * pos – The position of this connection on the vehicle.
 * mounted – If true, then connecting vehicles will be mounted to this point rather than dragged.  Useful for things like flat-bed trailers, where you want the vehicle to stay in one place.
+* distance – How far away this connection can connect.  Defaults to 2 blocks if not set.
 * restricted - If true, then connecting vehicles will be restricted to only change in pitch, and won't allowed to yaw back and forth.
 * connectors – A list of connector objects.  These are rendered bits that appear when this connection is active.  MTS will render the model specified by modelName along a line from startingPos to endPos.  It will try to keep the connectors spaced evenly like treads, so keep this in mind when designing your connector, as there might be gaps if you have fractional distances.
 
