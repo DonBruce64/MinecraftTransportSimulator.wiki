@@ -9,7 +9,8 @@ Note that no matter how you do your connections, none may share the same positio
 # Connection Groups
 Each entry in the `connectionGroups` contains the following:
 * name - The name of this group.  Will be displayed in the panel.
-* canIntiateConnection - If set, a button will appear on the panel for making all the connections in this group.
+* canIntiateConnections - If set, a button will appear on the panel for making all the connections in this group.
+* canIntiateSubConnections - Normally vehicles towing vehicle/trailers can't connect or disconnect trailers on the things they are towing.  If this is set, any buttons that would appear on the towed vehicle/trailer will also appear on the main vehicle's panel.  Useful for multi-trailer semi trucks.
 * hookup - If true, this group will be considered to contain hookups.  If false, then it will be considered as full of hitches.
 * connections - The list of connections for this group.
 
