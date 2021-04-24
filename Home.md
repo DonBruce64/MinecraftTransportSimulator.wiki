@@ -27,6 +27,7 @@ If you're a new pack creator, head on over to the [[introduction|Pack Making: Ge
 * [[Bullets|Pack Making: JSON: Bullets]]
 * [[Instruments|Pack Making: JSON: Instruments]]
 * [[Sounds|Pack Making: JSON: Sounds]]
+* [[Particles|Pack Making: JSON: Particles]]
 * [[Cameras|Pack Making: JSON: Cameras]]
 * [[Skins|Pack Making: JSON: Skins]]
 
