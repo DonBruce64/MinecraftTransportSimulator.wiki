@@ -40,7 +40,7 @@ These variables are available only on vehicles.
 * gear_setpoint – The current command to the landing gear.  0 is down, 1 is up.
 * gear_moving – 1 if the gear is moving from up to down.  0 if it's stationary (in either the up or down position).
 * heading – Similar to yaw, but formatted to be a value between 1 and 360, increasing in the clockwise direction, like real-world headings. Use this for text objects representing vehicle heading. Note that by default, 360 represents South to be in line with the Minecraft “0” heading you see in the F3 screen. To change to the real-world North = 360 system, set north360 to “true” in the config.
-* hookup – 0 if this vehicle is not attached as a trailer, 1 if it is hooked up as a trailer.
+* hookup_connected – 0 if this vehicle is not attached as a trailer, 1 if it is hooked up as a trailer.
 * hookup_pitch – The pitch angle between the vehicle towing this trailer and the trailer, or 0 if the vehicle isn't being towed.
 * hookup_roll – The roll angle between the vehicle towing this trailer and the trailer, or 0 if the vehicle isn't being towed.
 * hookup_yaw – The yaw angle between the vehicle towing this trailer and the trailer, or 0 if the vehicle isn't being towed.
@@ -58,7 +58,7 @@ These variables are available only on vehicles.
 * slip – The amount of slip the aircraft is experiencing.  A unit-less value that normally bounces between the limits of -1 and 1.
 * speed – The speed of the vehicle, in blocks/second.  Will return a positive value, even if the vehicle is going backwards.
 * throttle – The throttle of the vehicle.  0 is no throttle, 1 is full throttle.
-* trailer – The trailer status.  0 is no trailer is attached, 1 is if a trailer is attached.
+* trailer_connected – The trailer status.  0 is no trailer is attached, 1 is if a trailer is attached.
 * trailer_pitch – The pitch angle between this vehicle and the trailer it is towing, or 0 if it is not towing a trailer.
 * trailer_roll – The roll angle between this vehicle and the trailer it is towing, or 0 if it is not towing a trailer.
 * trailer_yaw – The yaw angle between this vehicle and the trailer it is towing, or 0 if it is not towing a trailer.
