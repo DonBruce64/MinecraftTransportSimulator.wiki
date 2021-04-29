@@ -144,6 +144,7 @@ Propellers:
 
 ## Seats
 * seat_occupied – 1 if the seat has a rider, 0 if it doesn’t.
+* seat_occupied_client – 1 if the seat is being ridden by the current client player.  May NOT be used on servers, so don't put this in part-movement animations.  Rather, this may only go in animations inside [[rendering|Pack Making: JSON: Rendering]] sections.
 * seat_rider_yaw – Current yaw of the rider of this seat relative to the vehicle, in degrees. This allows things like cameras that aren’t tied to a gun, or moving spotlights.
 * seat_rider_pitch – Like above, but for pitch.
 
