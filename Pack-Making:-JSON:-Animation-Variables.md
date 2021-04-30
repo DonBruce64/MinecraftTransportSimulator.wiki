@@ -83,9 +83,9 @@ These variables are used on parts.  The part to use them on must be specified as
 * engine_driveshaft_rotation – Like engine_rotation, but in this case it takes gearing into account, should the engine have gears, and the axleRatio of cars if the engine is on a car.  Useful for driveshafts and things that don't turn at the raw engine RPM.
 * engine_driveshaft_sin – Returns a value between -1 and 1 based on the sine of the current driveshaft angle.  Useful for reciprocating parts that move back and forth.
 * engine_driveshaft_cos – Like driveshaft_sin, except the cosine value.
-* engine_rpm – The current RPM of the engine.  Note that if this value is above 15000 MTS will divide it by 10.  This allows for gauges to work on wider ranges of RPM.
-* engine_rpm_max – The max RPM of the engine.  Note that if this value is above 15000 MTS will divide it by 10.  This allows for gauges to work on wider ranges of RPM.
-* engine_rpm_safe – The max safe RPM of the engine.  Note that if this value is above 15000 MTS will divide it by 10.  This allows for gauges to work on wider ranges of RPM.
+* engine_rpm – The current RPM of the engine.
+* engine_rpm_max – The max RPM of the engine.
+* engine_rpm_safe – The max safe RPM of the engine.
 * engine_rpm_percent – The current RPM divided by the max RPM of the engine. This value should be between 0 and 1.
 * engine_rpm_percent_safe – Like above, but divided by the max safe RPM of the engine. This allows showing unsafe RPM percentages as those greater than 100%. This value should be roughly between 0 and 1.1.
 * engine_fuel_flow – The fuel flow to the engine, in buckets/minute.
