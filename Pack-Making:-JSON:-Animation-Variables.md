@@ -155,6 +155,10 @@ These variables are used on blocks like decor and poles.  Each variable is speci
 * redstone_active – 1 if any redstone is being provided to this decor, 0 if none is.
 * redstone_level – The actual redstone signal strength being provided to this decor.
 
+## Decors
+* clicked – 1 if this decor was clicked this tick.  Otherwise 0.
+* activated – 1 if this decor was clicked.  Stays 1 until the decor is clicked again.  Think Vanilla levers.
+
 ## Poles
 * slab_present_up – 1 if a top-slab block is above this block, 0 otherwise.
 * slab_present_down – 1 if a bottom-slab block is below this block, 0 otherwise.
