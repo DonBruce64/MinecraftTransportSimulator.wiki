@@ -7,6 +7,7 @@ If you're a new pack creator, head on over to the [[introduction|Pack Making: Ge
 * [Conventions](https://www.dropbox.com/s/hg3mw86d4r340dv/MTS%20Part%20Pack%20Conventions.pdf?dl=1): Current community pack conventions.
 * [Official Content Pack](https://github.com/DonBruce64/MTSOfficialPack): Useful as a JSON reference.
 * [FMT](https://fexcraft.net/app/fmt): A good modeling program that's currently in support with a dev who is active with MTS.
+* [Blender2MTS Addons](https://github.com/RishiMenon2004/Blender2MTS-Addons/): A repository of blender (2.79 and above) addons for aiding with pack development.
 
 # Starting Info:
 * [[Introduction|Pack Making: General: Introduction]]
