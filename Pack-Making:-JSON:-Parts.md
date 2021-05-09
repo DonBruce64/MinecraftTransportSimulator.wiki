@@ -101,7 +101,7 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 * length – The length of the barrel of this gun.  Longer barrels will result in slower-turning guns (unless their travel speed is specified).  This also defines where the bullet is spawned from on the gun.  Units are in meters.
 * minCaseLength – The minimum case length of bullets that can go into this gun.  Useful for preventing extra-long bullets from going into a gun that normally fires short ones.  Units are in mm.
 * maxCaseLength – Like minCaseLength, but the maximum.
-* yawSpeed – How fast, in degrees/tick, the gun can rotate in the yaw direction.  This is normally auto-calculated from the gun's length and diameter, but it may be specified here if desired.
+* yawSpeed – How fast, in degrees/tick, the gun can rotate in the yaw direction.
 * pitchSpeed – Like yawSpeed, but for pitch.
 * defaultYaw – Used when resetPosition is true. Defaults to 0 if not set.
 * defaultPitch – Used when resetPosition is true. Defaults to 0 if not set.
