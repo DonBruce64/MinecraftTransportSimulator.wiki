@@ -93,17 +93,18 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 * muzzleVelocity – How fast, in m/s, the bullet will exit the barrel of this gun.  Should be 0 in cases where bombers are concerned, as setting the value to 0 will make the bullet use the velocity of the vehicle that fired it rather than the muzzle.  Critical for proper bomber functionality.
 * gravitationalVelocity – How much velocity, each tick, should be added in the -Y direction.  Used to make bullets travel in arcs.
 * bulletSpreadFactor – How much spread the bullet will have when fired.  0 is no spread, higher values have higher spread.
-* minPitch – The minimum pitch this gun can angle downwards when controlled.  Note that if this is 0, and it is specified in the part JSON section on the vehicle, the vehicle's parameter will override this parameter. Otherwise, the more conservative of the two values will be used.
-* maxPitch – Like minPitch, but for angling upwards.
-* minYaw – Like minPitch, but for yaw.  Note that if this is -180 and maxYaw is 180, then the gun will be allowed full 360 rotation.
+* minYaw – The minimum yaw this gun can angle left and right when controlled.  Note that if this is 0, and it is specified in the part JSON section on the vehicle, the vehicle's parameter will override this parameter. Otherwise, the more conservative of the two values will be used.  Note that if this is -180 and maxYaw is 180, then the gun will be allowed full 360 rotation.
 * maxYaw – Like minYaw, but the max.
+* minPitch – Like minYaw, but for pitch angle downwards.
+* maxPitch – Like minPitch, but for angling upwards.
 * diameter – The diameter of this gun.  This defines what ammo diameter may be used with it, and is what corresponds to the min-max parameters in the vehicle JSON.  It is also used to calculate rotation speed (if travelSpeed is not set).  Units are in mm.
 * length – The length of the barrel of this gun.  Longer barrels will result in slower-turning guns (unless their travel speed is specified).  This also defines where the bullet is spawned from on the gun.  Units are in meters.
 * minCaseLength – The minimum case length of bullets that can go into this gun.  Useful for preventing extra-long bullets from going into a gun that normally fires short ones.  Units are in mm.
 * maxCaseLength – Like minCaseLength, but the maximum.
-* travelSpeed – How fast, in degrees/tick, the gun can rotate.  This is normally auto-calculated from the gun's length and diameter, but it may be specified here if desired.
-* defaultPitch – Used when resetPosition is true. Defaults to 0 if not set.
+* yawSpeed – How fast, in degrees/tick, the gun can rotate in the yaw direction.  This is normally auto-calculated from the gun's length and diameter, but it may be specified here if desired.
+* pitchSpeed – Like yawSpeed, but for pitch.
 * defaultYaw – Used when resetPosition is true. Defaults to 0 if not set.
+* defaultPitch – Used when resetPosition is true. Defaults to 0 if not set.
 * handHeldNormalOffset – The offset where this gun will be when held normally by the player.  An offset of 0,0,0 will render the gun in the center of the player's right shoulder rotation point.  For reference, this is 0.3125 blocks to the right, and 1.375 blocks from the bottom-center of the player's feet.
 * handHeldAimingOffset – Like the normal offset, but this applies when the player starts sneaking/aiming.
 * muzzlePositions – An optional list of positions. Bullets will be fired the defined positions (or the origin if no positions are defined) plus one barrel-length in the +Z axis in the direction the gun is rotated. There are 2 possible cases when using muzzlePositions:
