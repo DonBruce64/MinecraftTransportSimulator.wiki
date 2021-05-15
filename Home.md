@@ -8,6 +8,7 @@ If you're a new pack creator, head on over to the [[introduction|Pack Making: Ge
 * [Official Content Pack](https://github.com/DonBruce64/MTSOfficialPack): Useful as a JSON reference.
 * [FMT](https://fexcraft.net/app/fmt): A good modeling program that's currently in support with a dev who is active with MTS.
 * [Blender2MTS Addons](https://github.com/RishiMenon2004/Blender2MTS-Addons/): A repository of blender (2.79 and above) addons for aiding with pack development.
+* Java 8 SDK: While you don't need to compile packs anymore, it still may be useful for you to have a copy of Java8's development kit for doing Minecraft 1.12.2 coding.  This is especially true if you're wanting to do a PR for a feature for the main mod.  Rather than having the links locked and requiring an account for Oracle, a copy of the [Windows](https://www.mediafire.com/file/papo4tuh6ogfmny/jdk-8u241-windows-x64.exe/file) installer can be found here.  Also available in a [macosx](https://www.mediafire.com/file/m77rqrmdf6u7uwt/jdk-8u241-macosx-x64.dmg/file) version.
 
 # Starting Info:
 * [[Introduction|Pack Making: General: Introduction]]
