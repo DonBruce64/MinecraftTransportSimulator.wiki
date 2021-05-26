@@ -1,4 +1,4 @@
-Instrument definitions are used to tell MTS where to render instruments, and where they correspond to on the HUD.  They also are used to tell MTS if the instrument is specific to part or not.  Instrument slot definitions contain the following entries:
+Instrument slots are used to tell MTS where to render instruments, and where they correspond to on the HUD.  They also are used to tell MTS if the instrument is specific to part or not.  Each instrument slots contains the following entries:
 * pos – An entry of x, y, and z coordinates that define the center of the instrument on the object.
 * scale – The scale of the instrument.  By default instruments are 128x128.
 * rot – An entry of x, y, and z rotations that tell MTS how to rotate this instrument.  By default all instruments face -z, or the rear of the object.  This can be used to change rotation to fit a different spot of the objectif desired.
