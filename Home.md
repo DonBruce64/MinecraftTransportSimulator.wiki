@@ -24,6 +24,7 @@ If you're a new pack creator, head on over to the [[introduction|Pack Making: Ge
 # Models
 * [[Models|Pack Making: Models: Model Requirements]]
 * [[Animations|Pack Making: JSON: Animated Objects]]
+* [[Animation Variables|Pack Making: JSON: Animation Variables]]
 * [[Lights|Pack Making: Models: Lights]]
 * [[Text|Pack Making: JSON: Text]]
 
