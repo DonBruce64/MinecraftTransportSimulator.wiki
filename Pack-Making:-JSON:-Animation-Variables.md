@@ -41,10 +41,6 @@ These variables are available only on vehicles.
 * gear_setpoint – The current command to the landing gear.  0 is down, 1 is up.
 * gear_moving – 1 if the gear is moving from up to down.  0 if it's stationary (in either the up or down position).
 * heading – Similar to yaw, but formatted to be a value between 1 and 360, increasing in the clockwise direction, like real-world headings. Use this for text objects representing vehicle heading. Note that by default, 360 represents South to be in line with the Minecraft “0” heading you see in the F3 screen. To change to the real-world North = 360 system, set north360 to “true” in the config.
-* hookup_connected – 0 if this vehicle is not attached as a trailer, 1 if it is hooked up as a trailer.
-* hookup_pitch – The pitch angle between the vehicle towing this trailer and the trailer, or 0 if the vehicle isn't being towed.
-* hookup_roll – The roll angle between the vehicle towing this trailer and the trailer, or 0 if the vehicle isn't being towed.
-* hookup_yaw – The yaw angle between the vehicle towing this trailer and the trailer, or 0 if the vehicle isn't being towed.
 * horn – The horn status.  0 is off, 1 is on.
 * lift_reserve – How much lift this vehicle has.  A unit-less number with stall occurring at a value of about -17 when no flaps are deployed.  A value of 0 indicates that the plane has no lift either positive or negative.  This is not the same as a stall.  In level flight this value will be positive as the plane is generating lift.
 * locked – The locked (key) status.  0 if un-locked, 1 if locked.
@@ -59,10 +55,6 @@ These variables are available only on vehicles.
 * slip – The amount of slip the aircraft is experiencing.  A unit-less value that normally bounces between the limits of -1 and 1.
 * speed – The speed of the vehicle, in blocks/second.  Will return a positive value, even if the vehicle is going backwards.
 * throttle – The throttle of the vehicle.  0 is no throttle, 1 is full throttle.
-* trailer_connected – The trailer status.  0 is no trailer is attached, 1 is if a trailer is attached.
-* trailer_pitch – The pitch angle between this vehicle and the trailer it is towing, or 0 if it is not towing a trailer.
-* trailer_roll – The roll angle between this vehicle and the trailer it is towing, or 0 if it is not towing a trailer.
-* trailer_yaw – The yaw angle between this vehicle and the trailer it is towing, or 0 if it is not towing a trailer.
 * trim_aileron – The current aileron trim, in degrees.
 * trim_elevator – The current elevator trim, in degrees.
 * trim_rudder – The current rudder trim, in degrees.
@@ -70,10 +62,23 @@ These variables are available only on vehicles.
 * turn_indicator – Like the above, but in this case it's only the current change in yaw.
 * vertical_speed – The vertical speed of the vehicle.  Either positive or negative depending on vehicle motionY.
 * yaw – The yaw of the vehicle, in degrees.
+
+## Connection
+Connection (hitch and hookup) variables follow a slightly different format, as the connection system allows for multiple connections per vehicle.  The specific format is in the form of `connection_groupIndex_connectionIndex_animation`.  This is parsed as follows:
+* connection - Required, but does nothing outside telling the animation system this is a connection animation.
+* groupIndex - The index of the connectionGroup to use in the list of [[connectionGroups|Pack Making: JSON: Connections]] defined in this vehicle's JSON.
+* connectionIndex - The index of the connection inside the connectionGroup to use.
+* animation - the animation requested for this connection, one of the following:
+> * connected – 1 if the connection is connected, 0 if not.
+> * pitch – The pitch angle between this vehicle and the connected vehicle, or 0 if nothing is connected.
+> * roll – The roll angle between this vehicle and the connected vehicle, or 0 if nothing is connected.
+> * yaw – The yaw angle between this vehicle and the connected vehicle, or 0 if nothing is connected.
+
+## Doors
 You can also specify any created [[doors|Pack Making: JSON: Doors]] as variables.  The value for the door will be 0 if the door is closed, and 1 if the door is open.  You can use this in conjunction with duration/delay code to get smooth animations and finer details should you wish.
 
 # Part Variables
-These variables are used on parts.  The part to use them on must be specified as defined according to the [[Variable Hierarchy|Pack Making: JSON: Animations#Variable Hierarchy]].  Each variable is prefixed by the part type that uses it.
+These variables are used on parts.  The part to use them on must be specified as defined according to the [[Variable Hierarchy|Pack Making: JSON: Animations#Variable Hierarchy]].  Each variable is prefixed by the part type that uses it.  Parts may also use any vehicle variable.
 ## All Parts
 * part_present – 1 if the part specified is present, 0 if not.
 
