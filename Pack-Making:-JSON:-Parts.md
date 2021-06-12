@@ -22,6 +22,7 @@ While every part type has its own section, this section is common to all parts. 
 * useVehicleTexture – This parameter is optional.  If included and set to true, this part will use the texture of the vehicle rather than the texture that corresponds to the part. Useful for parts that need to pull vehicle textures for their rendering, such as tank turrets and vehicle bolt-on components.
 * width – The width of the part.
 * height – The height of the part.
+* mass - The mass of the part.  Is normally 0, but may be used for generic parts or engines or the like.
 
 # Engines
 Engines are the most complex JSON in MTS.  While all engines use the same generic code under the hood, each application has specific tweaks that will need to be made.  For example, an aircraft engine that has propellers on it will need to have a propeller subPart to allow for a propeller to be placed on it, or an [[additionalPart on the vehicle|Pack Making: JSON: Part Slots]], should the propeller be a vehicle option rather than an engine option (such as a car that has a boat propeller for water travel).  Because of this, the forces that come out of your engine depend on what it's put in and what's attached to it more than anything else.  While engines have a “type” parameter, this is only used for classifying engines into distinct categories to prevent users from putting jet engines on semi trucks and has no effect on the engine itself.  The way the engine behaves is defined in the `engine` JSON section and contains the following parameters:
