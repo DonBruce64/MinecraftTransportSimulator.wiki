@@ -25,7 +25,6 @@ This section is for all vehicles and defines things like fuel capacity and where
 * hasAutopilot – What this does depends on the vehicle.  If the vehicle is a car, this enables cruise control.  If this is on an aircraft, it will hold 
 altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it to auto-hover and stay in place.
 * hasRadioNav – If set, this vehicle will be able to select and connect to beacons for directional wayfinding.
-* hasFlaps – Does the plane have flaps?  If so, set this to true.  Note that many older airplanes (pre-1950) were not equipped with flaps so just because you don't have any on your model does not mean it will fail to function.
 * hasSkidSteer – Set this to true if you want the vehicle to have skidSteer functionality. This allows the vehicle to turn in-place when stopped in neutral.  This will also automatically invert the rotation of the wheels and treads to match the steering orientation, so no need to mess with JSON bits.  Do keep in mind, however, that variables tied to the driveshaft won't work, as these use the engine's current gear, which will be 0!
 * emptyMass – The mass of this vehicle, when empty, in kg.  Note that fuel, cargo, players, and player inventories all count as weight, so this mass will not be the mass of the vehicle during normal operation.  Not too important in cars, but in aircraft this value should be as close to the real-life value as possible to avoid physics issues.
 * fuelCapacity – The fuel capacity of this vehicle, in mb.
@@ -35,6 +34,7 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * axleRatio – The gear ratio present for the axle of this vehicle.  This is a constant, vehicle-specific ratio that will be multiplied with the gear ratio of the currently-selected gear of the engine to determine the rotation of the wheels.  A good many cars have a 3.55 ratio, but other of course are possible.  All depends on how much power you expect your engine to have, and how fast you want your car to go.  Note that this parameter is required if you want your engine to drive wheels and you have isFrontWheelDrive or isRearWheelDrive set.
 * brakingFactor – The factor for how effective the brakes are on this vehicle.  1.0 is default, with higher values making for more effective brakes.  Note that this doesn't affect braking in bad weather, with flat tires, or missing wheels, as should be obvious.
 * maxTiltAngle – The angle which this vehicle will try to tilt to at max turning.  Note that the vehicle may not reach this angle if it isn't going fast enough.  Designed for bikes and boats.
+* flapSpeed - How fast flaps deploy, in degrees/tick.  Only used if the vehicle has flap notches set.
 * dragCoefficient – How areodynamic this vehicle is.  Not required, but for things like cars this will make a significant difference in your high-speed performance.  So do some research before you slap some random value in here!  If you don't set this parameter, one will be automatically generated.  Planes and non-planes have a different formula, as planes are more areodynamic than most other vehicles.
 * tailDistance – The distance from the center of rotation of the model, to the center point of the tail, in the Z-axis, in meters.  This essentially tells MTS where the rudder and elevators are located so it knows where to apply the forces they create.
 * wingSpan – The wingspan of this vehicle, or distance between the wingtips, in meters.
@@ -49,3 +49,4 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * panelTexture – Same as hudTexture, but for the panel.
 * panelTextColor – The color for the text in the panel that renders below components.  If this is not included MTS will default to white.
 * panelLitTextColor – Same as panelTextColor, but for the text when the vehicle's lights are on.
+* flapNotches - A listing of notches for flap deployment.  These will be used to determine the requested flap setting for vehicles that have them.  Only functional for vehicles where isAircraft is set to true.  Both 0 and the highest notch should be included.
