@@ -154,6 +154,10 @@ Propellers:
 * seat_rider_yaw – Current yaw of the rider of this seat relative to the vehicle, in degrees. This allows things like cameras that aren’t tied to a gun, or moving spotlights.
 * seat_rider_pitch – Like above, but for pitch.
 
+## Effectors
+* effector_active – 1 if the effector is active, 0 if not.
+
+
 # Block Variables
 These variables are used on blocks like decor and poles.  Each variable is specific to a specific block type, as listed below.
 
