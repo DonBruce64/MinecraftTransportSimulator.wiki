@@ -23,6 +23,23 @@ Animations are used throughout the MTS JSON structure for things like moving par
 * absolute – If true, the absolute value of the variable will be used rather than the actual value.  Note that negative movements are still possible via a negative rotation factor or a large negative offset.
 The following parameters are only valid for variables that go from 0-1. 
 * duration – The duration of this animation, in ticks.  Causes the animation to be interpolated over the duration for smooth movement.  Useful for things like [[doors|Pack Making: JSON: Doors]].
+* forwardsEasing - The type of easing or interpolation to apply on this animation, in the forwards direction. **Must have a set duration.**
+* reverseEasing - Like forwardsEasing, but for the reverse direction.
+
+> **The valid easing types are:**
+
+> Default value is `linear`. Use [easings.net](https://easings.net/) to preview what each easing curve does.
+
+  |  Ease In         |  Ease Out         |  Ease In Out         |
+  |:----------------:|:-----------------:|:--------------------:|
+  |  `easeinquad`    |  `easeoutquad`    |  `easeinoutquad`     |
+  |  `easeincubic`   |  `easeoutcubic`   |  `easeinoutcubic`    |
+  |  `easeinquart`   |  `easeoutquart`   |  `easeinoutquart`    |
+  |  `easeinquint`   |  `easeoutquint`   |  `easeinoutquint`    |
+  |  `easeincirc`    |  `easeoutcirc`    |  `easeinoutcirc`     |
+  |  `easeinback`    |  `easeoutback`    |  `easeinoutback`     |
+  |  `easeinelastic` |  `easeoutelastic` |  `easeinoutelastic`  |
+  |  `easeinbounce`  |  `easeoutbounce`  |  `easeinoutbounce`   |
 * forwardsDelay – How long this animation waits to start after the variable goes to 1, in ticks.  For example, an animation with a forwardsDelay of 20 and a duration of 40 would wait one second before moving, and then take two seconds to move its entire animation.
 * reverseDelay – Like forwardsDelay, but for the end of the animation.  This delay is applied when the variable goes from 1 to 0.
 * skipForwardsMovement – If true, this animation will skip the forward movement time specified in the duration and will instantly move to the end of the animation.  Useful when you want uni-directional animations.  Note that this does not prevent the movement delay from forwardsDelay from applying.  However, it will void any reverseDelay.
