@@ -126,11 +126,12 @@ Interactable is a generic bucket for parts that can be interacted with.  These p
 * inventoryTexture – The texture for the GUI for this interactable part.  Only used if this part has a GUI (such as crates).  If not set, the default is used.
 
 # Effector
-Effectors are parts that effect the world they are in.  Different effectors do different things, but the one thing they have in common is they do something with blocks in the world.  Unlike interactable parts, they do not have any inventories or GUIs.  To have such functionality, they should be combined with an interactable part.  For example, a planter combined with a crate to hold seeds for the planter.  All effector parameters are contained in the `effector` sub-section as follows:
+Effectors are parts that effect the world they are in.  Different effectors do different things, but the one thing they have in common is they do something with blocks in the world.  Unlike interactable parts, they do not have any inventories or GUIs.  To have such functionality, they should be combined with an interactable part.  For example, a planter combined with a crate to hold seeds for the planter.  The area of effect of an effector is defined by the collision boxes of the effector.  Keep this in mind, as an effector with lots of collision will effect lots of blocks and may cause lag.
+
+All effector parameters are contained in the `effector` sub-section as follows:
 * type – The type of the effector.  This defines what this effector does.  Valid types are:
 > * fertilizer: Checks for plants on the ground and applies bonemeal to them contained in crates.
 > * harvester: Will harvest plants that pass through it, depositing items into vehicle crates, or on the ground if no crates are present, or their inventories are full.  Will also break “bush” blocks like tall grass, flowers, and saplings, depositing them on the ground.
 > * planter: Will plant any plant-able items located in vehicle crate parts onto farmland. Does not work with cactus, reeds, or other non-farmland-based plants.
 > * plow: Turns dirt and grass into farmland, and coarse dirt into dirt.
-* blocksWide – This determines the width of the part and how wide an area it effects.  This should be an odd number (1, 3, 5, etc.), as it's centered on the part point.  Even numbers may work, but will cause un-defined behavior.  Use with caution.
 * activeAnimations – A listing of [[animations|Pack Making: JSON: Animations]] for determining if this effector is active.  Leaving this blank will make for an effector that is always active.  Visibility transforms will turn the effector on and off.  Inhibitor and activator transforms may be used in conjunction with these for advanced on/off logic.
