@@ -6,6 +6,7 @@ Unless you're just making items, you're going to need some 3D models to get cont
 * Models MUST NOT contain concave faces.  This only matters if you use a software that can make objects besides squares or triangles.  Convex faces are fine.
 * Models MUST use objects, not groups.  (Only affects some modeling softwares).
 * Models SHOULD have textures that are powers of 2 (64x64, 128x128, 512x256, 512x512, 256x1208, etc.) for proper compatibility with the Minecraft rendering system.
+* Object names starting with a `#` will not be displayed in the crafting benches.  Useful for things that animate that are normally invisible.
 
 Most modeling programs will allow for these requirements, however a few Minecraft-centric ones do not.  For example, Tabula and Techne do not allow exporting of their models to OBJ and instead require a converter that messes up texture mapping (ask how I know...).  Should you have a T-based model you can see about converting it through SMP Toolbox, though you'll need a paid version to do so.  Additionally, FMT does not export the model normals in the OBJ file, which will require the model take a trip through Blender or some other obj-compatible software to work with the parser.
 
