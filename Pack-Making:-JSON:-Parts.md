@@ -134,4 +134,5 @@ All effector parameters are contained in the `effector` sub-section as follows:
 > * harvester: Will harvest plants that pass through it, depositing items into vehicle crates, or on the ground if no crates are present, or their inventories are full.  Will also break “bush” blocks like tall grass, flowers, and saplings, depositing them on the ground.
 > * planter: Will plant any plant-able items located in vehicle crate parts onto farmland. Does not work with cactus, reeds, or other non-farmland-based plants.
 > * plow: Turns dirt and grass into farmland, and coarse dirt into dirt.
+> * snowplow: Removes snow wherever it touches.  Does NOT create snowballs to prevent lag.
 * activeAnimations – A listing of [[animations|Pack Making: JSON: Animations]] for determining if this effector is active.  Leaving this blank will make for an effector that is always active.  Visibility transforms will turn the effector on and off.  Inhibitor and activator transforms may be used in conjunction with these for advanced on/off logic.
