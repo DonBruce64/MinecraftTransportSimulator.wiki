@@ -21,11 +21,3 @@ Each entry in the `connectionGroups` contains the following:
 * mounted – If true, then connecting vehicles will be mounted to this point rather than dragged.  Useful for things like flat-bed trailers, where you want the vehicle to stay in one place.
 * distance – How far away this connection can connect.  Defaults to 2 blocks if not set.
 * restricted - If true, then connecting vehicles will be restricted to only change in pitch, and won't allowed to yaw back and forth.
-* connectors – A list of connector objects.  These are rendered bits that appear when this connection is active.  MTS will render the model specified by modelName along a line from startingPos to endPos.  It will try to keep the connectors spaced evenly like treads, so keep this in mind when designing your connector, as there might be gaps if you have fractional distances.
-
-# Connector JSON
-Each connector consists of the following:
-* modelName – The name of the model for this connector.  All connector models should be placed the `assets/yourPackID/connectors` folder, irrespective of your pack structure.  The PNGs for each connector belong there as well.  As such, simply put the file-name of the connector you wish to use here and MTS will do the rest.
-* startingPos – The starting position for this connection.
-* endingPos – The starting position for this connection.
-* segmentLength – How long each segment of your connector is.  This is based on the model, as it tells MTS how often it needs to repeat rendering the model.
