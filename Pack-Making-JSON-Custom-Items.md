@@ -6,7 +6,7 @@ The final type of item you can make are food-based items.  These are pretty self
 
 # Inherited JSON
 Items inherit the following core JSON sections:
-* [[general|Pack Making: JSON: General]]
+* [[general|Pack Making JSON General]]
 
 # Item
 The `item` section is common to all items, and has the following parameters:
@@ -30,14 +30,14 @@ This section is only present on booklet items.  It has the following parameters:
 * textureWidth – How wide of a texture, in px, this booklet uses.  Used for ALL pages.
 * textureHeight – How high of a texture, in px, this booklet uses.  Used for ALL pages.
 * coverTexture – The name of the texture for the cover.  Should be prefixed by your modID and MUST be a power of 2.
-* titleText – A list of [[text|Pack Making: JSON: Text]] objects that make up the text for the title.
+* titleText – A list of [[text|Pack Making JSON Text]] objects that make up the text for the title.
 * pages – A list of Page objects that make up the pages of this booklet.
 
 ## Pages
 Each booklet consists of multiple pages.  Each page has multiple text sections.  By defining multiple pages and text sections, you can make a booklet with text literally anywhere.  Pages contain the following parameters:
 * pageTexture – The name of the texture for this page.  Each page may use a different texture, if desired.  However, all textures MUST be the same resolution as defined by textureWidth and textureHeight.
 * title – The title for this page that will be used to make the Table of Contents.  May be omitted if the Table of Contents is disabled.
-* pageText – An array of [[text|Pack Making: JSON: Text]] objects that make up the text for the page.  The only difference between these and most other text instances is the z-coord should always be 0, and the defaultText parameter is what will be rendered in the booklet.
+* pageText – An array of [[text|Pack Making JSON Text]] objects that make up the text for the page.  The only difference between these and most other text instances is the z-coord should always be 0, and the defaultText parameter is what will be rendered in the booklet.
 
 # Food
 This section is only present on food items.  It has the following parameters:
@@ -46,7 +46,7 @@ This section is only present on food items.  It has the following parameters:
 * hungerAmount – How much hunger this food item fills.  Must be a whole number.
 * saturationAmount – How much saturation this food has.  May be a decimal.
 * saturationAmount – How much saturation this food has.  May be a decimal.
-* effects – A optional list of [[effects|Pack Making: JSON: Potion Effects]].
+* effects – A optional list of [[effects|Pack Making JSON Potion Effects]].
 
 # Weapon
 This section is only present on weapons.  It has the following parameters:

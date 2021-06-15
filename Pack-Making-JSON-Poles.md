@@ -2,9 +2,9 @@ What's a city without road signs or traffic lights?  A bland street, that's what
 
 # Inherited JSON
 Poles inherit the following core JSON sections:
-* [[general|Pack Making: JSON: General]]
-* [[definitions|Pack Making: JSON: Definitions]]
-* [[rendering|Pack Making: JSON: Rendering]]
+* [[general|Pack Making JSON General]]
+* [[definitions|Pack Making JSON Definitions]]
+* [[rendering|Pack Making JSON Rendering]]
 
 # Pole
 All poles, no matter what they do, contain a `pole` section.  This tells MTS what type of pole the pole is, and a few other core things.  It contains the following parameters:
@@ -17,7 +17,7 @@ The base of any pole system is the `core`.  This component has `core` as the typ
 That being said, cores are designed to mix and match from packs.
 
 ## Traffic Signals
-Perhaps the most standard of lights, traffic signals consist of a model with various [[lights|Pack Making: Models: Lights]].  The lights you choose are wholly up to you.  This may include making fewer or more bulbs than the standard 3-light signal.  Say a 2-light unit for a crossing signal.
+Perhaps the most standard of lights, traffic signals consist of a model with various [[lights|Pack Making Models Lights]].  The lights you choose are wholly up to you.  This may include making fewer or more bulbs than the standard 3-light signal.  Say a 2-light unit for a crossing signal.
 
 ## Street Lights
 These are the simplest type of lights.  Designed for street accents, these cannot be controlled by a signal controller.

@@ -4,7 +4,7 @@ If you hadn't noticed already, the MTS instrument system works by taking a bunch
 
 # Inherited JSON
 Instruments inherit the following core JSON sections:
-* [[general|Pack Making: JSON: General]]
+* [[general|Pack Making JSON General]]
 
 # Components
 The JSON structure itself consists of a list of components, each representing an instrument rendering component that make up the instrument.  MTS iterates through all the component sections when rendering instruments, so however you set them is how the instrument will render.  Each instrument component represents a single rendering of a texture from the master instrument PNG file.  These components may be modified in multiple ways.  The standard way is for them to be rotated, translated, made invisible, have their lighting changed, or change what sections of the texture sheet they are pulling their texture from.  The do this via the following parameters:
@@ -15,13 +15,13 @@ The JSON structure itself consists of a list of components, each representing an
 * textureYCenter – Same as above, but for the y coordinate.
 * textureWidth – The width, in pixels, of the texture section to render.
 * textureHeight – The height, in pixels, of the texture section to render.
-* textObject – An optional [[text object|Pack Making: JSON: Text]].  If this textObject is set, then rendering off the instrument texture will not be performed.  Instead, text will be rendered using the parameters from the textObject.  Parameters are defined in section 6.3.2 Text Objects. However, there are the following points to note:
+* textObject – An optional [[text object|Pack Making JSON Text]].  If this textObject is set, then rendering off the instrument texture will not be performed.  Instead, text will be rendered using the parameters from the textObject.  Parameters are defined in section 6.3.2 Text Objects. However, there are the following points to note:
 > * The variable for the text value is fieldName.
 > * Scale is such that 1px text == 1px of the instrument texture.
 > * maxLength is not used for entering the value.  Rather, it adds leading 0s.  You may display a longer value than maxLength should you wish to do so.
 > * The value displayed is rounded to the nearest whole number.
 * textFactor – The factor to multiply the the returned value of the textObject's fieldName before displaying it.  Has no effect if no textObject is given.
-* animations – This is a list of [[ainmations|Pack Making: JSON: Animations]] that can be used to move this instrument based on the animation values.  Since instruments are 2D, only the z-axis is supported for rotation.  Similarly, only x and y translation is possible.  Additionally, the instrument Y-axis aligns with the y-axis of texture sheets.  Therefore, the +Y direction is down, and 0,0 is top-left.
+* animations – This is a list of [[ainmations|Pack Making JSON Animations]] that can be used to move this instrument based on the animation values.  Since instruments are 2D, only the z-axis is supported for rotation.  Similarly, only x and y translation is possible.  Additionally, the instrument Y-axis aligns with the y-axis of texture sheets.  Therefore, the +Y direction is down, and 0,0 is top-left.
 * rotateWindow – Normally MTS will get the texture based on the width and height specified and rotate that around the center point.  However, there may be a case, such as an instrument without a bezel, where you want the region of texture you're grabbing from the texture sheet to rotate, and the rendering of that texture to stay fixed.  If that is the case, set this value to true.  Note that if an animation has a non-zero center point, then the window will be rotated about that center point, not 0, 0.  This allows for a window that renders the outside of a dial, or other complex rotations.
 * extendWindow – Normally MTS tries to move the region of grabbed texture for translation.  If instead you want to change how much texture is grabbed, set this to true.  In this mode, MTS will move the upper bound of grabbed texture up by the translationVariable amount rather than offset the grabbed region.
 * moveComponent – Normally MTS tries to move the region of grabbed texture for translation.  If instead you want to move the location of where the texture is rendered, you can set this to be true.  This will lock the rendered window section in-place, and instead apply translations to the actual texture rendered position.

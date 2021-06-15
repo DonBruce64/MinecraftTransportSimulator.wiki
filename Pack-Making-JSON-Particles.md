@@ -6,7 +6,7 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 > * `drip` – The standard water/drip particle.  Falls down until it hits a block, then stops.
 > * `bubble` – The standard bubble particle.  Slowly floats up in water.  De-spawns when in air.
 > * `break` – Block breakage particles, spawned to match the texture of the block below the particle's spawning location.
-* activeAnimations - A listing of [[animations|Pack Making: JSON: Animations]] for determining if this particle should spawn.  Particles will only spawn when they first become active, unless spawnEveryTick is set.
+* activeAnimations - A listing of [[animations|Pack Making JSON Animations]] for determining if this particle should spawn.  Particles will only spawn when they first become active, unless spawnEveryTick is set.
 
 # Optional Parameters
 * spawnEveryTick - Foces this particle to spawn every tick it is active.  Useful for constant particle flows, like smoke.

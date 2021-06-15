@@ -15,7 +15,7 @@ Each entry in the `connectionGroups` contains the following:
 * connections - The list of connections for this group.
 
 # Connections
-* type – The type of connection.  This can be anything you want, but it is recommended to follow the [[conventions|Pack Making: General: Conventions]] to allow your pack to be compatible with other packs wishing to use the same connection.  Check the conventions `Tow` is a common one in use for a hitch position on vehicles that allows them to be towed by a tow truck, for example.
+* type – The type of connection.  This can be anything you want, but it is recommended to follow the [[conventions|Pack Making General Conventions]] to allow your pack to be compatible with other packs wishing to use the same connection.  Check the conventions `Tow` is a common one in use for a hitch position on vehicles that allows them to be towed by a tow truck, for example.
 * pos – The position of this connection on the vehicle.
 * rot – The rotation of this connection on the vehicle (used for mounted connections).
 * mounted – If true, then connecting vehicles will be mounted to this point rather than dragged.  Useful for things like flat-bed trailers, where you want the vehicle to stay in one place.

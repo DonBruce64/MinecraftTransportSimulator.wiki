@@ -4,20 +4,20 @@ Note that for every part, their JSON parameters and their prefix must match.  So
 
 # Inherited JSON
 Parts inherit the following core JSON sections:
-* [[general|Pack Making: JSON: General]]
-* [[definitions|Pack Making: JSON: Definitions]]
-* [[parts|Pack Making: JSON: Part Slots]]
-* [[collision|Pack Making: JSON: Collision]]
-* [[doors|Pack Making: JSON: Doors]]
-* [[connectionGroups|Pack Making: JSON: Connections]]
-* [[effects|Pack Making: JSON: Potion Effects]]
-* [[instruments|Pack Making: JSON: Instrument Slots]]
-* [[rendering|Pack Making: JSON: Rendering]]
+* [[general|Pack Making JSON General]]
+* [[definitions|Pack Making JSON Definitions]]
+* [[parts|Pack Making JSON Part Slots]]
+* [[collision|Pack Making JSON Collision]]
+* [[doors|Pack Making JSON Doors]]
+* [[connectionGroups|Pack Making JSON Connections]]
+* [[effects|Pack Making JSON Potion Effects]]
+* [[instruments|Pack Making JSON Instrument Slots]]
+* [[rendering|Pack Making JSON Rendering]]
 
 # Generic
 While every part type has its own section, this section is common to all parts.  Being generic, it is used on all parts to define their generic properties.  Note that some parameters in it may not apply on some parts, such as [wheels](#ground-devices) which define properties like height based on other parameters, but it will work on the majority of parts for more fine-tuning of things like interaction box size.  All parameters go in the `generic` section.
-* type – This is the type-name for the part you are creating.  This tells MTS what sections to load and how to interact with your part.  This needs to start with one of the names defined in the sections below (`engine`, `ground`, `seat`, etc.).  Note that you may, and are encouraged to, add suffixes to handle different part types.  Some common ones are `engine_car`, `ground_wheel`, and `gun_tripod`.  For a complete list of common suffixes, check the [[conventions|Pack Making: General: Conventions]].  Note that `generic` itself is an acceptable prefix, and is commonly used for parts that don't do anything except look cool, like spoilers, push-bars, and canvas tops.
-* customType – This parameter is optional and should only be used for parts that you need in specific places.  This will restrict this part to only work in [[part definitions|Pack Making: JSON: Part Slots]] with customTypes defined, and only if they contain this customType.
+* type – This is the type-name for the part you are creating.  This tells MTS what sections to load and how to interact with your part.  This needs to start with one of the names defined in the sections below (`engine`, `ground`, `seat`, etc.).  Note that you may, and are encouraged to, add suffixes to handle different part types.  Some common ones are `engine_car`, `ground_wheel`, and `gun_tripod`.  For a complete list of common suffixes, check the [[conventions|Pack Making General Conventions]].  Note that `generic` itself is an acceptable prefix, and is commonly used for parts that don't do anything except look cool, like spoilers, push-bars, and canvas tops.
+* customType – This parameter is optional and should only be used for parts that you need in specific places.  This will restrict this part to only work in [[part definitions|Pack Making JSON Part Slots]] with customTypes defined, and only if they contain this customType.
 * disableMirroring – This parameter is optional.  If included and set to true, this part, and all sub-parts, will not be mirrored, no matter the settings in the vehicle JSON. Useful on things like lights and signage, where mirroring would make the lights or signs render backwards, or on turrets where you don't want seats to mirror themselves.
 * useVehicleTexture – This parameter is optional.  If included and set to true, this part will use the texture of the vehicle rather than the texture that corresponds to the part. Useful for parts that need to pull vehicle textures for their rendering, such as tank turrets and vehicle bolt-on components.
 * width – The width of the part.
@@ -25,7 +25,7 @@ While every part type has its own section, this section is common to all parts. 
 * mass - The mass of the part.  Is normally 0, but may be used for generic parts or engines or the like.
 
 # Engines
-Engines are the most complex JSON in MTS.  While all engines use the same generic code under the hood, each application has specific tweaks that will need to be made.  For example, an aircraft engine that has propellers on it will need to have a propeller subPart to allow for a propeller to be placed on it, or an [[additionalPart on the vehicle|Pack Making: JSON: Part Slots]], should the propeller be a vehicle option rather than an engine option (such as a car that has a boat propeller for water travel).  Because of this, the forces that come out of your engine depend on what it's put in and what's attached to it more than anything else.  While engines have a “type” parameter, this is only used for classifying engines into distinct categories to prevent users from putting jet engines on semi trucks and has no effect on the engine itself.  The way the engine behaves is defined in the `engine` JSON section and contains the following parameters:
+Engines are the most complex JSON in MTS.  While all engines use the same generic code under the hood, each application has specific tweaks that will need to be made.  For example, an aircraft engine that has propellers on it will need to have a propeller subPart to allow for a propeller to be placed on it, or an [[additionalPart on the vehicle|Pack Making JSON Part Slots]], should the propeller be a vehicle option rather than an engine option (such as a car that has a boat propeller for water travel).  Because of this, the forces that come out of your engine depend on what it's put in and what's attached to it more than anything else.  While engines have a “type” parameter, this is only used for classifying engines into distinct categories to prevent users from putting jet engines on semi trucks and has no effect on the engine itself.  The way the engine behaves is defined in the `engine` JSON section and contains the following parameters:
 * isAutomatic – Should the engine change gears on its own.  This only affects cars and will prevent users from shifting into higher or lower gears using shiftUp and shiftDown. Instead, the engine will attempt to choose the best gear for the situation.  Note that MTS's automatic transmission system isn't the best and may get confused when gear ratios are close together.  For this reason, it is recommended to either use manual transmissions on vehicles with more than 5-6 gears, or to define the RPM at which a gear is shifted up or down via upShiftRPM and downShiftRPM.
 * disableAutomaticStarter - If true, the automatic starter will be distabled for this engine.  Instead, it must be started by hand.  Note that while normally this requires hitting the propeller, but in this case the engine itself may be hit too.  This is for outboard motors and the like.
 * starterPower – This is how much “oomph” the starter outputs on a single firing.  When the starter key is held the engine RPM will be increased by this amount every 4 ticks, or every 0.2 seconds.  Note that for engines with high loads, such as those with larger propellers, its quite possible to make a starter power that literally can't start the engine.
@@ -53,7 +53,7 @@ Engines are the most complex JSON in MTS.  While all engines use the same generi
 # Ground Devices
 It's a device, that touches the ground.  Therefore, it's a ground device part.  Simple, no?  Ground devices come in all shapes and sizes.  From the pinnacle of modern motion, wheels, to simple devices like pontoons, ground devices are the bread and butter of movement in MTS.  Unless you're making a boat, you'll probably need a few of these.  Ground device parameters are in the `ground` section and consist of the following:
 * isWheel – If true, then this part will be considered a wheel.  Wheels can transmit power from engines to the ground, making them the go-to choice for ground-based vehicles.
-* isTread – If true, then this part is considered a tread.  Treads are a special case, and therefore have special code and [[special rendering|Pack Making: Models: Treads]].
+* isTread – If true, then this part is considered a tread.  Treads are a special case, and therefore have special code and [[special rendering|Pack Making Models Treads]].
 * canFloat – If true, then this part will consider water blocks solid and will float on the top of them.  This may be used in conjunction with floating hitboxes.
 * width – How wide this part is.  Used for collision detection.
 * height – How tall this part is.  This is used as the min-max parameter.  In cars, this also affects the max ground speed as the rotation of a larger wheel will cause more movement than the rotation of a smaller wheel.
@@ -78,9 +78,9 @@ Seats allow users to ride vehicles and have a prefix and JSON section of `seat`.
 * heightScale – If included, the player's height will be scaled to this value when sitting in this seat.  Similar to widthScale, but this parameter will also affect the player's eye height.  Keep this in mind, as the lower you set this the lower they sit!
 
 # Guns
-What's a vehicle without guns?  That's right: it's a target!  If weaponized vehicles is your goal, you'll want to pay special attention to this and [[bullets|Pack Making: JSON: Bullets]], as they in tandem define the abilities and effects of the gun.
+What's a vehicle without guns?  That's right: it's a target!  If weaponized vehicles is your goal, you'll want to pay special attention to this and [[bullets|Pack Making JSON Bullets]], as they in tandem define the abilities and effects of the gun.
 
-Note that if a gun is placed as a part on a seat or an additionalPart on a vehicle where a seat is required to place it, then the gun will be controlled by the player in the seat.  The player may then rotate the gun to the direction they are facing.  The limits of how far the gun rotates and the speed at which it rotates is dictated by the gun's parameters, and the parameters of the [[part slot|Pack Making: JSON: Part Slots]].  Should a gun be placed on a vehicle normally it will be controlled by players in seats marked as controllers.  These guns can also rotate, though, so be mindful of this when designing tanks and other such vehicles.  All gun parameters are as follows:
+Note that if a gun is placed as a part on a seat or an additionalPart on a vehicle where a seat is required to place it, then the gun will be controlled by the player in the seat.  The player may then rotate the gun to the direction they are facing.  The limits of how far the gun rotates and the speed at which it rotates is dictated by the gun's parameters, and the parameters of the [[part slot|Pack Making JSON Part Slots]].  Should a gun be placed on a vehicle normally it will be controlled by players in seats marked as controllers.  These guns can also rotate, though, so be mindful of this when designing tanks and other such vehicles.  All gun parameters are as follows:
 * autoReload – If set, this causes the gun to automatically reload from the vehicle's inventory when its ammo count hits 0.  Guns will prefer to reload the same ammo that was previously in the gun, and will only reload different (yet compatible) ammo if the old ammo is not found.
 * handHeld – If set and true, then this gun part will be able to be held and fired from the player's hand.  All animations, and lighting applies here, so keep this in mind. If this is set, then handHeldNormalOffset and handHeldAimedOffset MUST be included!  Note that custom cameras will work when hand-held, but they will not be activated via the standard F5 cycling.  Instead, they will be activated when the player sneaks.  This is intended to allow for scopes and the like.
 * isSemiAuto – If set, the gun will only be able to be fired once per button press.
@@ -135,4 +135,4 @@ All effector parameters are contained in the `effector` sub-section as follows:
 > * planter: Will plant any plant-able items located in vehicle crate parts onto farmland. Does not work with cactus, reeds, or other non-farmland-based plants.
 > * plow: Turns dirt and grass into farmland, and coarse dirt into dirt.
 > * snowplow: Removes snow wherever it touches.  Does NOT create snowballs to prevent lag.
-* activeAnimations – A listing of [[animations|Pack Making: JSON: Animations]] for determining if this effector is active.  Leaving this blank will make for an effector that is always active.  Visibility transforms will turn the effector on and off.  Inhibitor and activator transforms may be used in conjunction with these for advanced on/off logic.
+* activeAnimations – A listing of [[animations|Pack Making JSON Animations]] for determining if this effector is active.  Leaving this blank will make for an effector that is always active.  Visibility transforms will turn the effector on and off.  Inhibitor and activator transforms may be used in conjunction with these for advanced on/off logic.

@@ -4,7 +4,7 @@ The first requirement for a light is that the object be prefixed with a &.
 
 The second requirement is that, should you wish to have lens flares, covers, or your light is the type that renders a beam, then all faces MUST consist of squares.  Triangles are only allowed if you're not rendering a beam, flare, or cover.  If you fail to follow this rule at best your lights will be all screwed up and at worst you'll crash the game when you try to render your model.
 
-The final requirement for lights is that you follow the light naming format.  This consists of 4 parts.  The [name](#names).  The [color](#colors), the [blink rate](#blink-rates) (usually for strobe lights and turn signals), and whether to render specific [light elements](#elements).  Because of these requirements, light names follow the format of `&OptionalTextNAME_COLOR_FLASH_ELEMENTS`, where `OptionalText` may be omitted, and is usually used for multiple lights that need to have different [[animations|Pack Making: JSON: Animations]] applied to them and can't be part of the same object.  As an example: a vehicle with two headlights would have two squares that are part of an object named &Headlight_FFFFFF_FFFFF_1111.
+The final requirement for lights is that you follow the light naming format.  This consists of 4 parts.  The [name](#names).  The [color](#colors), the [blink rate](#blink-rates) (usually for strobe lights and turn signals), and whether to render specific [light elements](#elements).  Because of these requirements, light names follow the format of `&OptionalTextNAME_COLOR_FLASH_ELEMENTS`, where `OptionalText` may be omitted, and is usually used for multiple lights that need to have different [[animations|Pack Making JSON Animations]] applied to them and can't be part of the same object.  As an example: a vehicle with two headlights would have two squares that are part of an object named &Headlight_FFFFFF_FFFFF_1111.
 
 Do note that when a light is not on MTS will render the face normally.  This means that the light face should be textured appropriately to prevent odd looking lights when they are not active.
 
@@ -26,7 +26,7 @@ This is the general name of the light that you want this object to be.  The foll
 * Headlight – For cars.  Comes on and shines a beam when lights are turned on.
 * EmergencyLight – For cars.  Comes on when emergency lights are turned on.
 * DaytimeLight – Comes on when any engine is on.
-* GenericLight – Always on.  Doesn’t require electricity.  Designed for use with [[animations|Pack Making: JSON: Animations]] to allow lights that don't follow any pre-defined on/off situation.
+* GenericLight – Always on.  Doesn’t require electricity.  Designed for use with [[animations|Pack Making JSON Animations]] to allow lights that don't follow any pre-defined on/off situation.
 
 Additionally, the following lights are used for pole-based blocks.
 * UnlinkedLight – Used on traffic signals and crossing signals.

@@ -14,7 +14,7 @@ These variables work on anything you create.
 * ground_distance – How far down the ground is from the object this variable is on.
 * cycle_XXX_YYY – This variable cycles between 0 and 1 at the interval specified.  It is unique, in that it has different formatting than most.  The formatting consists of two different numbers: XXX and YYY.  The first number, XXX, defines how long the cycle should run before repeating.  The second number, YYY, defines how many ticks to wait in the cycle before setting the variable to 1.  As an example, a variable named cycle_40_10 would result in a variable that would be off for 10 ticks, then on for 30 ticks, for a total of a 40-tick cycle time.
 
-In addition to the above variables, you may also specify a [[light name|Pack Making: Models: Lights#Names]] as a variable.  The format is lowercase like a regular variable.  In this case, the variable returns 0 when the light is off, and 1 when the light is on.  This is irrespective of the light's [[blink rate|Pack Making: Models: Lights#Blink Rates]], so keep this in mind.
+In addition to the above variables, you may also specify a [[light name|Pack Making Models Lights#Names]] as a variable.  The format is lowercase like a regular variable.  In this case, the variable returns 0 when the light is off, and 1 when the light is on.  This is irrespective of the light's [[blink rate|Pack Making Models Lights#Blink Rates]], so keep this in mind.
 
 # Vehicle Variables
 These variables are available only on vehicles.
@@ -66,7 +66,7 @@ These variables are available only on vehicles.
 ## Connection
 Connection (hitch and hookup) variables follow a slightly different format, as the connection system allows for multiple connections per vehicle.  The specific format is in the form of `connection_groupIndex_connectionIndex_animation`.  This is parsed as follows:
 * connection - Required, but does nothing outside telling the animation system this is a connection animation.
-* groupIndex - The index of the connectionGroup to use in the list of [[connectionGroups|Pack Making: JSON: Connections]] defined in this vehicle's JSON.
+* groupIndex - The index of the connectionGroup to use in the list of [[connectionGroups|Pack Making JSON Connections]] defined in this vehicle's JSON.
 * connectionIndex - The index of the connection inside the connectionGroup to use.
 * animation - the animation requested for this connection, one of the following:
 > * connected – 1 if the connection is connected, 0 if not.
@@ -75,10 +75,10 @@ Connection (hitch and hookup) variables follow a slightly different format, as t
 > * yaw – The yaw angle between this vehicle and the connected vehicle, or 0 if nothing is connected.
 
 ## Doors
-You can also specify any created [[doors|Pack Making: JSON: Doors]] as variables.  The value for the door will be 0 if the door is closed, and 1 if the door is open.  You can use this in conjunction with duration/delay code to get smooth animations and finer details should you wish.
+You can also specify any created [[doors|Pack Making JSON Doors]] as variables.  The value for the door will be 0 if the door is closed, and 1 if the door is open.  You can use this in conjunction with duration/delay code to get smooth animations and finer details should you wish.
 
 # Part Variables
-These variables are used on parts.  The part to use them on must be specified as defined according to the [[Variable Hierarchy|Pack Making: JSON: Animations#Variable Hierarchy]].  Each variable is prefixed by the part type that uses it.  Parts may also use any vehicle variable.
+These variables are used on parts.  The part to use them on must be specified as defined according to the [[Variable Hierarchy|Pack Making JSON Animations#Variable Hierarchy]].  Each variable is prefixed by the part type that uses it.  Parts may also use any vehicle variable.
 ## All Parts
 * part_present – 1 if the part specified is present, 0 if not.
 
@@ -150,7 +150,7 @@ Propellers:
 
 ## Seats
 * seat_occupied – 1 if the seat has a rider, 0 if it doesn’t.
-* seat_occupied_client – 1 if the seat is being ridden by the current client player.  May NOT be used on servers, so don't put this in part-movement animations.  Rather, this may only go in animations inside [[rendering|Pack Making: JSON: Rendering]] sections.
+* seat_occupied_client – 1 if the seat is being ridden by the current client player.  May NOT be used on servers, so don't put this in part-movement animations.  Rather, this may only go in animations inside [[rendering|Pack Making JSON Rendering]] sections.
 * seat_rider_yaw – Current yaw of the rider of this seat relative to the vehicle, in degrees. This allows things like cameras that aren’t tied to a gun, or moving spotlights.
 * seat_rider_pitch – Like above, but for pitch.
 

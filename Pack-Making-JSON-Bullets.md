@@ -1,12 +1,12 @@
 Bullets are a bit of an odd case, as they're neither a particle, nor a part.  Rather, they're special client-side entities that fly around and hit things.  As such, they're in their own special section.
 
-Bullets are pretty simple.  They only have a few parameters that define their basic properties, as the good chunk of the complex work of actually firing the bullet is done by the [[gun|Pack Making: JSON: Parts#Guns]].  As to damage dealt, that is dependent on the speed and size of the bullet, and cannot be directly configured in the JSON (though some bullet types will do more damage than others).  As such, you'll likely be making bullets and guns in tandem.  Or you could just use some ready-made ammunition, though it seems like every gun takes a super-special round, so that's less likely than one might think.  All bullet-specific parameters are contained in the `bullet` sub-section:
+Bullets are pretty simple.  They only have a few parameters that define their basic properties, as the good chunk of the complex work of actually firing the bullet is done by the [[gun|Pack Making JSON Parts#Guns]].  As to damage dealt, that is dependent on the speed and size of the bullet, and cannot be directly configured in the JSON (though some bullet types will do more damage than others).  As such, you'll likely be making bullets and guns in tandem.  Or you could just use some ready-made ammunition, though it seems like every gun takes a super-special round, so that's less likely than one might think.  All bullet-specific parameters are contained in the `bullet` sub-section:
 
 # Inherited JSON
 Bullets inherit the following core JSON sections:
-* [[general|Pack Making: JSON: General]]
-* [[definitions|Pack Making: JSON: Definitions]]
-* [[rendering|Pack Making: JSON: Rendering]]
+* [[general|Pack Making JSON General]]
+* [[definitions|Pack Making JSON Definitions]]
+* [[rendering|Pack Making JSON Rendering]]
 
 # Bullet
 * types – A list of types describing the bullet.  This defines how it inflicts damage on whatever it hits.  For a normal bullet, you can leave this list empty, but it must be includes to load your bullet into the game! Valid types are:
@@ -18,7 +18,7 @@ Bullets inherit the following core JSON sections:
 * diameter – The diameter of the bullet.  This determines what guns can fire it, as well as the damage it inflicts.
 * caseLength – The case length of the bullet.  This determines what guns can fire it, but does not affect damage.  Units are in mm.
 * blastStrength – Only affects explosive bullets.  The damage dealt and size of the blast radius are normally determined by the diameter of the bullet, but you can override that by setting this value. A value of 1 is about equivalent to a single block of TNT. Useful if you want a little more oomph in your explosions, or if you want to tone them down.
-* armorPenetration – How much armor this bullet can penetrate.  This allows the bullet to pass through any [[collision boxes|Pack Making: JSON: Collision]] with armorThickness set less than this value.  Note that as the bullet slows down, this value will decrease, so a bullet with 100 penetration may not pass through a collision box with 90 armor if it slows down enough prior to contact.
+* armorPenetration – How much armor this bullet can penetrate.  This allows the bullet to pass through any [[collision boxes|Pack Making JSON Collision]] with armorThickness set less than this value.  Note that as the bullet slows down, this value will decrease, so a bullet with 100 penetration may not pass through a collision box with 90 armor if it slows down enough prior to contact.
 * proximityFuze – Causes the bullet to detonate when it is this many blocks away from either a block, or its target (if it's a guided bullet).  This allows things like missiles and artillery rounds that blow up in the air right above the target or the ground, ensuring that the target receives some of the blast rather than it all going into the ground.
 * airBurstDelay – Causes the bullet to explode or despawn after this many ticks. This is a “dumber” cousin of the proximityFuze, but may be useful for anti-aircraft rounds that explode in mid-air.
 * slowdownSpeed – How much velocity, each tick, should be deducted from the bullet's velocity.

@@ -2,8 +2,8 @@ For MTS to even consider something as a pack, it must have a packdefinition.json
 * packID – The ID for your pack.  This must be unique!
 * packName – A name for your pack.  Used in GUIs and creative tabs.
 * packItem – The name of the item that will be the icon for the creative tab.  Leave blank to have the icon cycle through all items.
-* fileStructure – A number that represents the [[file structure|Pack Making: General: File Structure]] of this pack.  0 is default, 1 is layered, and 2 is modular.
-* externalSkinsInOwnTab – If this is true, then any [[skins|Pack Making: JSON: Skins]] added by any packs for content in this pack will appear in their tab rather than this pack's tab.
+* fileStructure – A number that represents the [[file structure|Pack Making General File Structure]] of this pack.  0 is default, 1 is layered, and 2 is modular.
+* externalSkinsInOwnTab – If this is true, then any [[skins|Pack Making JSON Skins]] added by any packs for content in this pack will appear in their tab rather than this pack's tab.
 * internalSkinsInOwnTab – If this is true, then any skins added by this pack for other packs will appear in this pack's tabs rather than the other pack's tabs.
 * activators – A mapping of sub-directories to lists that tells MTS what packs or mods are required to load packs from the specified sub-directory.  This is a key-list mapping, where the key is the sub-directory, and the list is a list of one or more mods or packs that must be present to load files from this sub-directory.  A list with no entries implies that files from this sub-directory will always be loaded (unless blocked by a blocker).
 * blockers – Like activators, but instead MTS will block loading files from this directory if the a pack or mod in the list is loaded.  Allows for switching of loading if a mod is present from one directory to another.

@@ -15,17 +15,17 @@ Model alignment is critical to proper model functionality, as it will determine 
 
 For cars, it should be at the center of the rear differential, or slightly forwards.  Note that if your vehicle has multiple rear axles you should put 0,0,0 at the front-most axle.  This is because MTS considers all wheels aft of 0,0,0 to be rear wheels, and if you have your vehicle be rear-wheel drive you will not have all the rear wheels drive the vehicle if you don't have them all aft of the center point.  Also note that for tanks and other tracked vehicles, the center should line up with the rear of the back of the track.
 
-For parts, centering is defined via the communal [[pack conventions|Pack Making: General: Conventions]].
+For parts, centering is defined via the communal [[pack conventions|Pack Making General Conventions]].
 
 For block-based models like decor and signs, the model will be centered at 0,0,0, with that point being the center-ground of the model.  So for a model of 1 block in size, you'd extend -0.5->0.5 in the X and Z directions, and 1.0 in the Y-direction.  This is done to ensure proper rotation of the model when placed, which is not possible with normal MC-based centering on the edge of blocks.
 
 # Special Functions
 There are some things that can be done with models that is beyond the normal rendering of a texture on a model and require you to modify your model in special ways.  These are:
-* [[Making parts of your model animate.|Pack Making: JSON: Animated Objects]]
-* [[Making parts of your model support translucency.|Pack Making: Models: Translucency]]
-* [[Adding dynamic treads to your model.|Pack Making: Models: Treads]]
-* [[Lighting up parts of your model.|Pack Making: Models: Lights]]
-* [[Adding windows that can have their visibility toggled.|Pack Making: Models: Windows]]
-* [[Making parts of your model able to pull textures from online sources.|Pack Making: Models: Online Textures]]
+* [[Making parts of your model animate.|Pack Making JSON Animated Objects]]
+* [[Making parts of your model support translucency.|Pack Making Models Translucency]]
+* [[Adding dynamic treads to your model.|Pack Making Models Treads]]
+* [[Lighting up parts of your model.|Pack Making Models Lights]]
+* [[Adding windows that can have their visibility toggled.|Pack Making Models Windows]]
+* [[Making parts of your model able to pull textures from online sources.|Pack Making Models Online Textures]]
 
 All of these will require your model to be set up appropriately to make use of them, so if you plan on doing so ensure you have read the section and understand what is required.

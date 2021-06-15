@@ -4,15 +4,15 @@ To ensure your vehicle's model is correct you can simply replace any OBJ model i
 
 # Inherited JSON
 Vehicles inherit the following core JSON sections:
-* [[general|Pack Making: JSON: General]]
-* [[definitions|Pack Making: JSON: Definitions]]
-* [[parts|Pack Making: JSON: Part Slots]]
-* [[collision|Pack Making: JSON: Collision]]
-* [[doors|Pack Making: JSON: Doors]]
-* [[connectionGroups|Pack Making: JSON: Connections]]
-* [[effects|Pack Making: JSON: Potion Effects]]
-* [[instruments|Pack Making: JSON: Instrument Slots]]
-* [[rendering|Pack Making: JSON: Rendering]]
+* [[general|Pack Making JSON General]]
+* [[definitions|Pack Making JSON Definitions]]
+* [[parts|Pack Making JSON Part Slots]]
+* [[collision|Pack Making JSON Collision]]
+* [[doors|Pack Making JSON Doors]]
+* [[connectionGroups|Pack Making JSON Connections]]
+* [[effects|Pack Making JSON Potion Effects]]
+* [[instruments|Pack Making JSON Instrument Slots]]
+* [[rendering|Pack Making JSON Rendering]]
 
 # Motorized
 This section is for all vehicles and defines things like fuel capacity and where to put instruments and controls.
@@ -29,7 +29,7 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * hasIncrementalThrottle - Set this to true if you want the vehicle to have incremental throttle.  This is only active for vehicles that are not aircraft, and will give the vehicle an aircraft-like throttle that increments in 1/100 units when the gas is pressed, and decrements in 1/100 units when the brake is pressed.  Mainly for boats and other constant-throttle vehicles.
 * emptyMass – The mass of this vehicle, when empty, in kg.  Note that fuel, cargo, players, and player inventories all count as weight, so this mass will not be the mass of the vehicle during normal operation.  Not too important in cars, but in aircraft this value should be as close to the real-life value as possible to avoid physics issues.
 * fuelCapacity – The fuel capacity of this vehicle, in mb.
-* defaultFuelQty – If this is set, this vehicle will come pre-fueled with the specified fuel amount.  Note that an engine must be present for MTS to know what type of fuel is required, so make sure you set one via a defaultPart in a [[part slot|Pack Making: JSON: Part Slots]].
+* defaultFuelQty – If this is set, this vehicle will come pre-fueled with the specified fuel amount.  Note that an engine must be present for MTS to know what type of fuel is required, so make sure you set one via a defaultPart in a [[part slot|Pack Making JSON Part Slots]].
 * downForce – The amount of steering force output for cars. The value functions between 0 and 1, with 1 being full steering force at any speed and 0 being normal MTS steering force.
 * overSteer – Controls the amount of spinning force a vehicle has while skidding. Can be set to negative for understeer. In most applications, it is ideal to use this in combination with downForce. anything under 8 or 9 should be good, except for specific cases.
 * axleRatio – The gear ratio present for the axle of this vehicle.  This is a constant, vehicle-specific ratio that will be multiplied with the gear ratio of the currently-selected gear of the engine to determine the rotation of the wheels.  A good many cars have a 3.55 ratio, but other of course are possible.  All depends on how much power you expect your engine to have, and how fast you want your car to go.  Note that this parameter is required if you want your engine to drive wheels and you have isFrontWheelDrive or isRearWheelDrive set.
