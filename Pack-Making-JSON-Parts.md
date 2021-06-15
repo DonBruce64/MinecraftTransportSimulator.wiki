@@ -124,7 +124,7 @@ Interactable is a generic bucket for parts that can be interacted with.  These p
 * feedsVehicles – If set, this part's inventory can be used by the vehicle and its parts.  This does not affect loader/unloader operations.
 * inventoryUnits – If this part is a crate or barrel, this defines the size of its inventory. This is also what is used for min/max value calculations on vehicles.  For crates, this is how many rows (of 9 slots) the inventory has.  For barrels, this is how many buckets the barrel can store x10.  The idea being that 1 unit for crates holds a bit less than 1 unit of barrels, as with barrels you're storing the raw material, and not the container.
 * inventoryTexture – The texture for the GUI for this interactable part.  Only used if this part has a GUI (such as crates).  If not set, the default is used.
-* crafting - A optional crafting definition for this interactable.  Requires an interactable type of crafting_bench to do anything.
+* crafting - A optional [[crafting definition|Pack Making JSON Crafting Definition]] for this interactable.  Requires an interactable type of crafting_bench to do anything.
 
 # Effector
 Effectors are parts that effect the world they are in.  Different effectors do different things, but the one thing they have in common is they do something with blocks in the world.  Unlike interactable parts, they do not have any inventories or GUIs.  To have such functionality, they should be combined with an interactable part.  For example, a planter combined with a crate to hold seeds for the planter.  The area of effect of an effector is defined by the collision boxes of the effector.  Keep this in mind, as an effector with lots of collision will effect lots of blocks and may cause lag.
