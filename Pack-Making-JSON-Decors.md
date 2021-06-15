@@ -18,6 +18,6 @@ The `decor` section has the following parameters:
 * height – How high a decor is.  1 is a full block height.  Numbers over 1 will result in unpredictable operations, so don't use them.
 * depth – How deep a decor is.  1 is a full block depth.  Numbers over 1 will result in unpredictable operations, so don't use them.
 Additionally, decor may be used to craft items.  The items it can craft are defined by the following parameters.
-* itemTypes – A optional list of item types this decor can craft.  This is the first layer of filtering, and restricts the items displayed to only crafting items that have the same type.  Valid types correspond to JSON definition, and include `vehicle`, `part`, `instrument`, `item`, `decor`, `booklet`, and `pole`.
-* partTypes – A optional list of part types this decor can craft.  Only used to filter `part` itemTypes.  For example, adding `engine` would allow the decor to craft all engines, but adding `engine_car` and `engine_boat` would prevent it from crafting aircraft engines.
-* items – A list of items this decor may craft.  This overrides all other filters, and may be used to specify exactly what this decor may craft.
+* crafting – An optional [[crafting definition|Pack Making JSON Crafting Definition]] for this decor.  If this is included, the decor will open a GUI for crafting pack components when clicked.
+* inventoryUnits – An optional number of inventory units for this decor.  If set, it will make this decor act like a chest and hold items.  This is how many rows (of 9 slots) the inventory has.
+* inventoryTexture – The texture for the GUI if the decor has an inventory.  Only used if this decor has an inventory.  If not set, the default is used.
