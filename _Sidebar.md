@@ -49,7 +49,7 @@
   * [[Connection Groups|Pack Making JSON Connections]]
   * [[Effects|Pack Making JSON Potion Effects]]
   * [[Rendering|Pack Making JSON Rendering]]
-    * [[Particles|Pack Making JSON Text]]
+    * [[Text Objects|Pack Making JSON Text]]
     * [[Pack Making JSON Animated Objects]]
     * [[Sounds|Pack Making JSON Sounds]]
     * [[Particles|Pack Making JSON Particles]]
