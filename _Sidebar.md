@@ -1,7 +1,7 @@
 # [[Home]]
 
 
-### Starting Info:
+### Getting Started:
 * [[Pack Making General Introduction]]
 * [[Pack Making General Master File]]
 * [[Pack Making General File Structure]]
