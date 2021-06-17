@@ -156,6 +156,9 @@ Propellers:
 
 ## Effectors
 * effector_active – 1 if the effector is active, 0 if not.
+* effector_drill_broken – How many blocks this effector has broken, if it is a drill.
+* effector_drill_max – How many blocks this effector can break, if it is a drill.
+* effector_drill_percentage – A percentage of how many blocks the effector has broken, as a drill, compared to the max number of blocks it can break.
 
 
 # Block Variables
