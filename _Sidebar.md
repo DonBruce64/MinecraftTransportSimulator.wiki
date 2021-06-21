@@ -106,3 +106,7 @@
 * **[[Pack Making JSON Custom Items]]**
   * [[General|Pack Making JSON General]]
   * [[Item|Pack Making JSON Custom Items#Item]]
+  * [[Booklet|Pack Making JSON Custom Items#Booklet]]
+    * [[Pages|Pack Making JSON Custom Items#Pages]]
+  * [[Food|Pack Making JSON Custom Items#Food]]
+  * [[Weapon|Pack Making JSON Custom Items#Weapon]]
