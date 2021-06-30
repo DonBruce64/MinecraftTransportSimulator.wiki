@@ -33,6 +33,8 @@ These variables are available only on vehicles.
 * electric_power – The current level of electric power in the vehicle. Vehicles start with 12V, but can go up to 14V when running, or 0V when dead.
 * electric_usage – The usage of electricity, in V per second.
 * elevator – The current elevator angle, in degrees.
+* enginesOn – 1 if any engine has the switch in the ON position, 0 if none do.  This does not mean the engine is running, just it *could* be running.
+* enginesRunning – 1 if any engine is currently running and providing power.  0 if none are.
 * flaps_actual – The actual flap angle, in degrees.
 * flaps_setpoint – The current flap setpoint, in degrees.
 * flaps_moving – 1 if the flaps are moving to their set-point.  0 if the flaps are at their setpoint.
