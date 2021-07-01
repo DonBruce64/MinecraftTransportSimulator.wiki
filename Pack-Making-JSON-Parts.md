@@ -23,6 +23,7 @@ While every part type has its own section, this section is common to all parts. 
 * width – The width of the part.
 * height – The height of the part.
 * mass - The mass of the part.  Is normally 0, but may be used for generic parts or engines or the like.
+* activeAnimations – A listing of animation objects for determining if this part is active.  Leaving this blank will make for a part that is always active.  Visibility transforms will turn the part on and off.  Inhibitor and activator transforms may be used in conjunction with these for advanced on/off logic.  The exact thing that an 'active' part does depends on the part.  Effectors only effect when they are active.  Guns can only be used when active.  Seats can only be sat in when active.  etc.
 
 # Engines
 Engines are the most complex JSON in MTS.  While all engines use the same generic code under the hood, each application has specific tweaks that will need to be made.  For example, an aircraft engine that has propellers on it will need to have a propeller subPart to allow for a propeller to be placed on it, or an [[additionalPart on the vehicle|Pack Making JSON Part Slots]], should the propeller be a vehicle option rather than an engine option (such as a car that has a boat propeller for water travel).  Because of this, the forces that come out of your engine depend on what it's put in and what's attached to it more than anything else.  While engines have a “type” parameter, this is only used for classifying engines into distinct categories to prevent users from putting jet engines on semi trucks and has no effect on the engine itself.  The way the engine behaves is defined in the `engine` JSON section and contains the following parameters:
@@ -137,7 +138,6 @@ All effector parameters are contained in the `effector` sub-section as follows:
 > * plow: Turns dirt and grass into farmland, and coarse dirt into dirt.
 > * snowplow: Removes snow wherever it touches.  Does NOT create snowballs to prevent lag.
 > * drill: Removes blocks matching the parameters from the world when touched.
-* activeAnimations – A listing of [[animations|Pack Making JSON Animations]] for determining if this effector is active.  Leaving this blank will make for an effector that is always active.  Visibility transforms will turn the effector on and off.  Inhibitor and activator transforms may be used in conjunction with these for advanced on/off logic.
 * drillHardness – How hard a block the effector can break.  Only valid for drills.
 * drillSpeed – How fast a drill can break a block at the specified hardness.  Softer blocks will break quicker.
 * drillDurability – "How many blocks the drill can break before it itself breaks.
