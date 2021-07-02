@@ -23,6 +23,7 @@ While every part type has its own section, this section is common to all parts. 
 * width – The width of the part.
 * height – The height of the part.
 * mass - The mass of the part.  Is normally 0, but may be used for generic parts or engines or the like.
+* movementAnimations – This is a list of animations that can be used to move this part based on the animation values. This movement applies before the movement defined in the part slot.  This is primarily used to move the part based on properties of sub-parts, mostly for guns, but may be used for other things.
 * activeAnimations – A listing of animation objects for determining if this part is active.  Leaving this blank will make for a part that is always active.  Visibility transforms will turn the part on and off.  Inhibitor and activator transforms may be used in conjunction with these for advanced on/off logic.  The exact thing that an 'active' part does depends on the part.  Effectors only effect when they are active.  Guns can only be used when active.  Seats can only be sat in when active.  etc.
 
 # Engines
