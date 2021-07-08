@@ -17,6 +17,7 @@
   * [[Pack Making Models Lights]]
   * [[Pack Making Models Windows]]
   * [[Pack Making Models Online Textures]]
+* [[Pack Making JSON Animation Variables]]
 
 
 ### JSON:
