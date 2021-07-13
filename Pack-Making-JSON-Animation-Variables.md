@@ -119,6 +119,7 @@ These variables are used on parts.  The part to use them on must be specified as
 * gun_active – 1 if the gun is active (selected), 0 it it's not.  Note that guns without controllers cannot be active as there's nobody controlling them.
 * gun_firing – 1 if the gun is firing bullets, 0 it it's not.  Note that a gun will still be marked as firing even if there are no bullets to fire, as it's trying to fire bullets. 
 * gun_fired – 1 on the tick the gun fires a bullet, 0 otherwise.  Useful for triggering sounds when a bullet is fired.
+* gun_lockedon – 1 if the gun is currently locked-on to any entity.  Only valid when this gun contains a bullet with lock-on functionality.
 * gun_pitch – Current gun pitch, in degrees.
 * gun_yaw – Current gun yaw, in degrees.
 * gun_pitching – 1 if the gun is changing pitch, 0 if it's not.
