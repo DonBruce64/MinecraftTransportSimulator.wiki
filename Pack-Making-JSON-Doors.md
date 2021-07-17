@@ -4,6 +4,7 @@ Doors are like [[collision boxes|Pack Making JSON Collision]], except they don't
 * openPos – Like closedPos, but for the door being open.
 * width – The width of this collision box, in meters.  Note that since the pos parameter is the center of the box the box will actually extend ½ the width in the X and Z direction.
 * height – Same as width, just for the Y direction.
+* armorThickness – How much armor this box has.  If a [[bullet|Pack Making JSON Parts#Bullets]] hits a box with an armor thickness greater than its penetration, then the bullet will be stopped and register a collision.  Note that bullets loose penetration over distance, so this is only valid for point-blank range.
 * closedByDefault – Normally, all doors are open when the vehicle is spawned to let players access core areas such as the engine bay and interior to put in engines and seats.  However, this may not be desirable for some doors.  Setting this to true will make the door closed when the vehicle is spawned rather than open.
 * closeOnMovement – If true, then this door will automatically close when the vehicle starts moving.  Useful for cars when you don't want to close all the doors, but still want them to work individually when stopped.
 * activateOnSeated – If true, then this door will automatically close when the player sits in any linked part that references this door, and will automatically open when they leave the linked part.  Useful to prevent the need to close the door when you get into a vehicle, and open it when you leave it.
