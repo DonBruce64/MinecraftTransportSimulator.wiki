@@ -186,6 +186,8 @@ The following variables are <axis>-based, and can have the following suffixes: u
 * fuelpump_active – 1 if pump is connected to a vehicle, 0 if not.
 * fuelpump_stored – The current amount of fuel stored in the fuel pump, in mb.
 * fuelpump_dispensed – The amount of fuel dispensed from the fuel pump, in mb.
+* fuelpump_free– Returns 1 if this fuel pump is free (has no prices set).  0 otherwise.
+* fuelpump_purchased – Returns the current amount of fuel purchased from this pump.  Note that this goes down as the pump fills up with fuel, to eventually be 0 when the pump has pulled-in all the purchased fuel.
 
 ## Radios
 * radio_active – 1 if radio is playing, 0 if not.
