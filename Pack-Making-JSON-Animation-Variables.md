@@ -105,6 +105,7 @@ These variables are used on parts.  The part to use them on must be specified as
 * engine_gearshift_hhorizontal – Used to rotate the gearshift left and right for H-pattern shifters.  If an engine with only two gears (R, N, 1) is present, this will always be 0.  Otherwise, 5 degrees will be put between all columns, except when there's only 3 or 4 gears, in which case it will be 10.  So for a 5-speed this will range from -5 to 5, with a stop at 0 for gears 3 and 4.  Is 0 degrees when in neutral gear.
 * engine_clutch_upshift – This variable is normally 0, but goes to 1 whenever the engine is shifted up.  It stays at this value for the duration of clutchTime as specified in the engine.  If clutchTime is 0, then this variable will always return 0.
 * engine_clutch_downshift – Like engine_clutch_upshift, but for downshifting.
+* engine_reversed – 1 if the engine is in a reverse gear, 0 if not.  Basically, a more continent way to do animations for reversing things instead of clamped gear checks.
 * engine_magneto – Current magneto state.  0 if off 1 if on.  For engines without their own magneto button, this will return 1 when the key is in the ON position.
 * engine_starter – Current starter state.  0 if off 1 if on.
 * engine_running – 1 if the engine is running, 0 if it is not.
