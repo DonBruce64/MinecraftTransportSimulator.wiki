@@ -24,7 +24,7 @@ There are some things that can be done with models that is beyond the normal ren
 * [[Making parts of your model animate.|Pack Making JSON Animated Objects]]
 * [[Making parts of your model support translucency.|Pack Making Models Translucency]]
 * [[Adding dynamic treads to your model.|Pack Making Models Treads]]
-* [[Lighting up parts of your model.|Pack Making Models Lights]]
+* [[Lighting up parts of your model.|Pack Making JSON Lights]]
 * [[Adding windows that can have their visibility toggled.|Pack Making Models Windows]]
 * [[Making parts of your model able to pull textures from online sources.|Pack Making Models Online Textures]]
 
