@@ -190,6 +190,7 @@ These variables are used on blocks like decor and poles.  Each variable is speci
 The following variables are <axis>-based, and can have the following suffixes: up, down, north, south, east, west, northeast, northwest, southeast, southwest.
 * neighbor_present_<axis> – 1 if a block is present at this axis relative to the block.
 * solid_present_<axis> – 1 if a block with a solid face is present at this axis relative to the block.  Note that the entire block may not be solid; this is only for the face.  Sideways stairs are one such block that may return 1 here sometimes depending on orientation.
+* linked – Only valid for traffic signals.  1 if the signal is linked with a signal controller, 0 otherwise.
 
 ## Fuel Pumps
 * fuelpump_active – 1 if pump is connected to a vehicle, 0 if not.
