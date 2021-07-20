@@ -14,8 +14,6 @@ These variables work on anything you create.
 * ground_distance – How far down the ground is from the object this variable is on.
 * XXX_YYY_ZZZ_cycle – This variable cycles between 0 and 1 at the interval specified.  It is unique, in that it has different formatting than most.  The formatting consists of three different numbers: XXX, YYY, and ZZZ.  The first number, XXX, defines how many ticks the variable should be off from the start of the cycle.  The second number, YYY, defines how many ticks the variable should be on in the cycle after the XXX time.  The third number, ZZZ, defines how long the variable should be off before repeating.  As an example, a variable named 5_10_40_cycle would result in a variable that would be off for 5 ticks, then on for 10 ticks, then off for 40 ticks, for a total of a 55-tick cycle time.  Note that you may omit the XXX portion and MTS will assume it to be 0.
 
-In addition to the above variables, you may also specify a [[light name|Pack Making Models Lights#Names]] as a variable.  The format is lowercase like a regular variable.  In this case, the variable returns 0 when the light is off, and 1 when the light is on.  This is irrespective of the light's [[blink rate|Pack Making Models Lights#Blink Rates]], so keep this in mind.
-
 # Vehicle Variables
 These variables are available only on vehicles.
 * acceleration – The change in velocity of the vehicle.
@@ -64,6 +62,16 @@ These variables are available only on vehicles.
 * turn_indicator – Like the above, but in this case it's only the current change in yaw.
 * vertical_speed – The vertical speed of the vehicle.  Either positive or negative depending on vehicle motionY.
 * yaw – The yaw of the vehicle, in degrees.
+
+One may also use a vehicle-based light as a variable.  These are the lights that come on when the switches in the panel are pressed.  The possible variable names are:
+* navigation_light
+* strobe_light
+* taxi_light
+* landing_light
+* running_light
+* headlight
+* left_turn_signal
+* right_turn_signal
 
 ## Connection
 Connection (hitch and hookup) variables follow a slightly different format, as the connection system allows for multiple connections per vehicle.  The specific format is in the form of `connection_groupIndex_connectionIndex_animation`.  This is parsed as follows:
