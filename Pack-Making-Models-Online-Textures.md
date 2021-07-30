@@ -2,4 +2,4 @@ Using online textures is fairly simple.  To start, you'll need to make an object
 
 When the online texture is bound to this object, it will apply however you have your UV-mapping set.  As such, you will likely need to adjust your mapping for two textures.  The main model will map to the main model's texture, and the online portion will be mapped to handle a different texture.
 
-After creating the model, you will need to add a [[textObject][Pack Making JSON Text]] to the main JSON of the content.  This is because users need a way to enter a URL.  In that case, the only requirement is that the fieldName is the same name as the object in the model.  This means that you may have multiple online texture slots on the same model, provided they don't share the same name.
+After creating the model, you will need to add a [[textObject|Pack Making JSON Text]] to the main JSON of the content.  This is because users need a way to enter a URL.  In that case, the only requirement is that the fieldName is the same name as the object in the model.  This means that you may have multiple online texture slots on the same model, provided they don't share the same name.
