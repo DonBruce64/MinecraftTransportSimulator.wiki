@@ -159,6 +159,7 @@ Propellers:
 * ground_isflat – 1 if the ground device is flat, 0 if not.
 * ground_striking – 1 if the ground device has just struck a block.  More formally, this happens when the ground device changes RPM suddenly, like when an airplane lands and the wheels start turning.  Only valid for ground devices flagged as isWheel.
 * ground_skidding – 1 if the ground device is turning, but slipping on the block below it.  Used for skidding animations for burnouts.
+* ground_slipping – 1 if the ground device is trying to turn the vehicle, but slipping on the block below it.  Used for slipping animations on turns.
 
 ## Seats
 * seat_occupied – 1 if the seat has a rider, 0 if it doesn’t.
