@@ -12,6 +12,7 @@
 ### Models:
 * [[Pack Making Models Model Requirements]]
   * [[Pack Making JSON Animated Objects]]
+    * [[Pack Making JSON Animations]]
   * [[Pack Making Models Translucency]]
   * [[Pack Making Models Treads]]
   * [[Pack Making JSON Lights]]
