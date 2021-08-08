@@ -127,6 +127,7 @@ Interactable is a generic bucket for parts that can be interacted with.  These p
 > * furnace – Works as a standard furnace when clicked.  Required standard fuel for furnace operations; does not use vehicle fuel for smelting operations.
 > * brewing_stand – Works as a standard brewing stand when clicked.
 * feedsVehicles – If set, this part's inventory can be used by the vehicle and its parts.  This does not affect loader/unloader operations.
+* canBeOpenedInHand – If set, this inventory will be able to be opened while in the player's hand.  Only valid for chests.
 * inventoryUnits – If this part is a crate or barrel, this defines the size of its inventory. This is also what is used for min/max value calculations on vehicles.  For crates, this is how many rows (of 9 slots) the inventory has.  For barrels, this is how many buckets the barrel can store x10.  The idea being that 1 unit for crates holds a bit less than 1 unit of barrels, as with barrels you're storing the raw material, and not the container.
 * inventoryTexture – The texture for the GUI for this interactable part.  Only used if this part has a GUI (such as crates).  If not set, the default is used.
 * crafting - A optional [[crafting definition|Pack Making JSON Crafting Definition]] for this interactable.  Requires an interactable type of crafting_bench to do anything.
