@@ -5,8 +5,16 @@ One of the main things MTS does differently than any other mod is how it renders
 * covered – If true, this light will have a glass cover rendered over it.  This cover will light-up with the light, so keep this in mind.
 * isBeam – If true, this light will be considered a beam and will do beam-blending.  Useful for creating your own custom beam shapes.
 * isElectric – Causes the light to automatically dim relative to the electric power of the thing it is on.  Should normally be true to prevent vehicles from having lights with dead batteries.  This essentially multiplies the final brightness value of the brightnessAnimations.
-* color – A hexadecimal color code.  This tells MTS what color this light should be.  Required for emissive lights and lights with blendableComponents.
-* brightnessAnimations – A listing of [[animations|Pack Making JSON Animations]] for determining the light brightness.  Leaving this blank or not having any active translation transforms will make for a light that is always on at 100% brightness, which you probably don't want.  Visibility transforms will turn the light on or off.  Translation transforms using the using the y-axis will add the variable value to the light brightness.  Translation transforms with the x-axis will multiply the light by the current light value.  Translation transforms with the z-axis will set the light brightness to that value, overriding any prior transform operations.  Note that for all cases, the light brightness calculation starts at 0, so a set of animations that only multiply will just result in multiplying by 0 and a light that doesn't show up.  Not having any translation transforms will make the light 100% bright.  Inhibitor and activator transforms may be used in conjunction with these for advanced brightness logic.
+* color – A hexadecimal color code.  This tells MTS what color this light should be.  Required for emissive lights and lights with blendableComponents.  This may be overriden by a brightnessAnimation that is a rotation type.
+* brightnessAnimations – A listing of [[animations|Pack Making JSON Animations]] for determining the light brightness (and potentially color).
+> * Visibility transforms will turn the light on or off.
+> * Translation transforms using the using the y-axis will add the variable value to the light brightness.
+> * Translation transforms with the x-axis will multiply the light by the current light value.
+> * Translation transforms with the z-axis will set the light brightness to that value, overriding any prior transform operations.
+> * For all cases, the light brightness calculation starts at 0, so a set of animations that only multiply will just result in multiplying by 0 and a light that doesn't show up.
+> * Leaving this blank or not having any active translation transforms will make for a light that is always on at 100% brightness, which you probably don't want.
+> * Rotation transforms will set the color with the RGB value corresponding to the XYZ parameters, overriding the color parameter.  Note that the value of the variable for this operation will be multiplied by the value of the variable.  This allows for gradual color changes.  Also note that all rotation animation are added together to produce the final color, clamped to 255 for each axis.  This allows for individual R, G, or B control via three rotation blocks.
+> * Inhibitor and activator transforms may be used as usual with these for advanced brightness logic.
 * blendableComponents – A listing of blendable components for this light.  Used to allow for multiple flares or beams for a single light object.
 
 ## Blendable Components
