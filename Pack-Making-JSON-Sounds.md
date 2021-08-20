@@ -11,3 +11,4 @@ Sounds are what they sound like.  Entries here are sounds this object will play 
 * forceSound – Normally, sounds won't play if there's already a sound playing.  If you want this sound to be played every tick the activeAnimations say that it should be active, set this to true.  Mainly used for sounds on guns that need to be played every tick the gun fires, even if such a sound is still playing from the last firing tick, but may be used for other things.  Looping sounds is HIGHLY preferred to this if possible.
 * isInterior – This causes the sound to only play if the player is riding this entity and is in first-person.
 * isExterior – Like isInterior, but blocks this sound if the player is in first-person and riding this entity.
+* pos – An entry of x, y, and z coordinates that define the center point of where this sound will be played relative to the center of the object.  May be omitted if you just want the sound to play at the center.
