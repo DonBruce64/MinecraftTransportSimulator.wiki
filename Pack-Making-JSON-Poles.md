@@ -17,7 +17,7 @@ The base of any pole system is the `core`.  This component has `core` as the typ
 That being said, cores are designed to mix and match from packs.
 
 ## Traffic Signals
-Perhaps the most standard of lights, traffic signals consist of a model with various [[lights|Pack Making Models Lights]].  The lights you choose are wholly up to you.  This may include making fewer or more bulbs than the standard 3-light signal.  Say a 2-light unit for a crossing signal.
+Perhaps the most standard of lights, traffic signals consist of a model with various [[lights|Pack Making JSON Lights]].  The lights you choose are wholly up to you.  This may include making fewer or more bulbs than the standard 3-light signal.  Say a 2-light unit for a crossing signal.
 
 ## Street Lights
 These are the simplest type of lights.  Designed for street accents, these cannot be controlled by a signal controller.
