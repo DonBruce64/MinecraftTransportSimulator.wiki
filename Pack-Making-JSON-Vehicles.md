@@ -56,7 +56,7 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * gearSequenceDuration – This parameter is optional.  If included, and set to anything besides 0, the vehicle will be considered to have landing gear, with the transition between up and down having the passed-in duration.
 * hudTexture – If this is present, MTS will render this texture for the HUD rather than the default texture.  Make sure to include a _lit variant otherwise things will look weird!
 * panelTexture – Same as hudTexture, but for the panel.
-* panelTextColor – The color for the text in the panel that renders below components.  If this is not included MTS will default to white.
+* panelTextColor – The [[Color|Pack Making JSON Colors]] for the text in the panel that renders below components.  If this is not included MTS will default to white.
 * panelLitTextColor – Same as panelTextColor, but for the text when the vehicle's lights are on.
 * flapNotches - A listing of notches for flap deployment.  These will be used to determine the requested flap setting for vehicles that have them.  Only functional for vehicles where isAircraft is set to true.  Both 0 and the highest notch should be included.
 * hookupVariables - A listing of variables that will be checked from the towing vehicle rather than this one if this vehicle is a trailer and connected.  Used by trailers to get the states of their towing vehicles for light and door animations.

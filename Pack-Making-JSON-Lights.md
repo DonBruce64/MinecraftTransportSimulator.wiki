@@ -5,7 +5,7 @@ One of the main things MTS does differently than any other mod is how it renders
 * covered – If true, this light will have a glass cover rendered over it.  This cover will light-up with the light, so keep this in mind.
 * isBeam – If true, this light will be considered a beam and will do beam-blending.  Useful for creating your own custom beam shapes.
 * isElectric – Causes the light to automatically dim relative to the electric power of the thing it is on.  Should normally be true to prevent vehicles from having lights with dead batteries.  This essentially multiplies the final brightness value of the brightnessAnimations.
-* color – A hexadecimal color code.  This tells MTS what color this light should be.  Required for emissive lights and lights with blendableComponents.  This may be overriden by a brightnessAnimation that is a rotation type.
+* color – A [[Color Value|Pack Making JSON Colors]].  This tells MTS what color this light should be.  Required for emissive lights and lights with blendableComponents.  This may be overriden by a brightnessAnimation that is a rotation type.
 * brightnessAnimations – A listing of [[animations|Pack Making JSON Animations]] for determining the light brightness (and potentially color).
 > * Visibility transforms will turn the light on or off.
 > * Translation transforms using the using the y-axis will add the variable value to the light brightness.

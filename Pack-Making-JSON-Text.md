@@ -5,7 +5,7 @@ Text objects are used to render text on models.  This can be used for license pl
 * fieldName – The name for this text field.  If two text fields share a name, then they both will be combined in the text GUI into one entry, and changing the text in the GUI will affect both of them.  Useful for license plates and route signs.
 * defaultText – The default text to display.  This is what the field will have when the model is first placed down, and will persist until a player changes it.  Required, but may be blank.
 * maxLength – The max number of characters this entry can have.
-* color – A hexadecimal color code.  This tells MTS what color this text should be.
+* color – A [[Color Value|Pack Making JSON Colors]].  This tells MTS what color this text should be.
 * attachedTo – If set, this text will be assumed to be part of the specified Animated Model Object, and will offset itself to always be in the same position relative to the object.  Useful for text on doors, trunks, or anything else that moves.
 * lightsUp – If true, then this text will light up when the model is lit up.
 * renderPosition – The mode for this text to render.  Position 0 is centered text, with the text anchored at the top-center, position 1 is left-aligned, where pos is the top-left point of the text.  Mode 2 is right-aligned, where pos is the top-right point.
