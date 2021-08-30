@@ -10,7 +10,7 @@ The accepted prefixes are `#`, `0x`, although they aren't required. They are wri
 ### HSV ( Hue | Saturation | Value ):
 HSV is a great way to write readable color values, given that you know what the color wheel looks like.
 
-<img alt="HSV Color Wheel" src="https://i.imgur.com/93TFFVT.png" width="30%">
+<img alt="HSV Color Wheel" src="https://i.imgur.com/93TFFVT.png" width="40%">
 
 The above image is an HSV color wheel.
 
