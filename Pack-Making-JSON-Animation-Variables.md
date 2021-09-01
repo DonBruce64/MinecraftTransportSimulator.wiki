@@ -1,4 +1,4 @@
-Below is a listing of all animation variables currently supported in MTS:
+Below is a listing of all animation variables currently supported in MTS.  Note that digital variables (those with a state of either 0 or 1), may be prefixed with a `!` symbol to get the inverted state of them.  For example `!horn` would be 1 if the horn is off, and 0 if the horn is on.
 
 # Global Variables
 These variables work on anything you create.
