@@ -60,4 +60,3 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * panelLitTextColor – Same as panelTextColor, but for the text when the vehicle's lights are on.
 * flapNotches - A listing of notches for flap deployment.  These will be used to determine the requested flap setting for vehicles that have them.  Only functional for vehicles where isAircraft is set to true.  Both 0 and the highest notch should be included.
 * hookupVariables - A listing of variables that will be checked from the towing vehicle rather than this one if this vehicle is a trailer and connected.  Used by trailers to get the states of their towing vehicles for light and door animations.
-* autoOffVariables - A listing of variables that will be automatically turned off when the vehicle starts moving.  Normally used by doors, but can be used for any variables, should one wishes.
