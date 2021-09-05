@@ -1,0 +1,16 @@
+CollisionGroups is a group of collision boxes, each box with it's own parameters. Useful for grouping a set of boxes, for example, having one group for one door, and another for the other door.
+
+# CollisionGroups Parameters
+Each collisionGroup contains the following parameters
+* isInterior - Normal collision boxes will collide with blocks. If set to true, it only collides with entities. It also significantly improves performance, and as such should most preferably set for all but the essential collision boxes.
+* collisions - A list of [Collision Boxes](#collisions)
+* animations - An optional list of [[animations|Pack Making JSON Animations]] to modify the collision boxes. Translations and Rotations work as expected. Visibility completely disables the collisionGroup if the variable is false or 0.
+
+# Collisions
+The collisions parameter is simply a list of boxes that MTS uses to determine the collision points of models. For most cases you can get away with less than a dozen of these, but for larger planes and vehicles with complex shapes you may need to separate them into different groups for better performance.
+* pos – An entry of x, y, and z coordinates that define the center point of where this collision box is relative to the center of the vehicle.
+* width – The width of this collision box, in meters.  Note that since the pos parameter is the center of the box the box will actually extend ½ the width in the X and Z direction.
+* height – Same as width, just for the Y direction.
+* collidesWithLiquids – If true, the collision box will behave like a [[ground device|Pack Making JSON Parts#Ground Devices]] set to float.  Note that if you make a boat that uses only these boxes, you'll need one for every corner like you would wheels on a car.  Failing to do so will result in your boat doing a Titanic, just without an iceberg.
+* armorThickness – How much armor this collision box has.  If a [[bullet|Pack Making JSON Bullets]] hits a box with an armor thickness greater than its penetration, then the bullet will be stopped and register a collision.  Note that bullets loose penetration over distance, so this is only valid for point-blank range.
+* variableName – Similar to a customVariable. If set, clicking this collision box will toggle the state of this variable.  Useful for doors, though it can be used for any toggle-able variable, not just custom doors.

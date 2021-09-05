@@ -84,9 +84,6 @@ Connection (hitch and hookup) variables follow a slightly different format, as t
 > * roll – The roll angle between this vehicle and the connected vehicle, or 0 if nothing is connected.
 > * yaw – The yaw angle between this vehicle and the connected vehicle, or 0 if nothing is connected.
 
-## Doors
-You can also specify any created [[doors|Pack Making JSON Doors]] as variables.  The value for the door will be 0 if the door is closed, and 1 if the door is open.  You can use this in conjunction with duration/delay code to get smooth animations and finer details should you wish.
-
 # Part Variables
 These variables are used on parts.  The part to use them on must be specified as defined according to the [[Variable Hierarchy|Pack Making JSON Animations#Variable Hierarchy]].  Each variable is prefixed by the part type that uses it.  Parts may also use any vehicle variable.
 ## All Parts
