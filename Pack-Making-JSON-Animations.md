@@ -32,6 +32,7 @@ The following parameters are only valid for variables that go from 0-1.
 
   |  Ease In         |  Ease Out         |  Ease In Out         |
   |:----------------:|:-----------------:|:--------------------:|
+  |  `easeinsine`    |  `easeoutsine`    |  `easeinoutsine`     |
   |  `easeinquad`    |  `easeoutquad`    |  `easeinoutquad`     |
   |  `easeincubic`   |  `easeoutcubic`   |  `easeinoutcubic`    |
   |  `easeinquart`   |  `easeoutquart`   |  `easeinoutquart`    |
