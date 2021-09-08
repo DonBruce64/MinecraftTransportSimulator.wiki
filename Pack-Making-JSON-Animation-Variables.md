@@ -51,7 +51,7 @@ These variables are available only on vehicles.
 * pitch – The pitch of the vehicle, in degrees.
 * roll – The roll of the vehicle, in degrees.
 * reverser – 0 normally, and 1 when reverse thrust is activated.
-* rudder – The current rudder angle, in degrees.  Invert for steering wheels.
+* rudder – The current rudder angle, between ±45 degrees.  Invert for steering wheels.
 * slip – The amount of slip the aircraft is experiencing.  A unit-less value that normally bounces between the limits of -1 and 1.
 * speed – The speed of the vehicle, in blocks/second.  Will return a positive value, even if the vehicle is going backwards.
 * throttle – The throttle of the vehicle.  0 is no throttle, 1 is full throttle.
