@@ -66,9 +66,9 @@ It's a device, that touches the ground.  Therefore, it's a ground device part.  
 * flatHeight – If set, then this part can go “flat”, and the height of the part will be set to this.  This also reduces the friction it provides.
 * motiveFriction – How much friction this part has for forwards movement. Used in cars to determine how much grip wheels have with the ground and if they should spin out, and used with all vehicles when brakes are applied to determine how much force they should be able to apply.
 * lateralFriction – How much friction this part has for sideways movement. Used during turning operations to determine how much the vehicle will skid sideways when turning at speed.
-* rainFrictionModifier – How much friction to modify this part by on wet blocks.  The current rain strength multiplied by this value will be added to the friction of the ground device.  Defaults to -0.1 (except for treads), so 0.1 friction is lost during rain storms, and 0.2 is lost during thunderstorms.
 * extraCollisionBoxOffset – If set, this part will create an extra collision box offset in the +Z direction by this amount when placed on a vehicle.  This collision box will have all the same properties as this part (wheel, floating, friction, etc.).  Useful for longer parts like pontoons or helicopter landing skids.  Note that if this parameter is set in the vehicle JSON the vehicle value will override this value.
 * spacing – Used only for treads.
+* frictionModifiers – A mapping of friction modifiers.  These are used to determine the friction change when on specific surfaces.  Defaults to -0.1 (except for treads) on wet surfaces, and -0.2 on ice and snow for all ground devices.  Valid surfaces are: normal, normal_wet, dirt, dirt_wet, sand, sand_wet, snow, and ice.
 
 # Propellers
 This part is used on aircraft and is designed to fit on aircraft engines.  It is unique in that it must be a sub-part or additionalPart of an engine, and not a part on the vehicle JSON.  The JSON, however, is fairly standard, and contains the following parameters under the `propeller` section:
