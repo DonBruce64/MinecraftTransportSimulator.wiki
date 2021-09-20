@@ -12,3 +12,4 @@ Text objects are used to render text on models.  This can be used for license pl
 * colorInherited – If true, then this text will get its color from the definition section's secondColor parameter, if one exists.
 * autoScale – If true, this text will be auto-scaled to fit inside the wrapWidth rather than actually wrapping to another line.  Has no effect unless you specify a wrapWidth!
 * wrapWidth – If this is set, the rendered text will automatically wrap once it hits this many pixels in width.  Note that scaled text will still wrap based on the non-scaled pixel width, so adjust your wrapWidth accordingly if you're scaling text.
+* fontName – An optional folder of a font to use for this field.  If included, this text will be rendered with this font rather than the default font.  Format is [packID:fontname].  Fonts are then named: assets/packID/textures/fonts/unicode_page_xx.png, where xx corresponds with the default font you are replacing.
