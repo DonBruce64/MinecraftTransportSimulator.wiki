@@ -91,8 +91,7 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 * autoReload – If set, this causes the gun to automatically reload from the vehicle's inventory when its ammo count hits 0.  Guns will prefer to reload the same ammo that was previously in the gun, and will only reload different (yet compatible) ammo if the old ammo is not found.
 * handHeld – If set and true, then this gun part will be able to be held and fired from the player's hand.  All animations, and lighting applies here, so keep this in mind. If this is set, then handHeldNormalOffset and handHeldAimedOffset MUST be included!  Note that custom cameras will work when hand-held, but they will not be activated via the standard F5 cycling.  Instead, they will be activated when the player sneaks.  This is intended to allow for scopes and the like.
 * isSemiAuto – If set, the gun will only be able to be fired once per button press.
-* yawIsInternal – Normally, guns will physically move themselves when the player looks to the right or left.  If you want this to be a virtual movement, say for a casement-mounted Stug gun, then set this to true.  This will make the yaw applied only internally and won't modify the gun's actual position.
-* pitchIsInternal – The same as above, just for pitch.  You'll likely want this on all turret-mounted guns to prevent the entire turret from moving.
+* pitchIsInternal – Normally, guns should physically move themselves when the player looks up and down.  If you want this to be a virtual movement, say for a turret, then set this to true.  This will make the pitch applied only internally.  If this is set, do NOT physically move the gun with an animation.
 * fireSolo – If true, this makes it so that only one of this type of gun can be selected and fired at a time. This is useful for missiles and bombs that have different types of ammunition, as you can load different guns with different types of ammunition, and switch between the individual guns. If not used or set to false, cycling through weapons will select all weapons of the same type.
 * resetPosition – If true, this gun will return to its default yaw and pitch if it not active. This is useful for anyone who likes to keep their large assortment of weapons nice and tidy.
 * capacity – The capacity of the gun, in number of bullets.
@@ -107,7 +106,6 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 * minPitch – Like minYaw, but for pitch angle downwards.
 * maxPitch – Like minPitch, but for angling upwards.
 * diameter – The diameter of this gun.  This defines what ammo diameter may be used with it, and is what corresponds to the min-max parameters in the vehicle JSON.  It is also used to calculate rotation speed (if travelSpeed is not set).  Units are in mm.
-* length – The length of the barrel of this gun.  Longer barrels will result in slower-turning guns (unless their travel speed is specified).  This also defines where the bullet is spawned from on the gun.  Units are in meters.
 * minCaseLength – The minimum case length of bullets that can go into this gun.  Useful for preventing extra-long bullets from going into a gun that normally fires short ones.  Units are in mm.
 * maxCaseLength – Like minCaseLength, but the maximum.
 * yawSpeed – How fast, in degrees/tick, the gun can rotate in the yaw direction.
@@ -116,6 +114,15 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 * defaultPitch – Used when resetPosition is true. Defaults to 0 if not set.
 * handHeldNormalOffset – The offset where this gun will be when held normally by the player.  An offset of 0,0,0 will render the gun in the center of the player's right shoulder rotation point.  For reference, this is 0.3125 blocks to the right, and 1.375 blocks from the bottom-center of the player's feet.
 * handHeldAimedOffset – Like the normal offset, but this applies when the player starts sneaking/aiming.
+* muzzleGroups – A list of muzzle groups.  When firing this gun, the list is cycled though, and each group of muzzles takes turns firing.  If there are multiple muzzles in the group, they are all fired.  This allows for guns with muzzles that fire in sequence, or all at once.
+> ### Muzzle Groups
+> * muzzles – A listing of muzzles that are in this group.  They will all be fired when this group is active.
+>
+> ### Muzzles
+> * pos – The position of this muzzle.  This is where the bullet will be spawned on firing.
+> * rot – The rotation of this muzzle.  Allows for slight toe-in on barrels.
+> * center – This is the point this muzzle will rotate about when the gun's pitch is applied.  Only used on pitchIsInternal guns, as external pitch guns move the whole gun, not the muzzle.
+
 
 # Interactable
 Interactable is a generic bucket for parts that can be interacted with.  These parts don't do anything to the vehicle.  Rather, they are mainly for player interaction.  They may display a GUI for the player to use, store items, or run tasks set by the player.  Exactly what they do depends on the type parameter.  All interactable parameters are contained in the `interactable` sub-section as follows:
