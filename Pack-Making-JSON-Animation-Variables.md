@@ -134,10 +134,11 @@ These variables are used on parts.  The part to use them on must be specified as
 * gun_windup_time – Current gun windup time value.  This goes from 0 to the gun’s set windup time as the gun winds up.
 * gun_windup_rotation – Rotational value for windup.  This value is incremented by the current gun_windup_time every tick.  For example, a gun with a windupTime of 20 will have this variable increment by 20 each tick when fully wound-up.  Useful for animating the rotating barrel of wound-up guns.
 * gun_windup_complete – 1 if the gun’s windup is complete, 0 if not.  Note that this does not mean the gun will fire, such as if it’s out of bullets.
-* gun_muzzle_#_firing – Current gun cooldown value from above, but only returns this value if the bullet was fired from muzzlePosition ‘#’, where the first position in the muzzlePositions list is muzzle 1. This allows animating things like recoil and muzzle flashes on a multi-barreled gun. Only works if using the muzzle positions described in 8.6.0.
 * gun_reload – Current gun reload value.  A value of 1 indicates the gun has just started reloading, a value of 0 indicates it is not doing any reloading and can be fired.
 * gun_ammo_count – Current gun ammo count.  Note that this does NOT take ammo stored in crates in the vehicle that this gun could pull from into account.  This is only the gun's internal ammo count.
 * gun_ammo_percent – Like above, but instead a value from 0-1 representing the current ammo versus the capacity.
+* gun_active_muzzlegroup – Current active muzzle group on this gun.  This is incremented as muzzle groups are cycled though.  Will just stay at 1 for guns with only one muzzle group.
+
 
 ## Interactables
 * interactable_count – The count of items in this interactable's inventory.  If the interactable does not have an inventory, or is a tank, then 0 is returned.
