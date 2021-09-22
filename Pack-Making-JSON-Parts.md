@@ -121,7 +121,7 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 > ### Muzzles
 > * pos – The position of this muzzle.  This is where the bullet will be spawned on firing.
 > * rot – The rotation of this muzzle.  Allows for slight toe-in on barrels.
-> * center – This is the point this muzzle will rotate about when the gun's pitch is applied.  Only used on pitchIsInternal guns, as external pitch guns move the whole gun, not the muzzle.
+> * center – This is the point this muzzle will rotate about when the gun's pitch is applied.  Should be set to 0,0,0 if this gun doesn't pitch internally.
 
 
 # Interactable
