@@ -6,10 +6,10 @@ Text objects are used to render text on models.  This can be used for license pl
 * defaultText – The default text to display.  This is what the field will have when the model is first placed down, and will persist until a player changes it.  Required, but may be blank.
 * maxLength – The max number of characters this entry can have.
 * color – A [[Color Value|Pack Making JSON Colors]].  This tells MTS what color this text should be.
+* inheritedColorIndex – If set, then this text will get its color from the definition section's secondColor parameter, if one exists for the specified index.
 * attachedTo – If set, this text will be assumed to be part of the specified Animated Model Object, and will offset itself to always be in the same position relative to the object.  Useful for text on doors, trunks, or anything else that moves.
 * lightsUp – If true, then this text will light up when the model is lit up.
 * renderPosition – The mode for this text to render.  Position 0 is centered text, with the text anchored at the top-center, position 1 is left-aligned, where pos is the top-left point of the text.  Mode 2 is right-aligned, where pos is the top-right point.
-* colorInherited – If true, then this text will get its color from the definition section's secondColor parameter, if one exists.
 * autoScale – If true, this text will be auto-scaled to fit inside the wrapWidth rather than actually wrapping to another line.  Has no effect unless you specify a wrapWidth!
 * wrapWidth – If this is set, the rendered text will automatically wrap once it hits this many pixels in width.  Note that scaled text will still wrap based on the non-scaled pixel width, so adjust your wrapWidth accordingly if you're scaling text.
 * fontName – An optional folder of a font to use for this field.  If included, this text will be rendered with this font rather than the default font.  Format is [packID:fontname].  Fonts are then named: assets/packID/textures/fonts/unicode_page_xx.png, where xx corresponds with the default font you are replacing.
