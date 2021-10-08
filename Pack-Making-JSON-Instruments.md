@@ -15,7 +15,7 @@ The JSON structure itself consists of a list of components, each representing an
 * textureYCenter – Same as above, but for the y coordinate.
 * textureWidth – The width, in pixels, of the texture section to render.
 * textureHeight – The height, in pixels, of the texture section to render.
-* textObject – An optional [[text object|Pack Making JSON Text]].  If this textObject is set, then rendering off the instrument texture will not be performed.  Instead, text will be rendered using the parameters from the textObject.  Parameters are defined in section 6.3.2 Text Objects. However, there are the following points to note:
+* textObject – An optional [[text object|Pack Making JSON Text]].  If this textObject is set, then rendering off the instrument texture will not be performed.  Instead, text will be rendered using the parameters from the textObject.  Parameters are defined in [[Text Objects|Pack Making JSON Text]]. However, there are the following points to note:
 > * The variable for the text value is fieldName.
 > * Scale is such that 1px text == 1px of the instrument texture.
 > * maxLength is not used for entering the value.  Rather, it adds leading 0s.  You may display a longer value than maxLength should you wish to do so.
