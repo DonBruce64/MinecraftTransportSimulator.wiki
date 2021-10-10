@@ -7,6 +7,7 @@
 * [[Pack Making General File Structure]]
 * [[Pack Making General Item Textures and JSONs]]
 * [[Pack Making General Conventions]]
+* [[Pack Making JSON Colors]]
 
 
 ### Models:
