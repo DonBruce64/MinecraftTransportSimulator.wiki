@@ -189,7 +189,8 @@ These variables are used on blocks like decor and poles.  Each variable is speci
 * slab_present_down – 1 if a bottom-slab block is below this block, 0 otherwise.
 
 The following variables are <axis>-based, and can have the following suffixes: up, down, north, south, east, west, northeast, northwest, southeast, southwest.
-* neighbor_present_<axis> – 1 if a block is present at this axis relative to the block.
+* neighbor_present_<axis> – 1 if another pole block is present at this axis relative to the block.
+* matching_present_<axis> – 1 if the same type of pole block is present at this axis relative to the block.
 * solid_present_<axis> – 1 if a block with a solid face is present at this axis relative to the block.  Note that the entire block may not be solid; this is only for the face.  Sideways stairs are one such block that may return 1 here sometimes depending on orientation.
 
 ## Fuel Pumps
