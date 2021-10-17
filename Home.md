@@ -9,6 +9,7 @@ If you're a new pack creator, head on over to the [[introduction|Pack Making Gen
 * [Toolbox Conversion Tutorial Videos](https://www.youtube.com/playlist?list=PL1qjnoaTdpgTUaPCeW-h7jdUqE7OvJP-L): A video series that shows you how to convert a model from SMP Toolbox into an OBJ format that works with MTS.  Created by Dr. Prof. Luigi.
 * [Official Content Pack](https://github.com/DonBruce64/MTSOfficialPack): Useful as a JSON reference.
 * [FMT](https://fexcraft.net/app/fmt): A good modeling program that's currently in support with a dev who is active with MTS.
+* [SMP DLL](https://www.dropbox.com/s/xuee5wpzdbm92df/SKGL.dll?dl=1): Used for working with SMP when SMP-DE is down.
 * [Blender2MTS Addons](https://github.com/RishiMenon2004/Blender2MTS-Addons/): A repository of blender (2.79 and above) addons for aiding with pack development.
 * [Blender OBJ Exporter Tweaks](https://gist.github.com/RishiMenon2004/087df79a984820c97d64f386cd0ff756): Blender normally exports OBJ files with all objects as the object name, _plus_ the mesh name.  These files remove this oddity and make it export just based on the object name.  Incredibly useful and saves time and random crashes due to mis-named lights.
 * [Blender Coordinate Converter](https://docs.google.com/spreadsheets/d/1qaRfW3WlgqzyBmtOePXmXOWnyGEJ_bevzQkUzY-L7lY/edit?usp=sharing): If you're needing to find coordinates, or actuate angles for animations and rotations, you can use this tool provided by Turbo Defender.  No math required, and will even convert Blender coordinates to normal coordinates.
