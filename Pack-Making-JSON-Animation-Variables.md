@@ -152,6 +152,7 @@ Propellers:
 
 ## Ground Devices
 * ground_rotation – Current rotation, in degrees.  0 for not-wheels.
+* ground_position – Like ground_rotation, but limited between 0 and 359.
 * ground_onground – 1 if the ground device is on the ground, 0 if in the air.
 * ground_inliquid – 1 if the ground device is in liquid, 0 if not.
 * ground_isflat – 1 if the ground device is flat, 0 if not.
