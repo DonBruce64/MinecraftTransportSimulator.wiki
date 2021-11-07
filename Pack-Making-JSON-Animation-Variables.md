@@ -113,6 +113,7 @@ These variables are used on parts.  The part to use them on must be specified as
 * engine_reversed – 1 if the engine is in a reverse gear, 0 if not.  Basically, a more continent way to do animations for reversing things instead of clamped gear checks.
 * engine_magneto – Current magneto state.  0 if off 1 if on.  For engines without their own magneto button, this will return 1 when the key is in the ON position.
 * engine_starter – Current starter state.  0 if off 1 if on.
+* engine_starter_hand – Like above, but for the hand-cranked starter only.
 * engine_running – 1 if the engine is running, 0 if it is not.
 * engine_jumper_cable – 1 if the engine is connected to another engine via a jumper cable.  0 if it's not.
 * engine_hours – The number of hours accumulated on the engine.
