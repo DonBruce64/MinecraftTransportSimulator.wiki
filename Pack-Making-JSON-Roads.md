@@ -13,6 +13,7 @@ All road components, no matter what they do, contain a `road` section.  This tel
 > * core_dynamic - The core component.  This must be placed down before any other road components.  This is a dynamic component with flexible collision and lane paths, but defined lane counts and offsets.
 * laneOffsets – The offsets for the lanes for this road if this is a dynamic core component.  0 starts at X=0.
 * borderOffset – The offsets for the opposite side of the road if this is a dynamic core component.  Essentially the width of the road.
+* segmentLength – "How long each segment in this road is.  This allows for variable-length repeating model segments.
 * collisionHeight – How high collision should be for this dynamic core component, in pixels.  Normally a low value.
 * sectors – A list of lane sectors that define the paths for this road.  These contain a start position, angle, and lanes.  Each sector is basically a single end of an intersection, with a 4-way intersection having 4 sectors.  The properties in a sector is used to determine what lanes can connect to the sector, and where these connections are.
 * collisionAreas – A list of collision areas.  This allows for collision to be applied in a multi-block format for this road.  Normally just a single square entry, but may extend in the +Y direction for complex road components like bridges.  Think of how you seelect ares with the World Edit mod.
