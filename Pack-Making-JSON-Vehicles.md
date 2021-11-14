@@ -38,9 +38,14 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * fuelCapacity – The fuel capacity of this vehicle, in mb.
 * defaultFuelQty – If this is set, this vehicle will come pre-fueled with the specified fuel amount.  Note that an engine must be present for MTS to know what type of fuel is required, so make sure you set one via a defaultPart in a [[part slot|Pack Making JSON Part Slots]].
 * downForce – The amount of steering force output for cars. The value functions between 0 and 1, with 1 being full steering force at any speed and 0 being normal MTS steering force.
-* overSteer – Controls the amount of spinning force a vehicle has while skidding. Can be set to negative for understeer. In most applications, it is ideal to use this in combination with downForce. anything under 8 or 9 should be good, except for specific cases.
+* overSteer – A value dictating the oversteer force of a vehicle when skidding.
+* underSteer – A value dictating the understeer force of a vehicle when skidding.
+* overSteerAccel – Used similarly to overSteer to control the exact rate of skidding during extreme acceleration.
+* overSteerDecel – Used similarly to underSteer to control the exact rate of skidding during extreme deceleration.
 * axleRatio – The gear ratio present for the axle of this vehicle.  This is a constant, vehicle-specific ratio that will be multiplied with the gear ratio of the currently-selected gear of the engine to determine the rotation of the wheels.  A good many cars have a 3.55 ratio, but other of course are possible.  All depends on how much power you expect your engine to have, and how fast you want your car to go.  Note that this parameter is required if you want your engine to drive wheels and you have isFrontWheelDrive or isRearWheelDrive set.
 * brakingFactor – The factor for how effective the brakes are on this vehicle.  1.0 is default, with higher values making for more effective brakes.  Note that this doesn't affect braking in bad weather, with flat tires, or missing wheels, as should be obvious.
+* bodyRollAngle – Used in the same manner as maxTiltAngle but clampable, and less compatible with part animations. Results _will_ vary.
+* maxBodyRollAngle – Clamp value for bodyRollAngle, in degrees.
 * maxTiltAngle – The angle which this vehicle will try to tilt to at max turning.  Note that the vehicle may not reach this angle if it isn't going fast enough.  Designed for bikes and boats.
 * flapSpeed - How fast flaps deploy, in degrees/tick.  Only used if the vehicle has flap notches set.
 * dragCoefficient – How areodynamic this vehicle is.  Not required, but for things like cars this will make a significant difference in your high-speed performance.  So do some research before you slap some random value in here!  If you don't set this parameter, one will be automatically generated.  Planes and non-planes have a different formula, as planes are more areodynamic than most other vehicles.
