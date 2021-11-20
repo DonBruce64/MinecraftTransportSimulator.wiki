@@ -1,4 +1,4 @@
-Roads are pretty much what you'd think them to be: roads.  Exactly how you model a road will vary depending on what type of component you are making, but even so they still follow all the requirements for a standard model.  Really, the big part is the JSON.  This defines not only the size of the road, but the paths, lanes, directions, and all other properties that will make the road actually function.
+Roads are pretty much what you'd think them to be: roads.  Exactly how you model a road will vary depending on what type of component you are making, but even so they still follow all the requirements for a [[road model|Pack Making Models Model Requirements]].  Really, the big part is the JSON.  This defines not only the size of the road, but the paths, lanes, directions, and all other properties that will make the road actually function.
 
 # Inherited JSON
 Roads inherit the following core JSON sections:
