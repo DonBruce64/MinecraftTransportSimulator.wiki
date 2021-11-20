@@ -20,6 +20,8 @@ For parts, centering is defined via the communal [[pack conventions|Pack Making 
 
 For block-based models like decor and signs, the model will be centered at 0,0,0, with that point being the center-ground of the model.  So for a model of 1 block in size, you'd extend -0.5->0.5 in the X and Z directions, and 1.0 in the Y-direction.  This is done to ensure proper rotation of the model when placed, which is not possible with normal MC-based centering on the edge of blocks.
 
+For roads, the road component should have one corner anchored at 0,0,0.  All other geometry should be in the +x or +z direction.  This holds true for all road component types.
+
 # Special Functions
 There are some things that can be done with models that is beyond the normal rendering of a texture on a model and require you to modify your model in special ways.  These are:
 * [[Making parts of your model animate.|Pack Making JSON Animated Objects]]
