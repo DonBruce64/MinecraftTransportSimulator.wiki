@@ -136,8 +136,13 @@ Interactable is a generic bucket for parts that can be interacted with.  These p
 > * crate – Stores items.  If feedsVehicles is set, then this crate will allow other parts such as guns, engines, and effectors to pull inventory out for their operations.
 > * barrel – Stores liquid.  If feedsVehicles is set, and this barrel contains fuel, then fuel will be taken out of this barrel to be put into the main fuel tank.  If the vehicle containing this barrel explodes, and the barrel contains fuel, the explosion size will be increased as if the vehicle had the fuel in the barrel in its fuel tank.
 > * crafting_table – Works as a standard crafting table when clicked.
-> * furnace – Works as a standard furnace when clicked.  Required standard fuel for furnace operations; does not use vehicle fuel for smelting operations.
-> * brewing_stand – Works as a standard brewing stand when clicked.
+> * furnace – Works as a furnace when clicked.  Will take fuel internally, or externally depending on the furnace type.
+* furnaceType - What type of furnace this is.  Only required if this is a furnace component.  Valid types are:
+> * standard - Standard furnace with Vanilla burnable fuel.  Will pull from crates if those feed vehicles.
+> * fuel - Runs off fuel liquid stored in barrels on the vehicle, or jerrycans if clicked on the furnace with them.
+> * electric - Runs off electric power.  Only valid for vehicles.
+* furnaceRate - The processing rate of this furnace.  This will make the furnace process items faster.  This does NOT affect the fuel used, so a 2x multiplier here will make the furnace process and use fuel twice as fast.
+* furnaceEfficiency - The efficiency of the furnace.  A value of 1.0 will make it use the standard rate of fuel for processing.  Lower values will use less fuel, higher values more fuel.  For `fuel` furnaces, a value of 1.0 makes for 20 ticks of burn time for 1mb.  For `electric` furnaces, a value of 1.0 gives 500 ticks burn time for 1 electric unit.
 * feedsVehicles – If set, this part's inventory can be used by the vehicle and its parts.  This does not affect loader/unloader operations.
 * canBeOpenedInHand – If set, this inventory will be able to be opened while in the player's hand.  Only valid for chests.
 * inventoryUnits – If this part is a crate or barrel, this defines the size of its inventory. This is also what is used for min/max value calculations on vehicles.  For crates, this is how many rows (of 9 slots) the inventory has.  For barrels, this is how many buckets the barrel can store x10.  The idea being that 1 unit for crates holds a bit less than 1 unit of barrels, as with barrels you're storing the raw material, and not the container.
