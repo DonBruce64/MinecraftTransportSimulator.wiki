@@ -19,7 +19,7 @@ These variables are available only on vehicles.
 * acceleration – The change in velocity of the vehicle.
 * aileron – The current aileron angle, in degrees.
 * altitude – How high this vehicle is, in blocks.  Affected by the config setting seaLvlOffset, which will reduce this value so 0 is at sea level.
-* autopilot – The current auto-pilot (or cruise control) state for the vehicle.  1 if on, 0 if off.
+* autopilot – The current auto-pilot (or cruise control) setting for the vehicle.  For aircraft, this is the altitude set for holding.  For all other vehicles, this is the speed set for cruise control.
 * beacon_bearing_setpoint – The bearing of the selected beacon, in degrees.
 * beacon_bearing_delta– The delta between the aircraft’s bearing, and the beacon’s bearing, in degrees.
 * beacon_direction – The angle to the selected beacon, in degrees.
