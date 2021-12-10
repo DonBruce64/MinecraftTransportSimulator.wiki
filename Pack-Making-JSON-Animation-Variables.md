@@ -114,6 +114,9 @@ These variables are used on parts.  The part to use them on must be specified as
 * engine_magneto – Current magneto state.  0 if off 1 if on.  For engines without their own magneto button, this will return 1 when the key is in the ON position.
 * engine_starter – Current starter state.  0 if off 1 if on.
 * engine_starter_hand – Like above, but for the hand-cranked starter only.
+* engine_shift_up – 1 if the engine needs to try to up-shift this tick.  Is set to 0 after the tick (and possible up-shift operation) completes.
+* engine_shift_down – 1 if the engine needs to try to down-shift this tick.  Is set to 0 after the tick (and possible down-shift operation) completes.
+* engine_shift_neutral – 1 if the engine needs to try to shift into neutral this tick.  Is set to 0 after the tick.
 * engine_running – 1 if the engine is running, 0 if it is not.
 * engine_jumper_cable – 1 if the engine is connected to another engine via a jumper cable.  0 if it's not.
 * engine_hours – The number of hours accumulated on the engine.
