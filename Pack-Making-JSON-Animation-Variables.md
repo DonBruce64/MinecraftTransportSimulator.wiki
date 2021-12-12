@@ -83,6 +83,7 @@ Connection (hitch and hookup) variables follow a slightly different format, as t
 > * pitch – The pitch angle between this vehicle and the connected vehicle, or 0 if nothing is connected.
 > * roll – The roll angle between this vehicle and the connected vehicle, or 0 if nothing is connected.
 > * yaw – The yaw angle between this vehicle and the connected vehicle, or 0 if nothing is connected.
+In addition to the above, there is also a `connection_requested` variable.  This variable represents the index of the connection that will either be connected or disconnected (if it's already connected), next tick.  Setting this variable to a non-zero number will cause the corresponding connection to be requested for connecting.  After this operation, the variable will be set back to 0.
 
 # Part Variables
 These variables are used on parts.  The part to use them on must be specified as defined according to the [[Variable Hierarchy|Pack Making JSON Animations#Variable Hierarchy]].  Each variable is prefixed by the part type that uses it.  Parts may also use any vehicle variable.
