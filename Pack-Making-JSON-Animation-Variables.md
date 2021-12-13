@@ -13,6 +13,7 @@ These variables work on anything you create.
 * time – The current time in the world.  This is the same number as you'd get/set via commands.
 * ground_distance – How far down the ground is from the object this variable is on.
 * damage – How much damage this entity has accumulated.
+* collision_X_damage – Like normal damage, but instead for the collision group where X is the group index.
 * XXX_YYY_ZZZ_cycle – This variable cycles between 0 and 1 at the interval specified.  It is unique, in that it has different formatting than most.  The formatting consists of three different numbers: XXX, YYY, and ZZZ.  The first number, XXX, defines how many ticks the variable should be off from the start of the cycle.  The second number, YYY, defines how many ticks the variable should be on in the cycle after the XXX time.  The third number, ZZZ, defines how long the variable should be off before repeating.  As an example, a variable named 5_10_40_cycle would result in a variable that would be off for 5 ticks, then on for 10 ticks, then off for 40 ticks, for a total of a 55-tick cycle time.  Note that you may omit the XXX portion and MTS will assume it to be 0.
 
 # Vehicle Variables
