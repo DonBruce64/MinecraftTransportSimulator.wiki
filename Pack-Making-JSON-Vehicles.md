@@ -64,3 +64,9 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * panelLitTextColor – Same as panelTextColor, but for the text when the vehicle's lights are on.
 * flapNotches - A listing of notches for flap deployment.  These will be used to determine the requested flap setting for vehicles that have them.  Only functional for vehicles where isAircraft is set to true.  Both 0 and the highest notch should be included.
 * hookupVariables - A listing of variables that will be checked from the towing vehicle rather than this one if this vehicle is a trailer and connected.  Used by trailers to get the states of their towing vehicles for light and door animations.
+* physicsModifiers - A listing of physics modifiers.  These may be used to modify the vehicle's physics dynamically as opposed to the static values above.  If present, these values will add-on to any above values.
+
+## Physics Modifiers
+* property - The name of the physics property to modify.  May be one of the following: `wing_area, ​wing_span, ​aileron_area, ​elevator_area, ​rudder_area, drag_coefficient, ballast_volume, axle_ratio`
+* value - The value to add to the specified property.
+* animations - A optional listing of [[animations|Pack Making JSON Animations]] used to decide when this modifier is active.  Visibiity animations will completely disable the modifier if they are false.
