@@ -67,6 +67,6 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * physicsModifiers - A listing of physics modifiers.  These may be used to modify the vehicle's physics dynamically as opposed to the static values above.  If present, these values will add-on to any above values.
 
 ## Physics Modifiers
-* property - The name of the physics property to modify.  May be one of the following: `wing_area, ​wing_span, ​aileron_area, ​elevator_area, ​rudder_area, drag_coefficient, ballast_volume, axle_ratio`
+* property - The name of the physics property to modify.  May be one of the following: `wing_area, ​wing_span, ​aileron_area, ​elevator_area, ​rudder_area, drag_coefficient, ballast_volume, down_force, braking_factor, over_steer, under_steer, axle_ratio`
 * value - The value to add to the specified property.
 * animations - A optional listing of [[animations|Pack Making JSON Animations]] used to decide when this modifier is active.  Visibiity animations will completely disable the modifier if they are false.
