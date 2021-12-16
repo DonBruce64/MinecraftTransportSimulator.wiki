@@ -217,6 +217,7 @@ These variables are used on all radios.  Be them on vehicles or blocks.
 # Bullet Variables
 These variables are used on bullets.  Mainly for spawning hit particles.
 * bullet_hit – 1 when the bullet hits something.  This can be a block, entity, vehicle, etc.
+* bullet_burntime – The amount of burn time left on the bullet.
 * bullet_hit_block – 1 when the bullet hits a block.  Note that at this time the bullet will be considered to be at the location of the block, which puts it at the very bottom of it due to how block coordinates are structured.  Therefore, any particles spawned should have at LEAST a y-offset of 1, and likely more.
 * bullet_hit_entity – 1 when a bullet hits an entity.  This does not include vehicles, only mobs and players and other "soft" targets.
 * bullet_hit_part – 1 when a bullet hits a part on a vehicle.  This can be an engine, tire, wheel, etc.
