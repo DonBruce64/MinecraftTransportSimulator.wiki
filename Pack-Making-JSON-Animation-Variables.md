@@ -4,14 +4,30 @@ Below is a listing of all animation variables currently supported in MTS.  Note 
 These variables work on anything you create.
 * rain_strength
 
-|0|1|2|
-|-|-|-|
-|clear|rain|thunder|
+|Value|0|1|2|
+|-|-|-|-|
+|Weather|clear|rain|thunder|
+
 Note that this variable will return 0 if it's raining in the world, but no rain is falling at the position where this variable is checked.  Example: inside a cave.
-* rain_sin – Like rain, but a sin variable that cycles between a value of 0 and 1 when raining at a frequency of 1 second.  If it's thundering, this frequency reduces to ½ second.
+* rain_sin - A sin variable that cycles between a value of 0 and 1. 
+
+|Frequency|1Hz|2Hz|
+|-|-|-|
+|Weather|rain|thunder|
+
 * rain_cos – Like rain_sin, except the cosine value.
-* light_sunlight – The amount of sunlight at the position of this model.  0 is no sunlight, 1 is full sun.
-* light_total – The amount of light at the position of this model.  This includes both sunlight and block-based light.  0 is no light, 1 is full light.
+* light_sunlight
+
+|Value|0|~|1|
+|-|-|-|-|
+|Sunlight level|0|~|15|
+
+* light_total 
+
+|Value|0|~|1|
+|-|-|-|-|
+|Total light level|0|~|15|
+
 * tick – A running clock representing the number of ticks that have elapsed in the world. Useful for things that need to spin or move at a constant rate.
 * tick_sin – Returns a value between -1 and 1 based on the sine of the current tick.
 * tick_cos – Like tick_sin, except the cosine value.
