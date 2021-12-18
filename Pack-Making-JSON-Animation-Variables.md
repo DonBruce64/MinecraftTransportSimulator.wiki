@@ -6,7 +6,8 @@ These variables work on anything you create.
 
 |0|1|2|
 |-|-|-|
-|clear|rain|thunder| – This variable is 0 normally, but will become 1 if raining, and 2 when thundering.  Note that this variable will return 0 if it's raining in the world, but no rain is falling at the position where this variable is checked.  Example: inside a cave.
+|clear|rain|thunder|
+Note that this variable will return 0 if it's raining in the world, but no rain is falling at the position where this variable is checked.  Example: inside a cave.
 * rain_sin – Like rain, but a sin variable that cycles between a value of 0 and 1 when raining at a frequency of 1 second.  If it's thundering, this frequency reduces to ½ second.
 * rain_cos – Like rain_sin, except the cosine value.
 * light_sunlight – The amount of sunlight at the position of this model.  0 is no sunlight, 1 is full sun.
