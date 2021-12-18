@@ -3,6 +3,7 @@
 # Global Variables
 These variables work on anything you create.
 * rain_strength
+
 |0|1|2|
 |-|-|-|
 |clear|rain|thunder| – This variable is 0 normally, but will become 1 if raining, and 2 when thundering.  Note that this variable will return 0 if it's raining in the world, but no rain is falling at the position where this variable is checked.  Example: inside a cave.
