@@ -123,6 +123,19 @@ These variables are used on parts.  The part to use them on must be specified as
 
 |Variable|0|1|Note|
 |-|-|-|-|
+|engine_clutch_upshift|Else|Engine shifting up|It stays at this value for the duration of clutchTime as specified in the engine.  If clutchTime is 0, then this variable will always return 0.|
+|engine_clutch_downshift|Else|Engine shifting down|It stays at this value for the duration of clutchTime as specified in the engine.  If clutchTime is 0, then this variable will always return 0.|
+|engine_reversed|Engine in forward gears|Engine in reverse gear|A more continent way to do animations for reversing things instead of clamped gear checks.|
+|engine_magneto|Magneto off|Magneto on|For engines without their own magneto button, this will return 1 when the key is in the ON position.|
+|engine_starter|Starter off|Starter on||
+|engine_starter_hand|Else|Engine is crank-started by hand||
+|engine_shift_up|Else|Engine needs to try to up-shift this tick|Is set to 0 after the tick (and possible up-shift operation) completes.|
+|engine_shift_down|Else|Engine needs to try to down-shift this tick|Is set to 0 after the tick (and possible down-shift operation) completes.|
+|engine_shift_neutral|Else|Engine needs to try to shift into neutral this tick|Is set to 0 after the tick.|
+|engine_running|Engine off|Engine running||
+|engine_jumper_cable|Else|Engine connected to another engine via a jumper cable||
+|engine_oilleak|Else|Engine has an oil leak||
+|engine_fuelleak|Else|Engine has a fuel leak||
 
 ### Analog Variables
 
@@ -142,24 +155,13 @@ These variables are used on parts.  The part to use them on must be specified as
 |engine_fuel_flow|The fuel flow to the engine, in buckets/minute||
 |engine_temp|The engine temperature, in Celsius|30C /86F is the cold start temp, under which revving an engine fast will cause damage. 115.5C/240F is the overheat temp #1 at which point engine damage starts to occur and smoke starts forming. 121.1C/250F is the point at which larger smoke appears and engine damage becomes more rapid. At 132C/270F engines experiences critical failure and blow up.|
 |engine_pressure|The current pressure, in PSI|For combustion engines, this is the oil pressure, with values before 40PSI causing damage. For steam engines, this is the boiler pressure.|
-* engine_gear – The current gear of the engine.  Valid only for engines that have gears (not aircraft).  Will be 0 if the vehicle is in neutral, and -1 if the vehicle is in reverse.
-* engine_gearshift – Is always 0 degrees when in neutral gear.  Is -5 degrees when in reverse for manuals, -15 for automatics.  For automatics, is +15 degrees when in forwards gear.  For manuals, increments 5 degrees for every gear.  e.g., gear 4 is 20 degrees.
+|engine_gear|The current gear of the engine|Valid only for engines that have gears (not aircraft).  Will be 0 if the vehicle is in neutral, and -1 if the vehicle is in reverse.|
+|engine_hours|The number of hours accumulated on the engine||
+### Special Variables
+
+* engine_gearshift - Is always 0 degrees when in neutral gear.  Is -5 degrees when in reverse for manuals, -15 for automatics.  For automatics, is +15 degrees when in forwards gear.  For manuals, increments 5 degrees for every gear.  e.g., gear 4 is 20 degrees.
 * engine_gearshift_hvertical – Used to rotate the gearshift forwards and backwards for H-pattern shifters.  Ranges from -15 to 15 depending on the selected gear and number of gears in the transmission.  Is 0 degrees when in neutral gear.
 * engine_gearshift_hhorizontal – Used to rotate the gearshift left and right for H-pattern shifters.  If an engine with only two gears (R, N, 1) is present, this will always be 0.  Otherwise, 5 degrees will be put between all columns, except when there's only 3 or 4 gears, in which case it will be 10.  So for a 5-speed this will range from -5 to 5, with a stop at 0 for gears 3 and 4.  Is 0 degrees when in neutral gear.
-* engine_clutch_upshift – This variable is normally 0, but goes to 1 whenever the engine is shifted up.  It stays at this value for the duration of clutchTime as specified in the engine.  If clutchTime is 0, then this variable will always return 0.
-* engine_clutch_downshift – Like engine_clutch_upshift, but for downshifting.
-* engine_reversed – 1 if the engine is in a reverse gear, 0 if not.  Basically, a more continent way to do animations for reversing things instead of clamped gear checks.
-* engine_magneto – Current magneto state.  0 if off 1 if on.  For engines without their own magneto button, this will return 1 when the key is in the ON position.
-* engine_starter – Current starter state.  0 if off 1 if on.
-* engine_starter_hand – Like above, but for the hand-cranked starter only.
-* engine_shift_up – 1 if the engine needs to try to up-shift this tick.  Is set to 0 after the tick (and possible up-shift operation) completes.
-* engine_shift_down – 1 if the engine needs to try to down-shift this tick.  Is set to 0 after the tick (and possible down-shift operation) completes.
-* engine_shift_neutral – 1 if the engine needs to try to shift into neutral this tick.  Is set to 0 after the tick.
-* engine_running – 1 if the engine is running, 0 if it is not.
-* engine_jumper_cable – 1 if the engine is connected to another engine via a jumper cable.  0 if it's not.
-* engine_hours – The number of hours accumulated on the engine.
-* engine_oilleak – 1 if the engine has an oil leak, 0 if not.
-* engine_fuelleak – 1 if the engine has a fuel leak, 0 if not.
 * engine_piston_#_%_cam – This variable becomes 1 based on the total number of engine pistons (%), relative to the specified piston number (#).  It does this only for 1 cam cycle, with each cam cycle being the "section" the piston takes relative to the engine's speed.  For example: `engine_piston_1_2` tells MTS this is piston 1 of a two-piston engine, and that for each revolution of the engine, the particle can spawn in half of it.
 
 ## Guns
