@@ -15,11 +15,11 @@ These variables work on anything you create.
 
 |Variable|Value|Note|
 |-|-|-|
-|light_sunlight|Sunlight level/15|Doesn't include block lights.|
-|light_total|Total light level/15|Sum of block and sun lights.|
+|light_sunlight|Sunlight level / 15|Doesn't include block lights.|
+|light_total|Total light level / 15|Sum of block and sun lights.|
 |tick|Number of ticks that have elapsed in the world|Useful for things that need to spin or move at a constant rate.|
-|tick_sin|sin(tick°)|-1 to 1.|
-|tick_cos|cos(tick°)|-1 to 1.|
+|tick_sin|sin(tick°)||
+|tick_cos|cos(tick°)||
 |time|Time of day|Same as /time set.|
 |ground_distance|Distance to the ground directly below this entity|Slab height is considered.|
 |damage|Damage accumulated on this entity||
@@ -62,13 +62,13 @@ These variables are available only on vehicles.
 |beacon_glideslope_setpoint|The glideslope of the selected beacon|
 |beacon_glideslope_actual|The glideslope of the vehicle, to the selected beacon|
 |beacon_glideslope_delta|The difference between the selected beacon glideslope, and the vehicle’s actual glideslope|
-|brake|Current brake/Full brake||
+|brake|Current brake / Full brake||
 |electric_power|Current level of electric power in the vehicle|Vehicles start with 12V, but can go up to 14V when running, or 0V when dead.|
 |electric_usage|Current Electric usage, in V per second|
 |elevator|Current elevator angle, between ±25 degrees|Positive when pitching up.|
 |flaps_actual|Actual flap angle, in degrees|
 |flaps_setpoint|Current command to the flaps, in degrees|
-|fuel|Fuel currently in the vehicle/Total fuel capacity|
+|fuel|Fuel currently in the vehicle / Total fuel capacity|
 |heading|Yaw with a different format, between 1 and 360|Increases in the clockwise direction, like real-world headings. By default, 360 represents South to be in line with the Minecraft “0” heading you see in the F3 screen. To change to the real-world North = 360 system, set north360 to “true” in the config. Use this for text objects representing vehicle heading.|
 |lift_reserve|How much lift this vehicle has, unit-less|Stall occurrs at about -17 when no flaps are deployed, 0 indicates that the plane has no lift at all. In level flight this value will be positive as the plane is generating lift.|
 |missile_#_direction|Direction of an incoming missile relative to the direction the vehicle's heading, in degrees|0 is straight forward, and increases counter-clockwise. The number # is ordered by how close they are to the vehicle, increasing from close to far.|
@@ -78,7 +78,7 @@ These variables are available only on vehicles.
 |rudder|Current rudder angle, between ±45 degrees|Positive when turning right.|
 |slip|The amount of slip the aircraft is experiencing, unit-less|Normally bounces between the limits of -1 and 1.|
 |speed|Current speed of the vehicle, in blocks/second|Will return a positive value, even if the vehicle is going backwards.|
-|throttle|Current throttle/Full throttle||
+|throttle|Current throttle / Full throttle||
 |trim_aileron|Current aileron trim, between ±10 degrees|Same direction as aileron.|
 |trim_elevator|Current elevator trim, between ±10 degrees|Same direction as elevator.|
 |trim_rudder|Current rudder trim, between ±10 degrees|Same direction as rudder.|
@@ -112,23 +112,36 @@ In addition to the above, there is also a `connection_requested` variable.  This
 # Part Variables
 These variables are used on parts.  The part to use them on must be specified as defined according to the [[Variable Hierarchy|Pack Making JSON Animations#Variable Hierarchy]].  Each variable is prefixed by the part type that uses it.  Parts may also use any vehicle variable.
 ## All Parts
-* part_present – 1 if the part specified is present, 0 if not.
+### Binary Variables
+
+|Variable|0|1|Note|
+|-|-|-|-|
+|part_present|Specified part empty|Specified part installed||
 
 ## Engines
-* engine_rotation – The current engine rotation, in degrees.  This is a constantly-increasing number that matches the engine RPM designed for things that need to rotate with the engine speed, such as fans and output shafts.
-* engine_sin - Returns a value between -1 and 1 based on the sine of the current engine  angle.  Useful for reciprocating parts that move back and forth.
-* engine_cos – Like engine_sin, except the cosine value.
-* engine_driveshaft_rotation – Like engine_rotation, but in this case it takes gearing into account, should the engine have gears, and the axleRatio of cars if the engine is on a car.  Useful for driveshafts and things that don't turn at the raw engine RPM.
-* engine_driveshaft_sin – Returns a value between -1 and 1 based on the sine of the current driveshaft angle.  Useful for reciprocating parts that move back and forth.
-* engine_driveshaft_cos – Like driveshaft_sin, except the cosine value.
-* engine_rpm – The current RPM of the engine.
-* engine_rpm_max – The max RPM of the engine.
-* engine_rpm_safe – The max safe RPM of the engine.
-* engine_rpm_percent – The current RPM divided by the max RPM of the engine. This value should be between 0 and 1.
-* engine_rpm_percent_safe – Like above, but divided by the max safe RPM of the engine. This allows showing unsafe RPM percentages as those greater than 100%. This value should be roughly between 0 and 1.1.
-* engine_fuel_flow – The fuel flow to the engine, in buckets/minute.
-* engine_temp – The engine temperature, in Celsius.  30C /86F is the cold start temp, under which revving an engine fast will cause damage.  115.5C/240F is the overheat temp #1 at which point engine damage starts to occur and smoke starts forming.  121.1C/250F is the point at which larger smoke appears and engine damage becomes more rapid. At 132C/270F engines experiences critical failure and blow up.
-* engine_pressure – The current pressure, in PSI of the engine.  For combustion engines, this is the oil pressure, with values before 40PSI causing damage.  For steam engines, this is the boiler pressure.
+### Binary Variables
+
+|Variable|0|1|Note|
+|-|-|-|-|
+
+### Analog Variables
+
+|Variable|Value|Note|
+|-|-|-|
+|engine_rotation|Current engine rotation, in degrees|A constantly-increasing number that matches the engine RPM designed for things that need to rotate with the engine speed, such as fans and output shafts.|
+|engine_sin|sin(engine_rotation°)|Useful for reciprocating parts that move back and forth.|
+|engine_cos|cos(engine_rotation°)|Useful for reciprocating parts that move back and forth.|
+|engine_driveshaft_rotation|engine_rotation x gearing x axleRatio|Useful for driveshafts and things that don't turn at the raw engine RPM.
+|engine_driveshaft_sin|sin(engine_driveshaft_rotation°)|Useful for reciprocating parts that move back and forth.|
+|engine_driveshaft_cos|cos(engine_driveshaft_rotation°)|Useful for reciprocating parts that move back and forth.|
+|engine_rpm|Current RPM of the engine||
+|engine_rpm_max|The max RPM of the engine||
+|engine_rpm_safe|The max safe RPM of the engine||
+|engine_rpm_percent|engine_rpm / engine_rpm_max|This value should be between 0 and 1.|
+|engine_rpm_percent_safe|engine_rpm / engine_rpm_safe|Allows showing unsafe RPM percentages as those greater than 100%. This value should be roughly between 0 and 1.1.|
+|engine_fuel_flow|The fuel flow to the engine, in buckets/minute||
+|engine_temp|The engine temperature, in Celsius|30C /86F is the cold start temp, under which revving an engine fast will cause damage. 115.5C/240F is the overheat temp #1 at which point engine damage starts to occur and smoke starts forming. 121.1C/250F is the point at which larger smoke appears and engine damage becomes more rapid. At 132C/270F engines experiences critical failure and blow up.|
+|engine_pressure|The current pressure, in PSI|For combustion engines, this is the oil pressure, with values before 40PSI causing damage. For steam engines, this is the boiler pressure.|
 * engine_gear – The current gear of the engine.  Valid only for engines that have gears (not aircraft).  Will be 0 if the vehicle is in neutral, and -1 if the vehicle is in reverse.
 * engine_gearshift – Is always 0 degrees when in neutral gear.  Is -5 degrees when in reverse for manuals, -15 for automatics.  For automatics, is +15 degrees when in forwards gear.  For manuals, increments 5 degrees for every gear.  e.g., gear 4 is 20 degrees.
 * engine_gearshift_hvertical – Used to rotate the gearshift forwards and backwards for H-pattern shifters.  Ranges from -15 to 15 depending on the selected gear and number of gears in the transmission.  Is 0 degrees when in neutral gear.
