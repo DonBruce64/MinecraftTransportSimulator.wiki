@@ -47,7 +47,7 @@ These variables are available only on vehicles.
 |locked|Vehicle unlocked|Vehicle locked||
 |missile_incoming|Else|Any missile tracking your vehicle|Useful for making a missile warning system|
 |p_brake|Parking brake released|Parking brake applied|
-* reverser – 0 normally, and 1 when reverse thrust is activated.
+|reverser|Normally thrust|Reverse thrust activated|
 ### Analog Variables
 
 |Variable|Value|Note|
