@@ -35,7 +35,6 @@ These variables are available only on vehicles.
 
 |Variable|0|1|Note|
 |-|-|-|-|
-|brake|No brake|Full brake||
 |door|Else|Parking brake off AND vehicle unlocked||
 |enginesOn|No engine switch on|Any engine switch on|Does not mean the engine is running, just it *could* be running.|
 |enginesRunning|No engine running|Any engine running||
@@ -54,7 +53,7 @@ These variables are available only on vehicles.
 |Variable|Value|Note|
 |-|-|-|
 |acceleration|Change in velocity of the vehicle|
-|aileron|Current aileron angle, in degrees|
+|aileron|Current aileron angle, between ±25 degrees|Positive when rolling clockwise.|
 |altitude|How high this vehicle is, in blocks|Affected by the config setting seaLvlOffset, which will reduce this value so 0 is at sea level.|
 |autopilot|Current auto-pilot (or cruise control) setting for the vehicle|For aircraft, this is the altitude set for holding.  For all other vehicles, this is the speed set for cruise control.|
 |beacon_bearing_setpoint|The bearing of the selected beacon, in degrees|
@@ -63,29 +62,30 @@ These variables are available only on vehicles.
 |beacon_glideslope_setpoint|The glideslope of the selected beacon|
 |beacon_glideslope_actual|The glideslope of the vehicle, to the selected beacon|
 |beacon_glideslope_delta|The difference between the selected beacon glideslope, and the vehicle’s actual glideslope|
+|brake|Current brake/Full brake||
 |electric_power|Current level of electric power in the vehicle|Vehicles start with 12V, but can go up to 14V when running, or 0V when dead.|
 |electric_usage|Current Electric usage, in V per second|
-|elevator|Current elevator angle, in degrees|
+|elevator|Current elevator angle, between ±25 degrees|Positive when pitching up.|
 |flaps_actual|Actual flap angle, in degrees|
 |flaps_setpoint|Current command to the flaps, in degrees|
 |fuel|Fuel currently in the vehicle/Total fuel capacity|
-|heading|Current vehicle yaw formatted to be a value between 1 and 360, increasing in the clockwise direction, like real-world headings|By default, 360 represents South to be in line with the Minecraft “0” heading you see in the F3 screen. To change to the real-world North = 360 system, set north360 to “true” in the config. Use this for text objects representing vehicle heading.|
+|heading|Yaw with a different format, between 1 and 360|Increases in the clockwise direction, like real-world headings. By default, 360 represents South to be in line with the Minecraft “0” heading you see in the F3 screen. To change to the real-world North = 360 system, set north360 to “true” in the config. Use this for text objects representing vehicle heading.|
 |lift_reserve|How much lift this vehicle has, unit-less|Stall occurrs at about -17 when no flaps are deployed, 0 indicates that the plane has no lift at all. In level flight this value will be positive as the plane is generating lift.|
 |missile_#_direction|Direction of an incoming missile relative to the direction the vehicle's heading, in degrees|0 is straight forward, and increases counter-clockwise. The number # is ordered by how close they are to the vehicle, increasing from close to far.|
 |missile_#_distance|Distance to an incoming missile, in blocks|Using missile distance and direction together allow making a radar-style display that shows multiple missiles’ distance and direction relative to the vehicle|
-|pitch|Current pitch of the vehicle, in degrees||
-|roll|Current roll of the vehicle, in degrees||
-|rudder|Current rudder angle, between ±45 degrees|Invert for steering wheels.|
+|pitch|Current pitch of the vehicle, in degrees|0 when level and increases when pitching down.|
+|roll|Current roll of the vehicle, in degrees|0 when level and increases when rolling clockwise.|
+|rudder|Current rudder angle, between ±45 degrees|Positive when turning right.|
 |slip|The amount of slip the aircraft is experiencing, unit-less|Normally bounces between the limits of -1 and 1.|
 |speed|Current speed of the vehicle, in blocks/second|Will return a positive value, even if the vehicle is going backwards.|
 |throttle|Current throttle/Full throttle||
-|trim_aileron|Current aileron trim, in degrees||
-|trim_elevator|Current elevator trim, in degrees||
-|trim_rudder|Current rudder trim, in degrees||
+|trim_aileron|Current aileron trim, between ±10 degrees|Same direction as aileron.|
+|trim_elevator|Current elevator trim, between ±10 degrees|Same direction as elevator.|
+|trim_rudder|Current rudder trim, between ±10 degrees|Same direction as rudder.|
 |turn_coordinator|Current change in roll and yaw, unit-less||
 |turn_indicator|Current change in yaw||
 |vertical_speed|Vertical speed of the vehicle|Can be positive or negative depending on vehicle movement on the Y axis.|
-|yaw|Yaw of the vehicle, in degrees||
+|yaw|Current yaw of the vehicle, in degrees|0 when facing south, increases when turning counterclockwise.|
 
 One may also use a vehicle-based light as a variable.  These are the lights that come on when the switches in the panel are pressed.  The possible variable names are:
 * navigation_light
