@@ -85,7 +85,7 @@ These variables are available only on vehicles.
 |turn_coordinator|Current change in roll and yaw, unit-less||
 |turn_indicator|Current change in yaw||
 |vertical_speed|Vertical speed of the vehicle|Can be positive or negative depending on vehicle movement on the Y axis.|
-|yaw|Current yaw of the vehicle, in degrees|0 when facing south, increases when turning counterclockwise.|
+|yaw|Current yaw of the vehicle, in degrees|0 when facing south, increases when turning counter-clockwise.|
 
 One may also use a vehicle-based light as a variable.  These are the lights that come on when the switches in the panel are pressed.  The possible variable names are:
 * navigation_light
