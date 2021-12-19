@@ -37,6 +37,13 @@ These variables are available only on vehicles.
 |-|-|-|-|
 |brake|No brake|Full brake||
 |door|Else|Parking brake off AND vehicle unlocked||
+|enginesOn|No engine switch on|Any engine switch on|Does not mean the engine is running, just it *could* be running.|
+|enginesRunning|No engine running|Any engine running||
+|flaps_moving|Flaps at setpoint|Flaps moving to setpoint||
+|fueling|Else|Vehicle being fueled||
+|gear_setpoint|Down|Up|Current command to the landing gear.|
+|gear_moving|Landing gear stationary|Landing gear moving|Duration controlled by gearSequenceDuration.|
+
 
 ### Analog Variables
 
@@ -52,20 +59,13 @@ These variables are available only on vehicles.
 |beacon_glideslope_setpoint|The glideslope of the selected beacon|
 |beacon_glideslope_actual|The glideslope of the vehicle, to the selected beacon|
 |beacon_glideslope_delta|The difference between the selected beacon glideslope, and the vehicle’s actual glideslope|
+|electric_power|Current level of electric power in the vehicle|Vehicles start with 12V, but can go up to 14V when running, or 0V when dead.|
+|electric_usage|The usage of electricity, in V per second|
+|elevator|The current elevator angle, in degrees|
 
-
-* electric_power – The current level of electric power in the vehicle. Vehicles start with 12V, but can go up to 14V when running, or 0V when dead.
-* electric_usage – The usage of electricity, in V per second.
-* elevator – The current elevator angle, in degrees.
-* enginesOn – 1 if any engine has the switch in the ON position, 0 if none do.  This does not mean the engine is running, just it *could* be running.
-* enginesRunning – 1 if any engine is currently running and providing power.  0 if none are.
 * flaps_actual – The actual flap angle, in degrees.
 * flaps_setpoint – The current flap setpoint, in degrees.
-* flaps_moving – 1 if the flaps are moving to their set-point.  0 if the flaps are at their setpoint.
 * fuel – The fuel currently in the vehicle. 0 is no fuel, 1 is fully-fueled.
-* fueling – 1 if the vehicle is being fueled by a fuel pump, 0 otherwise.
-* gear_setpoint – The current command to the landing gear.  0 is down, 1 is up.
-* gear_moving – 1 if the gear is moving from up to down.  0 if it's stationary (in either the up or down position).
 * heading – Similar to yaw, but formatted to be a value between 1 and 360, increasing in the clockwise direction, like real-world headings. Use this for text objects representing vehicle heading. Note that by default, 360 represents South to be in line with the Minecraft “0” heading you see in the F3 screen. To change to the real-world North = 360 system, set north360 to “true” in the config.
 * horn – The horn status.  0 is off, 1 is on.
 * lift_reserve – How much lift this vehicle has.  A unit-less number with stall occurring at a value of about -17 when no flaps are deployed.  A value of 0 indicates that the plane has no lift either positive or negative.  This is not the same as a stall.  In level flight this value will be positive as the plane is generating lift.
