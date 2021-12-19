@@ -13,8 +13,6 @@ These variables work on anything you create.
 
 ### Analog Variables
 
-* light_sunlight
-
 |Variable|Value|Note|
 |-|-|-|
 |light_sunlight|Sunlight level/15|Doesn't include block lights.|
