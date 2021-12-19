@@ -30,18 +30,30 @@ These variables work on anything you create.
 
 # Vehicle Variables
 These variables are available only on vehicles.
-* acceleration – The change in velocity of the vehicle.
-* aileron – The current aileron angle, in degrees.
-* altitude – How high this vehicle is, in blocks.  Affected by the config setting seaLvlOffset, which will reduce this value so 0 is at sea level.
-* autopilot – The current auto-pilot (or cruise control) setting for the vehicle.  For aircraft, this is the altitude set for holding.  For all other vehicles, this is the speed set for cruise control.
-* beacon_bearing_setpoint – The bearing of the selected beacon, in degrees.
-* beacon_bearing_delta– The delta between the aircraft’s bearing, and the beacon’s bearing, in degrees.
-* beacon_direction – The angle to the selected beacon, in degrees.
-* beacon_glideslope_setpoint – The glideslope of the selected beacon.
-* beacon_glideslope_actual – The glideslope of the vehicle, to the selected beacon.
-* beacon_glideslope_delta – The difference between the selected beacon glideslope, and the vehicle’s actual glideslope.
-* brake – The brake of the vehicle.  0 is no brake, 1 is full brake.
-* door – This variable toggles states only if the vehicle's parking brake is on and the vehicle isn't locked.  If so, it has a value of 1.  Otherwise 0.
+
+### Binary Variables
+
+|Variable|0|1|Note|
+|-|-|-|-|
+|brake|No brake|Full brake||
+|door|Else|Parking brake off AND vehicle unlocked||
+
+### Analog Variables
+
+|Variable|Value|Note|
+|-|-|-|
+|acceleration|Change in velocity of the vehicle|
+|aileron|Current aileron angle, in degrees|
+|altitude|How high this vehicle is, in blocks|Affected by the config setting seaLvlOffset, which will reduce this value so 0 is at sea level.|
+|autopilot|Current auto-pilot (or cruise control) setting for the vehicle|For aircraft, this is the altitude set for holding.  For all other vehicles, this is the speed set for cruise control.|
+|beacon_bearing_setpoint|The bearing of the selected beacon, in degrees|
+|beacon_bearing_delta|The delta between the aircraft’s bearing, and the beacon’s bearing, in degrees|
+|beacon_direction|The angle to the selected beacon, in degrees|
+|beacon_glideslope_setpoint|The glideslope of the selected beacon|
+|beacon_glideslope_actual|The glideslope of the vehicle, to the selected beacon|
+|beacon_glideslope_delta|The difference between the selected beacon glideslope, and the vehicle’s actual glideslope|
+
+
 * electric_power – The current level of electric power in the vehicle. Vehicles start with 12V, but can go up to 14V when running, or 0V when dead.
 * electric_usage – The usage of electricity, in V per second.
 * elevator – The current elevator angle, in degrees.
