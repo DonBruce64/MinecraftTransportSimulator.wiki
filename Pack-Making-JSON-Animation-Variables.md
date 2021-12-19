@@ -47,7 +47,8 @@ These variables are available only on vehicles.
 |locked|Vehicle unlocked|Vehicle locked||
 |missile_incoming|Else|Any missile tracking your vehicle|Useful for making a missile warning system|
 |p_brake|Parking brake released|Parking brake applied|
-|reverser|Normally thrust|Reverse thrust activated|
+|reverser|Normall thrust|Reverse thrust activated|
+
 ### Analog Variables
 
 |Variable|Value|Note|
@@ -68,10 +69,10 @@ These variables are available only on vehicles.
 |flaps_actual|Actual flap angle, in degrees|
 |flaps_setpoint|Current command to the flaps, in degrees|
 |fuel|Fuel currently in the vehicle/Total fuel capacity|
-|heading|Similar to yaw, but formatted to be a value between 1 and 360, increasing in the clockwise direction, like real-world headings. Use this for text objects representing vehicle heading. Note that by default, 360 represents South to be in line with the Minecraft “0” heading you see in the F3 screen. To change to the real-world North = 360 system, set north360 to “true” in the config|
-|lift_reserve|How much lift this vehicle has.  A unit-less number with stall occurring at a value of about -17 when no flaps are deployed.  A value of 0 indicates that the plane has no lift either positive or negative.  This is not the same as a stall.  In level flight this value will be positive as the plane is generating lift|
-|missile_#_direction|Returns the direction of an incoming missile relative to the direction the vehicle is pointing, in degrees. 0 is straight forward, and it increases counter-clockwise. The number allows displaying the direction to multiple missiles. The numbers are ordered by how close they are to the vehicle. missile_1 is the closest missile, missile_2 is the next closest, etc|
-|missile_#_distance|Like above, but for distance to the missile, in blocks. Using missile distance and direction together allow making a radar-style display that shows multiple missiles’ distance and direction relative to the vehicle|
+|heading|Current vehicle yaw formatted to be a value between 1 and 360, increasing in the clockwise direction, like real-world headings|By default, 360 represents South to be in line with the Minecraft “0” heading you see in the F3 screen. To change to the real-world North = 360 system, set north360 to “true” in the config. Use this for text objects representing vehicle heading.|
+|lift_reserve|How much lift this vehicle has, unit-less|Stall occurrs at about -17 when no flaps are deployed, 0 indicates that the plane has no lift at all. In level flight this value will be positive as the plane is generating lift.|
+|missile_#_direction|Direction of an incoming missile relative to the direction the vehicle's heading, in degrees|0 is straight forward, and increases counter-clockwise. The number # is ordered by how close they are to the vehicle, increasing from close to far.|
+|missile_#_distance|Distance to an incoming missile, in blocks|Using missile distance and direction together allow making a radar-style display that shows multiple missiles’ distance and direction relative to the vehicle|
 |pitch|Current pitch of the vehicle, in degrees||
 |roll|Current roll of the vehicle, in degrees||
 |rudder|Current rudder angle, between ±45 degrees|Invert for steering wheels.|
@@ -80,7 +81,7 @@ These variables are available only on vehicles.
 |throttle|Current throttle/Full throttle||
 |trim_aileron|Current aileron trim, in degrees||
 |trim_elevator|Current elevator trim, in degrees||
-|trim_rudder|The current rudder trim, in degrees||
+|trim_rudder|Current rudder trim, in degrees||
 |turn_coordinator|Current change in roll and yaw, unit-less||
 |turn_indicator|Current change in yaw||
 |vertical_speed|Vertical speed of the vehicle|Can be positive or negative depending on vehicle movement on the Y axis.|
