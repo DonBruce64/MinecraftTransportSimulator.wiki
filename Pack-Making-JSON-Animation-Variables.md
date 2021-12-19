@@ -21,7 +21,7 @@ These variables work on anything you create.
 |tick_sin|sin(tick°)|-1 to 1|
 |tick_cos|cos(tick°)|-1 to 1|
 |time|Time of day|Same as /time set.|
-|ground_distance|Distance to the nearest block directly below this entity||
+|ground_distance|Distance to the ground directly below this entity|Slab height is considered.|
 |damage|Damage accumulated on this entity||
 |collision_X_damage|Damage accumulated on the Xth collision group of this entity||
 
