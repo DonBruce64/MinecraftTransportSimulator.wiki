@@ -9,7 +9,7 @@ These variables work on anything you create.
 |-|-|-|-|-|
 |rain_strength|clear|rain|thunder|Clear includes no visible rain. Ex. Inside a cave.|
 |rain_sin|clear|rain|thunder|Cycles between 0 and 1 in a sine wave. Value means frequency.|
-|rain_cos|clear|rain|thunder|Cycles between 0 and 1 in a cosine wave. Value means frequency|
+|rain_cos|clear|rain|thunder|Cycles between 0 and 1 in a cosine wave. Value means frequency.|
 
 ### Analog Variables
 
@@ -18,8 +18,8 @@ These variables work on anything you create.
 |light_sunlight|Sunlight level/15|Doesn't include block lights.|
 |light_total|Total light level/15|Sum of block and sun lights.|
 |tick|Number of ticks that have elapsed in the world|Useful for things that need to spin or move at a constant rate.|
-|tick_sin|sin(tick°)|-1 to 1|
-|tick_cos|cos(tick°)|-1 to 1|
+|tick_sin|sin(tick°)|-1 to 1.|
+|tick_cos|cos(tick°)|-1 to 1.|
 |time|Time of day|Same as /time set.|
 |ground_distance|Distance to the ground directly below this entity|Slab height is considered.|
 |damage|Damage accumulated on this entity||
