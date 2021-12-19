@@ -165,57 +165,100 @@ These variables are used on parts.  The part to use them on must be specified as
 * engine_piston_#_%_cam – This variable becomes 1 based on the total number of engine pistons (%), relative to the specified piston number (#).  It does this only for 1 cam cycle, with each cam cycle being the "section" the piston takes relative to the engine's speed.  For example: `engine_piston_1_2` tells MTS this is piston 1 of a two-piston engine, and that for each revolution of the engine, the particle can spawn in half of it.
 
 ## Guns
-* gun_inhand – 1 if the gun is a hand-held variant and is currently in the hands of a user.  Useful for activating cameras that should only be available in hand-held mode.
-* gun_active – 1 if the gun is active (selected), 0 it it's not.  Note that guns without controllers cannot be active as there's nobody controlling them.
-* gun_firing – 1 if the gun is firing bullets, 0 it it's not.  Note that a gun will still be marked as firing even if there are no bullets to fire, as it's trying to fire bullets. 
-* gun_fired – 1 on the tick the gun fires a bullet, 0 otherwise.  Useful for triggering sounds when a bullet is fired.
-* gun_lockedon – 1 if the gun is currently locked-on to any entity.  Only valid when this gun contains a bullet with lock-on functionality.
-* gun_pitch – Current gun pitch, in degrees.
-* gun_yaw – Current gun yaw, in degrees.
-* gun_pitching – 1 if the gun is changing pitch, 0 if it's not.
-* gun_yawing – 1 if the gun is changing yaw, 0 if it's not.
-* gun_cooldown – Current gun cooldown value.  A value of 1 indicates the gun has just fired a shot, a value of 0 indicates it could fire a shot this tick.
-* gun_windup_time – Current gun windup time value.  This goes from 0 to the gun’s set windup time as the gun winds up.
-* gun_windup_rotation – Rotational value for windup.  This value is incremented by the current gun_windup_time every tick.  For example, a gun with a windupTime of 20 will have this variable increment by 20 each tick when fully wound-up.  Useful for animating the rotating barrel of wound-up guns.
-* gun_windup_complete – 1 if the gun’s windup is complete, 0 if not.  Note that this does not mean the gun will fire, such as if it’s out of bullets.
-* gun_reload – Current gun reload value.  A value of 1 indicates the gun has just started reloading, a value of 0 indicates it is not doing any reloading and can be fired.
-* gun_ammo_count – Current gun ammo count.  Note that this does NOT take ammo stored in crates in the vehicle that this gun could pull from into account.  This is only the gun's internal ammo count.
-* gun_ammo_percent – Like above, but instead a value from 0-1 representing the current ammo versus the capacity.
-* gun_active_muzzlegroup – Current active muzzle group on this gun.  This is incremented as muzzle groups are cycled though.  Will just stay at 1 for guns with only one muzzle group.
+### Binary Variables
+
+|Variable|0|1|Note|
+|-|-|-|-|
+|gun_inhand|Else|Gun is a hand-held variant and is currently in the hands of a user|Useful for activating cameras that should only be available in hand-held mode.|
+|gun_active|Else|Gun is active (selected)|Guns without controllers cannot be active as there's nobody controlling them.|
+|gun_firing|Else|Gun is trying to fire bullets|A gun will still be marked as firing even if there are no bullets to fire.|
+|gun_fired|Else|Gun fires a bullet in this tick|Useful for triggering sounds when a bullet is fired.|
+|gun_lockedon|Else|Gun is currently locked-on to any entity|Only valid when this gun contains a bullet with lock-on functionality.|
+|gun_pitching|Gun stationary|Gun changing pitch||
+|gun_yawing|Gun stationary|Gun changing yaw||
+|gun_cooldown|Gun ready to fire|Gun cooling down||
+|gun_windup_complete|Gun still winding up|Gun’s windup is complete|Does not mean the gun will fire, such as if it’s out of bullets.|
+|gun_reload|Gun can be fired|Gun has just started reloading||
+
+### Analog Variables
+
+|Variable|Value|Note|
+|-|-|-|
+|gun_pitch|Current gun pitch, in degrees|
+|gun_yaw|urrent gun yaw, in degrees|
+|gun_windup_time|Current gun windup time value|Goes from 0 to the gun’s set windup time as the gun winds up.|
+|gun_windup_rotation|Rotational value for windup|Incremented by the current gun_windup_time every tick. For example, a gun with a windupTime of 20 will have this variable increment by 20 each tick when fully wound-up. Useful for animating the rotating barrel of wound-up guns.|
+|gun_ammo_count|Current gun ammo count|Does NOT take ammo stored in crates in the vehicle that this gun could pull from into account. This is only the gun's internal ammo count.|
+|gun_ammo_percent|gun_ammo_count / Total ammo capacity||
+|gun_active_muzzlegroup|Current active muzzle group on this gun|Incremented as muzzle groups are cycled though. Will just stay at 1 for guns with only one muzzle group.|
 
 
 ## Interactables
-* interactable_count – The count of items in this interactable's inventory.  If the interactable does not have an inventory, or is a tank, then 0 is returned.
-* interactable_percent – The percentage of slots occupied in this interactable's inventory, or the percentage the tank is full.  Note that this does not check how full the stacks are in the inventory, only if they are present.  Therefore, a value of 1 is returned for an inventory that contains 7 stacks of dirt with only one dirt per stack.
-* interactable_capacity – The inventory units for this inventory.
-Propellers:
-* propeller_pitch_deg – Current propeller pitch, in degrees.
-* propeller_pitch_in – Current propeller pitch, in inches.
-* propeller_pitch_percent – Current propeller pitch.  Ranges from 0 to no pitch to 1 for max pitch.  Will return a negative value for negative pitch if reverse thrust is activated.
-* propeller_rotation – The current rotation of the propeller, in degrees.  This takes the engine gearing into account so it may not match the engine RPM.
+### Analog Variables
+
+|Variable|Value|Note|
+|-|-|-|
+|interactable_count|The amount of items in this interactable's inventory|If the interactable does not have an inventory, or is a tank, then 0 is returned.|
+|interactable_percent|Slots occupied / Total inventory slots **OR** Fluid count / Tank capacity|Does not check how full the stacks are in the inventory, only if they are present. Therefore, a value of 1 is returned for an inventory that contains 7 stacks of dirt with only one dirt per stack.|
+|interactable_capacity|The inventory units for this inventory||
+
+## Propellers
+### Analog Variables
+
+|Variable|Value|Note|
+|-|-|-|
+|propeller_pitch_deg|Current propeller pitch, in degrees|
+|propeller_pitch_in|Current propeller pitch, in inches|
+|propeller_pitch_percent|Current propeller pitch / Max pitch|Will return a negative value for negative pitch if reverse thrust is activated.|
+|propeller_rotation|Ccurrent rotation of the propeller, in degrees|This takes the engine gearing into account so it may not match the engine RPM.|
 
 ## Ground Devices
-* ground_rotation – Current rotation, in degrees.  0 for not-wheels.
-* ground_position – Like ground_rotation, but limited between 0 and 359.
-* ground_onground – 1 if the ground device is on the ground, 0 if in the air.
-* ground_inliquid – 1 if the ground device is in liquid, 0 if not.
-* ground_isflat – 1 if the ground device is flat, 0 if not.
-* ground_striking – 1 if the ground device has just struck a block.  More formally, this happens when the ground device changes RPM suddenly, like when an airplane lands and the wheels start turning.  Only valid for ground devices flagged as isWheel.
-* ground_skidding – 1 if the ground device is turning, but slipping on the block below it.  Used for skidding animations for burnouts.
-* ground_slipping – 1 if the ground device is trying to turn the vehicle, but slipping on the block below it.  Used for slipping animations on turns.
+### Binary Variables
+
+|Variable|0|1|Note|
+|-|-|-|-|
+|ground_onground|Ground device in the air|Ground device on the ground||
+|ground_inliquid|Else|Ground device is in liquid||
+|ground_isflat|Ground device operational|Ground device is flat||
+|ground_striking|Else|Ground device has just struck a block|More formally, this happens when the ground device changes RPM suddenly, like when an airplane lands and the wheels start turning. Only valid for ground devices flagged as isWheel.|
+|ground_skidding|Else|Ground device is turning, but slips on the block below it|Used for skidding animations for burnouts.|
+|ground_slipping|Else|Ground device is trying to steer the vehicle, but slips on the block below it|Used for slipping animations on turns.|
+
+### Analog Variables
+
+|Variable|Value|Note|
+|-|-|-|
+|ground_rotation|Current rotation, in degrees|0 for non-wheels.|
+|ground_position|Current rotation, in degrees|Limited between 0 and 359.|
 
 ## Seats
-* seat_occupied – 1 if the seat has a rider, 0 if it doesn’t.
-* seat_occupied_client – 1 if the seat is being ridden by the current client player.  May NOT be used on servers, so don't put this in part-movement animations.  Rather, this may only go in animations inside [[rendering|Pack Making JSON Rendering]] sections.
-* seat_rider_yaw – Current yaw of the rider of this seat relative to the vehicle, in degrees. This allows things like cameras that aren’t tied to a gun, or moving spotlights.
-* seat_rider_pitch – Like above, but for pitch.
+### Binary Variables
+
+|Variable|0|1|Note|
+|-|-|-|-|
+|seat_occupied|Seat is empty|Seat has a rider||
+|seat_occupied_client|Else|Seat is being ridden by the current client player|May NOT be used on servers, so don't put this in part-movement animations.  Rather, this may only go in animations inside [[rendering|Pack Making JSON Rendering]] sections.|
+
+### Analog Variables
+
+|Variable|Value|Note|
+|-|-|-|
+|seat_rider_yaw|Current yaw of the rider of this seat relative to the vehicle, in degrees|Allows things like cameras that aren’t tied to a gun, or moving spotlights.|
+|seat_rider_pitch|Current pitch of the rider of this seat relative to the vehicle, in degrees|Allows things like cameras that aren’t tied to a gun, or moving spotlights.|
 
 ## Effectors
-* effector_active – 1 if the effector is active, 0 if not.
-* effector_drill_broken – How many blocks this effector has broken, if it is a drill.
-* effector_drill_max – How many blocks this effector can break, if it is a drill.
-* effector_drill_percentage – A percentage of how many blocks the effector has broken, as a drill, compared to the max number of blocks it can break.
+### Binary Variables
 
+|Variable|0|1|Note|
+|-|-|-|-|
+|effector_active|Effector disabled|Effector active||
+### Analog Variables
+
+|Variable|Value|Note|
+|-|-|-|
+|effector_drill_broken|How many blocks this effector has broken|Only works on drills.|
+|effector_drill_max|How many blocks this effector can break|Only works on drills.|
+|effector_drill_percentage|effector_drill_broken / effector_drill_max|Only works on drills.|
 
 # Block Variables
 These variables are used on blocks like decor and poles.  Each variable is specific to a specific block type, as listed below.
