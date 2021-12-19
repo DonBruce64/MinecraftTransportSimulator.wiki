@@ -75,7 +75,7 @@ These variables are available only on vehicles.
 |pitch|Current pitch of the vehicle, in degrees||
 |roll|Current roll of the vehicle, in degrees||
 |rudder|Current rudder angle, between ±45 degrees|Invert for steering wheels.|
-|slip|The amount of slip the aircraft is experiencing|A unit-less value that normally bounces between the limits of -1 and 1.|
+|slip|The amount of slip the aircraft is experiencing, unit-less|Normally bounces between the limits of -1 and 1.|
 |speed|Current speed of the vehicle, in blocks/second|Will return a positive value, even if the vehicle is going backwards.|
 |throttle|Current throttle/Full throttle||
 |trim_aileron|Current aileron trim, in degrees||
