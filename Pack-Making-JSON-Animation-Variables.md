@@ -264,17 +264,33 @@ These variables are used on parts.  The part to use them on must be specified as
 These variables are used on blocks like decor and poles.  Each variable is specific to a specific block type, as listed below.
 
 ## All Blocks
-* redstone_active – 1 if any redstone is being provided to this decor, 0 if none is.
-* redstone_level – The actual redstone signal strength being provided to this decor.
+### Binary Variables
+
+|Variable|0|1|Note|
+|-|-|-|-|
+|redstone_active|Unpowered|Decor receiving redstone signal||
+### Analog Variables
+
+|Variable|Value|Note|
+|-|-|-|
+|redstone_level|Redstone signal strength being provided to this decor|
 
 ## Decors
-* clicked – 1 if this decor was clicked this tick.  Otherwise 0.
-* activated – 1 if this decor was clicked.  Stays 1 until the decor is clicked again.  Think Vanilla levers.
+### Binary Variables
+
+|Variable|0|1|Note|
+|-|-|-|-|
+|clicked|Else|Decor is clicked this tick||
+|activated|Decor is clicked an odd number of times since it's placed|Think Vanilla levers.|
 
 ## Poles
-* linked – Only valid for traffic signals.  1 if the signal is linked with a signal controller, 0 otherwise.
-* slab_present_up – 1 if a top-slab block is above this block, 0 otherwise.
-* slab_present_down – 1 if a bottom-slab block is below this block, 0 otherwise.
+### Binary Variables
+
+|Variable|0|1|Note|
+|-|-|-|-|
+|linked|Signal is unconnected|Signal is linked with a signal controller|Only valid for traffic signals.|
+|slab_present_up|Else|A top-slab block is above this block||
+|slab_present_down|Else|A bottom-slab block is below this block|
 
 The following variables are <axis>-based, and can have the following suffixes: up, down, north, south, east, west, northeast, northwest, southeast, southwest.
 * neighbor_present_<axis> – 1 if another pole block is present at this axis relative to the block.
