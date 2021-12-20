@@ -69,7 +69,7 @@ These variables are available only on vehicles.
 |flaps_actual|Actual flap angle, in degrees|
 |flaps_setpoint|Current command to the flaps, in degrees|
 |fuel|Fuel currently in the vehicle / Total fuel capacity|
-|heading|Yaw with a different format, between 1 and 360|Increases in the clockwise direction, like real-world headings. By default, 360 represents South to be in line with the Minecraft “0” heading you see in the F3 screen. To change to the real-world North = 360 system, set north360 to “true” in the config. Use this for text objects representing vehicle heading.|
+|heading|Yaw with a different format, between 1 and 360 degrees|Increases in the clockwise direction, like real-world headings. By default, 360 represents South to be in line with the Minecraft “0” heading you see in the F3 screen. To change to the real-world North = 360 system, set north360 to “true” in the config. Use this for text objects representing vehicle heading.|
 |lift_reserve|How much lift this vehicle has, unit-less|Stall occurrs at about -17 when no flaps are deployed, 0 indicates that the plane has no lift at all. In level flight this value will be positive as the plane is generating lift.|
 |missile_#_direction|Direction of an incoming missile relative to the direction the vehicle's heading, in degrees|0 is straight forward, and increases counter-clockwise. The number # is ordered by how close they are to the vehicle, increasing from close to far.|
 |missile_#_distance|Distance to an incoming missile, in blocks|Using missile distance and direction together allow making a radar-style display that shows multiple missiles’ distance and direction relative to the vehicle|
@@ -85,7 +85,7 @@ These variables are available only on vehicles.
 |turn_coordinator|Current change in roll and yaw, unit-less||
 |turn_indicator|Current change in yaw||
 |vertical_speed|Vertical speed of the vehicle|Can be positive or negative depending on vehicle movement on the Y axis.|
-|yaw|Current yaw of the vehicle, in degrees|0 when facing south, increases when turning counter-clockwise.|
+|yaw|Current yaw of the vehicle, between 0 and 359 degrees|0 when facing south, increases when turning counter-clockwise.|
 
 One may also use a vehicle-based light as a variable.  These are the lights that come on when the switches in the panel are pressed.  The possible variable names are:
 * navigation_light
