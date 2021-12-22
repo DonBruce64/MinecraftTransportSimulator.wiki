@@ -298,25 +298,52 @@ The following variables are <axis>-based, and can have the following suffixes: u
 * solid_present_<axis> – 1 if a block with a solid face is present at this axis relative to the block.  Note that the entire block may not be solid; this is only for the face.  Sideways stairs are one such block that may return 1 here sometimes depending on orientation.
 
 ## Fuel Pumps
-* fuelpump_active – 1 if pump is connected to a vehicle, 0 if not.
-* fuelpump_stored – The current amount of fuel stored in the fuel pump, in mb.
-* fuelpump_dispensed – The amount of fuel dispensed from the fuel pump, in mb.
-* fuelpump_free– Returns 1 if this fuel pump is free (has no prices set).  0 otherwise.
-* fuelpump_purchased – Returns the current amount of fuel purchased from this pump.  Note that this goes down as the pump fills up with fuel, to eventually be 0 when the pump has pulled-in all the purchased fuel.
+### Binary Variables
+
+|Variable|0|1|Note|
+|-|-|-|-|
+|fuelpump_active|Pump idle|Pump connected to a vehicle||
+|fuelpump_free|Pump charges a price for fuel|No prices set for pump||
+
+### Analog Variables
+
+|Variable|Value|Note|
+|-|-|-|
+|fuelpump_stored|Amount of fuel currently stored in the fuel pump, in mb||
+|fuelpump_dispensed|Amount of fuel dispensed from the fuel pump, in mb||
+|fuelpump_purchased|Amount of fuel currently purchased from this pump|Goes down as the pump fills up with fuel, to eventually be 0 when the pump has pulled in all the purchased fuel.|
 
 # Radio variables
 These variables are used on all radios.  Be them on vehicles or blocks.
-* radio_active – 1 if radio is playing, 0 if not.
-* radio_volume – The volume of the radio, from 0 to 10.  No, it does not go to 11.
-* radio_preset – The currently-selected preset.  Or -1 if no preset is selected.
+### Binary Variables
+
+|Variable|0|1|Note|
+|-|-|-|-|
+|radio_active|Radio idle|Radio playing audio||
+
+### Analog Variables
+
+|Variable|Value|Note|
+|-|-|-|
+|radio_volume|The volume of the radio|From 0 to 10. No, it does not go to 11.|
+|radio_preset|The currently-selected preset|-1 if no preset is selected.|
 
 # Bullet Variables
 These variables are used on bullets.  Mainly for spawning hit particles.
-* bullet_hit – 1 when the bullet hits something.  This can be a block, entity, vehicle, etc.
-* bullet_burntime – The amount of burn time left on the bullet.
-* bullet_hit_block – 1 when the bullet hits a block.  Note that at this time the bullet will be considered to be at the location of the block, which puts it at the very bottom of it due to how block coordinates are structured.  Therefore, any particles spawned should have at LEAST a y-offset of 1, and likely more.
-* bullet_hit_entity – 1 when a bullet hits an entity.  This does not include vehicles, only mobs and players and other "soft" targets.
-* bullet_hit_part – 1 when a bullet hits a part on a vehicle.  This can be an engine, tire, wheel, etc.
-* bullet_hit_armor – 1 when a bullet hits an armor box on a vehicle.
-* bullet_hit_burst – 1 when a has timed out and is performing its air-burst logic. 
- This is not the standard age timeout, rather, this is the JSON-defined parameter.
+### Binary Variables
+
+|Variable|0|1|Note|
+|-|-|-|-|
+|bullet_hit|Bullet flying|Bullet hits something|This can be a block, entity, vehicle, etc.|
+|bullet_hit_block|Else|Bullet hits a block|At this time the bullet will be considered to be at the location of the block, which puts it at the very bottom of it due to how block coordinates are structured.  Therefore, any particles spawned should have at LEAST a y-offset of 1, and likely more.|
+|bullet_hit_entity|Else|Bullet hits an entity|This does not include vehicles, only mobs and players and other "soft" targets.|
+|bullet_hit_part|Else|Bullet hits a part on a vehicle|This can be an engine, tire, wheel, etc.|
+|bullet_hit_armor|Else|Bullet hits an armor box on a vehicle||
+|bullet_hit_burst|Else|Bullet has timed out and is performing its air-burst logic. |This is not the standard age timeout, rather, this is the JSON-defined parameter.|
+
+### Analog Variables
+
+|Variable|Value|Note|
+|-|-|-|
+|bullet_burntime|The amount of burn time left on the bullet||
+
