@@ -1,7 +1,7 @@
 Text objects are used to render text on models.  This can be used for license plates on cars, tail numbers on planes, status information on fuel pumps, etc.  Every entry in the `text` section is a text object, and therefore you can have multiple objects for different things.  For example, you may want to make a bus with light-up route signs with multiple characters, but also with two license plates that are limited to 7 characters.  Text objects have the following parameters:
 * pos – An entry of x, y, and z coordinates that define the center point of where the text should render.  Text may be left or right aligned by specifying the proper parameter.  
 * rot – An entry of x, y, and z rotations that tell MTS how to rotate this text.  By default all text faces +z, on the model.
-* scale – The scale of the text.  1.0 will render text about ½ block high, as 1 text character pixel equates to one block texture pixel, and text is 8-pixels high.
+* scale – The scale of the text.  1.0 will render text about ½ block high, as 1 text character pixel equates to one block texture pixel, and text is 8-pixels high. Note: For custom fonts the entire square will be 2 blocks high with a scale of 1.
 * fieldName – The name for this text field.  If two text fields share a name, then they both will be combined in the text GUI into one entry, and changing the text in the GUI will affect both of them.  Useful for license plates and route signs.
 * defaultText – The default text to display.  This is what the field will have when the model is first placed down, and will persist until a player changes it.  Required, but may be blank.
 * maxLength – The max number of characters this entry can have.
