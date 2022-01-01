@@ -78,7 +78,7 @@ These variables are available only on vehicles.
 |rudder|Current rudder angle, between ±45 degrees|Positive when turning right.|
 |slip|The amount of slip the aircraft is experiencing, unit-less|Normally bounces between the limits of -1 and 1.|
 |speed|Current speed of the vehicle, in blocks/second|Will return a positive value, even if the vehicle is going backwards.|
-|speed_scaled|'speed' multiplied by the speed factor||
+|speed_scaled|'speed' divided by the speed factor|This variable outputs speed that is scaled with the speed factor, useful for when you want consistency between different speed factors.|
 |throttle|Current throttle / Full throttle||
 |trim_aileron|Current aileron trim, between ±10 degrees|Same direction as aileron.|
 |trim_elevator|Current elevator trim, between ±10 degrees|Same direction as elevator.|
