@@ -314,6 +314,12 @@ The following variables are <axis>-based, and can have the following suffixes: u
 |fuelpump_dispensed|Amount of fuel dispensed from the fuel pump, in mb||
 |fuelpump_purchased|Amount of fuel currently purchased from this pump|Goes down as the pump fills up with fuel, to eventually be 0 when the pump has pulled in all the purchased fuel.|
 
+### Text Variables
+
+|Variable|Value|Note|
+|-|-|-|
+|fuelpump_fluid|The name of the fluid currently stored in the fuel pump, or a blank string if no fluid is in the pump.|
+
 # Radio variables
 These variables are used on all radios.  Be them on vehicles or blocks.
 ### Binary Variables
