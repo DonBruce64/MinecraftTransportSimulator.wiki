@@ -3,6 +3,9 @@ Text objects are used to render text on models.  This can be used for license pl
 * rot – An entry of x, y, and z rotations that tell MTS how to rotate this text.  By default all text faces +z, on the model.
 * scale – The scale of the text.  1.0 will render text about ½ block high, as 1 text character pixel equates to one block texture pixel, and text is 8-pixels high. Note: For custom fonts the entire square will be 1/2 block high with a scale of 1.
 * fieldName – The name for this text field.  If two text fields share a name, then they both will be combined in the text GUI into one entry, and changing the text in the GUI will affect both of them.  Useful for license plates and route signs.
+* variableName - If this is present, then this text field will be set to the value of this variable and will not be editable.  Mainly useful for instruments, but may be used on 3D models if desired.
+* variableFactor - The factor to apply to the variable before formatting.  Not used if the variable is text-based.
+* variableFormat - The format to display the variable in.  This follows the Java String.format() format, with the input being a floating-point number (%f) for normal variables, and a string (%s) for text variables.  This has many different ways of formatting things.  Google will be your friend here, this documentation shall not.
 * defaultText – The default text to display.  This is what the field will have when the model is first placed down, and will persist until a player changes it.  Required, but may be blank.
 * maxLength – The max number of characters this entry can have.
 * color – A [[Color Value|Pack Making JSON Colors]].  This tells MTS what color this text should be.
