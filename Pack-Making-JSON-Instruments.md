@@ -15,11 +15,7 @@ The JSON structure itself consists of a list of components, each representing an
 * textureYCenter – Same as above, but for the y coordinate.
 * textureWidth – The width, in pixels, of the texture section to render.
 * textureHeight – The height, in pixels, of the texture section to render.
-* textObject – An optional [[text object|Pack Making JSON Text]].  If this textObject is set, then rendering off the instrument texture will not be performed.  Instead, text will be rendered using the parameters from the textObject.  Parameters are defined in [[Text Objects|Pack Making JSON Text]]. However, there are the following points to note:
-> * The variable for the text value is fieldName.
-> * Scale is such that 1px text == 1px of the instrument texture.
-> * maxLength is not used for entering the value.  Rather, it adds leading 0s.  You may display a longer value than maxLength should you wish to do so.
-> * The value displayed is rounded to the nearest whole number.
+* textObject – An optional [[text object|Pack Making JSON Text]].  If this textObject is set, then rendering off the instrument texture will not be performed.  Instead, text will be rendered using the parameters from the textObject.  Scale is such that 1px text == 1px of the instrument texture.
 * textFactor – The factor to multiply the the returned value of the textObject's fieldName before displaying it.  Has no effect if no textObject is given.
 * animations – This is a list of [[ainmations|Pack Making JSON Animations]] that can be used to move this instrument based on the animation values.  Since instruments are 2D, only the z-axis is supported for rotation.  Similarly, only x and y translation is possible.  Additionally, the instrument Y-axis aligns with the y-axis of texture sheets.  Therefore, the +Y direction is down, and 0,0 is top-left.
 * rotateWindow – Normally MTS will get the texture based on the width and height specified and rotate that around the center point.  However, there may be a case, such as an instrument without a bezel, where you want the region of texture you're grabbing from the texture sheet to rotate, and the rendering of that texture to stay fixed.  If that is the case, set this value to true.  Note that if an animation has a non-zero center point, then the window will be rotated about that center point, not 0, 0.  This allows for a window that renders the outside of a dial, or other complex rotations.
