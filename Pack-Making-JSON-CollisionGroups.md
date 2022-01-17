@@ -5,6 +5,7 @@ Each collisionGroup contains the following parameters
 * isInterior - Normal collision boxes will collide with blocks. If set to true, it only collides with entities. It also significantly improves performance, and as such should most preferably set for all but the essential collision boxes.
 * health - How much health this collision group has.  When the health reaches 0, this collision group will be disabled.  Useful for armor that can only take so many hits, or parts of models that you want to break off when hit.  If this value is 0, then the collision group will always be present, and damage inflicted will be charged to the entity rather than this collision group.
 * collisions - A list of [Collision Boxes](#collisions)
+* applyAfter - If this is set, then this collision group first use the animations for this object from the rendering section instead of the animations in this one.  If the specified object has applyAfter on it itself, then the animations will be gotten recursively until an applyAfter is not found.
 * animations - An optional list of [[animations|Pack Making JSON Animations]] to modify the collision boxes. Translations and Rotations work as expected. Visibility completely disables the collisionGroup if the variable is false or 0.
 
 # Collisions
