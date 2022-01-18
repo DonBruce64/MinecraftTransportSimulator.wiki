@@ -1,4 +1,4 @@
-Animations are used throughout the MTS JSON structure for things like moving parts, adjusting sound volumes, and animating things.  No matter where you find them, they consist of the same parameters and same format.  The only differences being that animations applied to things that aren't actually animated models don't support the addPriorOffset parameter.
+Animations are used throughout the MTS JSON structure for things like moving parts, adjusting sound volumes, and animating things.  No matter where you find them, they consist of the same parameters and same format.
 
 # Animation Parameters
 * animationType – The type of animation this definition will perform.  Valid types are `rotation`, `translation`, `scaling`, `visibility`, `inhibitor`, and `activator`. Inhibitors and activators are somewhat unique in that they doesn’t actually cause an animation. Rather, an inhibitor prevents any animations that come after it if the criteria (clamps) are met, and an activator negates the effects of a previous inhibitor if its criteria are met. Combined, these allow for complex logic.
@@ -17,7 +17,6 @@ Animations are used throughout the MTS JSON structure for things like moving par
 > 5. If worst comes to worst, you can ask the Discord team for help, and grab one of their auto-angle calculators.  But make sure your model is done and good before you get this far!
 
 * offset – The offset for this animation.
-* addPriorOffset – If true, the value returned from the animation defined before this one will be applied to this animation, in addition to the specified offset.  This allows for multiple different variables to apply animations in the same direction with a global clamp.
 * clampMin – If included, MTS will clamp the total animation value (the value of variable, times the scale, plus the offsets) to always be greater than this value.  If the animation is a visibility, this is the lowest value the object will be visible at.  If the animation is an inhibitor, this is the lowest value at which animations will be inhibited.
 * clampMax – Like clampMin, but for the max value.
 * absolute – If true, the absolute value of the variable will be used rather than the actual value.  Note that negative movements are still possible via a negative rotation factor or a large negative offset.
