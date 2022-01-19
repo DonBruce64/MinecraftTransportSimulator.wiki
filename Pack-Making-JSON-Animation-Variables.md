@@ -79,7 +79,7 @@ These variables are available only on vehicles.
 |`slip`|The amount of slip the aircraft is experiencing, unit-less|Normally bounces between the limits of -1 and 1.|
 |`speed`|Current speed of the vehicle, in blocks/second|Will return a positive value, even if the vehicle is going backwards.|
 |`speed_scaled`|'speed' divided by the speed factor|This variable outputs speed that is scaled with the speed factor, useful for when you want consistency between different speed factors.|
-|throttle`|Current throttle / Full throttle||
+|`throttle`|Current throttle / Full throttle||
 |`trim_aileron`|Current aileron trim, between ±10 degrees|Same direction as aileron.|
 |`trim_elevator`|Current elevator trim, between ±10 degrees|Same direction as elevator.|
 |`trim_rudder`|Current rudder trim, between ±10 degrees|Same direction as rudder.|
@@ -190,7 +190,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |`gun_windup_time`|Current gun windup time value|Goes from 0 to the gun’s set windup time as the gun winds up.|
 |`gun_windup_rotation`|Rotational value for windup|Incremented by the current gun_windup_time every tick. For example, a gun with a windupTime of 20 will have this variable increment by 20 each tick when fully wound-up. Useful for animating the rotating barrel of wound-up guns.|
 |`gun_ammo_count`|Current gun ammo count|Does NOT take ammo stored in crates in the vehicle that this gun could pull from into account. This is only the gun's internal ammo count.|
-|`gun_ammo_percent|`gun_ammo_count` / Total ammo capacity||
+|`gun_ammo_percent`|`gun_ammo_count` / Total ammo capacity||
 |`gun_active_muzzlegroup`|Current active muzzle group on this gun|Incremented as muzzle groups are cycled though. Will just stay at 1 for guns with only one muzzle group.|
 
 
