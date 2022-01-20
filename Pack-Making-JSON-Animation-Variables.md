@@ -11,6 +11,12 @@ These variables work on anything you create.
 |`rain_sin`|clear|rain|thunder|Cycles between 0 and 1 in a sine wave. Value means frequency.|
 |`rain_cos`|clear|rain|thunder|Cycles between 0 and 1 in a cosine wave. Value means frequency.|
 
+### Binary Variables
+
+|Variable|0|1|Note|
+|-|-|-|-|
+|`text_x_present`|No text is present in slot 'x' (or the slot doesn't exist).|At least 1 character of text is in the slot.||
+
 ### Analog Variables
 
 |Variable|Value|Note|
