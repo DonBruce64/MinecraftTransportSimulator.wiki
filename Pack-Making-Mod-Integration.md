@@ -1,0 +1,13 @@
+Nearly all packs will be created as stand-alone items.  However, there exists the possibility to extend the MTS codebase via modding to make custom pack content with custom functionality.  This is mainly intended for custom parts, though if you're brave try and create custom vehicles!
+
+The steps to do this are as follows:
+1. Make a new [JSONPart](https://github.com/DonBruce64/MinecraftTransportSimulator/blob/master/src/main/java/minecrafttransportsimulator/jsondefs/JSONPart.java) definition.  This is basically the code form of the JSON files that MTS loads during pack loading, and is what it uses to define the various item properties.  The fields are explained in both the internal comments and the wiki.
+2. Extend [AItemPack](https://github.com/DonBruce64/MinecraftTransportSimulator/blob/master/src/main/java/minecrafttransportsimulator/items/components/AItemPart.java), passing the JSONPart you made into its constructor.  This will create a new part item that works with MTS.
+3. 
+
+Optional things you can do to extend your functionality.
+* If you want to make a custom part class with custom logic, simply extend [APart](https://github.com/DonBruce64/MinecraftTransportSimulator/blob/master/src/main/java/minecrafttransportsimulator/entities/instances/APart.java). 
+ Then create an [AItemPartCreator](https://github.com/DonBruce64/MinecraftTransportSimulator/blob/16326046dacd18ab1cbd39f8afe74d40d9b318a9/src/main/java/minecrafttransportsimulator/items/components/AItemPart.java#L55), and register that creator with [PackParserSystem#addItemPartCreator()](https://github.com/DonBruce64/MinecraftTransportSimulator/blob/16326046dacd18ab1cbd39f8afe74d40d9b318a9/src/main/java/minecrafttransportsimulator/systems/PackParserSystem.java#L215).  This will link your part with the item that spawns it in the system.  To return that item when you wrench and remove the part, modify [AEntityD_Definable#getItem()](https://github.com/DonBruce64/MinecraftTransportSimulator/blob/16326046dacd18ab1cbd39f8afe74d40d9b318a9/src/main/java/minecrafttransportsimulator/entities/components/AEntityD_Definable.java#L309) with the item to return.
+
+
+Normally, MTS checks all created items and registers them on boot.  If you don't want this to happen, then make [AItemBase#autoGenerate()](https://github.com/DonBruce64/MinecraftTransportSimulator/blob/16326046dacd18ab1cbd39f8afe74d40d9b318a9/src/main/java/minecrafttransportsimulator/items/components/AItemBase.java#L97) return false.  This will prevent MTS from auto-creating the BuilderItem()
