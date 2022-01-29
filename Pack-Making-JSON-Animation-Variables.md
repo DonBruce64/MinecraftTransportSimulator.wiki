@@ -29,6 +29,7 @@ These variables work on anything you create.
 |`time`|Time of day|Same as /time set.|
 |`ground_distance`|Distance to the ground directly below this entity|Slab height is considered.|
 |`damage`|Damage accumulated on this entity||
+|`damage_percent`|The percentage of damage accumulated on this entity with respect to its health.||
 |`collision_X_damage`|Damage accumulated on the Xth collision group of this entity||
 
 ### Special Variables
