@@ -156,7 +156,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |`engine_driveshaft_sin`|sin(`engine_driveshaft_rotation`°)|Useful for reciprocating parts that move back and forth.|
 |`engine_driveshaft_cos`|cos(`engine_driveshaft_rotation`°)|Useful for reciprocating parts that move back and forth.|
 |`engine_rpm`|Current RPM of the engine||
-|`engine_rpm_ma`x|The max RPM of the engine||
+|`engine_rpm_max`|The max RPM of the engine||
 |`engine_rpm_safe`|The max safe RPM of the engine||
 |`engine_rpm_percent`|`engine_rpm` / `engine_rpm_max`|This value should be between 0 and 1.|
 |`engine_rpm_percent_safe`|`engine_rpm` / `engine_rpm_safe`|Allows showing unsafe RPM percentages as those greater than 100%. This value should be roughly between 0 and 1.1.|
@@ -230,7 +230,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |`ground_isflat`|Ground device operational|Ground device is flat||
 |`ground_striking`|Else|Ground device has just struck a block|More formally, this happens when the ground device changes RPM suddenly, like when an airplane lands and the wheels start turning. Only valid for ground devices flagged as isWheel.|
 |`ground_skidding`|Else|Ground device is turning, but slips on the block below it|Used for skidding animations for burnouts.|
-`|ground_slipping`|Else|Ground device is trying to steer the vehicle, but slips on the block below it|Used for slipping animations on turns.|
+|`ground_slipping`|Else|Ground device is trying to steer the vehicle, but slips on the block below it|Used for slipping animations on turns.|
 
 ### Analog Variables
 
