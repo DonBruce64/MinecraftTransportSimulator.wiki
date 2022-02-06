@@ -2,6 +2,8 @@ Vehicles are the most complex area of the entire JSON system and are where you'l
 
 To ensure your vehicle's model is correct you can simply replace any OBJ model in a pack with your model.  This will cause MTS to load that model instead, allowing you to verify that the model is correct before you go to the work of making a JSON for it.  Once that is done, you're ready to tackle the JSON file.  JSON files can be rather long, so expect a lot of sub-sections here.
 
+Properties that are marked with * can be modified using variableModifiers too, for more advanced functionality!
+
 # Inherited JSON
 Vehicles inherit the following core JSON sections:
 * [[general|Pack Making JSON General]]
@@ -37,26 +39,26 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * emptyMass – The mass of this vehicle, when empty, in kg.  Note that fuel, cargo, players, and player inventories all count as weight, so this mass will not be the mass of the vehicle during normal operation.  Not too important in cars, but in aircraft this value should be as close to the real-life value as possible to avoid physics issues.
 * fuelCapacity – The fuel capacity of this vehicle, in mb.
 * defaultFuelQty – If this is set, this vehicle will come pre-fueled with the specified fuel amount.  Note that an engine must be present for MTS to know what type of fuel is required, so make sure you set one via a defaultPart in a [[part slot|Pack Making JSON Part Slots]].
-* downForce – The amount of steering force output for cars. The value functions between 0 and 1, with 1 being full steering force at any speed and 0 being normal MTS steering force.
-* overSteer – A value dictating the oversteer force of a vehicle when skidding.
-* underSteer – A value dictating the understeer force of a vehicle when skidding.
-* overSteerAccel – Used similarly to overSteer to control the exact rate of skidding during extreme acceleration.
-* overSteerDecel – Used similarly to underSteer to control the exact rate of skidding during extreme deceleration.
-* axleRatio – The gear ratio present for the axle of this vehicle.  This is a constant, vehicle-specific ratio that will be multiplied with the gear ratio of the currently-selected gear of the engine to determine the rotation of the wheels.  A good many cars have a 3.55 ratio, but other of course are possible.  All depends on how much power you expect your engine to have, and how fast you want your car to go.  Note that this parameter is required if you want your engine to drive wheels and you have isFrontWheelDrive or isRearWheelDrive set.
-* brakingFactor – The factor for how effective the brakes are on this vehicle.  1.0 is default, with higher values making for more effective brakes.  Note that this doesn't affect braking in bad weather, with flat tires, or missing wheels, as should be obvious.
+* downForce\* – The amount of steering force output for cars. The value functions between 0 and 1, with 1 being full steering force at any speed and 0 being normal MTS steering force.
+* overSteer\* – A value dictating the oversteer force of a vehicle when skidding.
+* underSteer\* – A value dictating the understeer force of a vehicle when skidding.
+* overSteerAccel\* – Used similarly to overSteer to control the exact rate of skidding during extreme acceleration.
+* overSteerDecel\* – Used similarly to underSteer to control the exact rate of skidding during extreme deceleration.
+* axleRatio\* – The gear ratio present for the axle of this vehicle.  This is a constant, vehicle-specific ratio that will be multiplied with the gear ratio of the currently-selected gear of the engine to determine the rotation of the wheels.  A good many cars have a 3.55 ratio, but other of course are possible.  All depends on how much power you expect your engine to have, and how fast you want your car to go.  Note that this parameter is required if you want your engine to drive wheels and you have isFrontWheelDrive or isRearWheelDrive set.
+* brakingFactor\* – The factor for how effective the brakes are on this vehicle.  1.0 is default, with higher values making for more effective brakes.  Note that this doesn't affect braking in bad weather, with flat tires, or missing wheels, as should be obvious.
 * bodyRollAngle – Used in the same manner as maxTiltAngle but clampable, and less compatible with part animations. Results _will_ vary.
 * maxBodyRollAngle – Clamp value for bodyRollAngle, in degrees.
 * maxTiltAngle – The angle which this vehicle will try to tilt to at max turning.  Note that the vehicle may not reach this angle if it isn't going fast enough.  Designed for bikes and boats.
 * flapSpeed - How fast flaps deploy, in degrees/tick.  Only used if the vehicle has flap notches set.
-* dragCoefficient – How areodynamic this vehicle is.  Defaults to 0.03 for aircraft, and 2.0 for cars, but can be adjusted to other values.  For things like cars this will make a significant difference in your high-speed performance.  So do some research before you slap some random value in here!  If you don't set this parameter, one will be automatically generated.  Planes and non-planes have a different formula, as planes are more areodynamic than most other vehicles.
+* dragCoefficient\* – How areodynamic this vehicle is.  Defaults to 0.03 for aircraft, and 2.0 for cars, but can be adjusted to other values.  For things like cars this will make a significant difference in your high-speed performance.  So do some research before you slap some random value in here!  If you don't set this parameter, one will be automatically generated.  Planes and non-planes have a different formula, as planes are more areodynamic than most other vehicles.
 * tailDistance – The distance from the center of rotation of the model, to the center point of the tail, in the Z-axis, in meters.  This essentially tells MTS where the rudder and elevators are located so it knows where to apply the forces they create.
-* wingSpan – The wingspan of this vehicle, or distance between the wingtips, in meters.
-* wingArea – The surface area of the wings of this vehicle, in square meters.  Make sure not to include the fuselage between the wings as that doesn't generate lift!
-* aileronArea – Similar to wingArea, but for the ailerons.  Units are square meters.
-* elevatorArea – Similar to wingArea, but for the elevators.  Units are square meters.
-* rudderArea – Similar to wingArea, but for the rudder.  Units are square meters.
+* wingSpan\* – The wingspan of this vehicle, or distance between the wingtips, in meters.
+* wingArea\* – The surface area of the wings of this vehicle, in square meters.  Make sure not to include the fuselage between the wings as that doesn't generate lift!
+* aileronArea\* – Similar to wingArea, but for the ailerons.  Units are square meters.
+* elevatorArea\* – Similar to wingArea, but for the elevators.  Units are square meters.
+* rudderArea\* – Similar to wingArea, but for the rudder.  Units are square meters.
 * crossSectionalArea – The cross-sectional area of this vehicle, at its thickest point.  This is used to calculate yaw-based drag on vehicles.  Auto-calculated if left blank, and not required for most vehicles (and has no effect on winged vehicles), but is pretty much required on blimps to ensure they generate enough dynamic drag to allow the rudder to change their direction.
-* ballastVolume – How big the ballast volume is for this vehicle.  An average value is 1/1000 of the empty weight.  Set higher or lower to your liking.  This will let your vehicle vertically ascend without power.  Useful for blimps and janky elevators.
+* ballastVolume\* – How big the ballast volume is for this vehicle.  An average value is 1/1000 of the empty weight.  Set higher or lower to your liking.  This will let your vehicle vertically ascend without power.  Useful for blimps and janky elevators.
 * gearSequenceDuration – This parameter is optional.  If included, and set to anything besides 0, the vehicle will be considered to have landing gear, with the transition between up and down having the passed-in duration.
 * hudTexture – If this is present, MTS will render this texture for the HUD rather than the default texture.  Make sure to include a _lit variant otherwise things will look weird!
 * panelTexture – Same as hudTexture, but for the panel.
@@ -64,9 +66,3 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * panelLitTextColor – Same as panelTextColor, but for the text when the vehicle's lights are on.
 * flapNotches - A listing of notches for flap deployment.  These will be used to determine the requested flap setting for vehicles that have them.  Only functional for vehicles where isAircraft is set to true.  Both 0 and the highest notch should be included.
 * hookupVariables - A listing of variables that will be checked from the towing vehicle rather than this one if this vehicle is a trailer and connected.  Used by trailers to get the states of their towing vehicles for light and door animations.
-* physicsModifiers - A listing of physics modifiers.  These may be used to modify the vehicle's physics dynamically as opposed to the static values above.  If present, these values will add-on to any above values.
-
-## Physics Modifiers
-* property - The name of the physics property to modify.  May be one of the following: `wing_area, ​wing_span, ​aileron_area, ​elevator_area, ​rudder_area, drag_coefficient, ballast_volume, down_force, braking_factor, over_steer, under_steer, axle_ratio`
-* value - The value to add to the specified property.
-* animations - A optional listing of [[animations|Pack Making JSON Animations]] used to decide when this modifier is active.  Visibiity animations will completely disable the modifier if they are false.
