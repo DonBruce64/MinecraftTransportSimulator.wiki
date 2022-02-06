@@ -42,8 +42,8 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * downForce\* – The amount of steering force output for cars. The value functions between 0 and 1, with 1 being full steering force at any speed and 0 being normal MTS steering force.
 * overSteer\* – A value dictating the oversteer force of a vehicle when skidding.
 * underSteer\* – A value dictating the understeer force of a vehicle when skidding.
-* overSteerAccel\* – Used similarly to overSteer to control the exact rate of skidding during extreme acceleration.
-* overSteerDecel\* – Used similarly to underSteer to control the exact rate of skidding during extreme deceleration.
+* overSteerAccel – Used similarly to overSteer to control the exact rate of skidding during extreme acceleration.
+* overSteerDecel – Used similarly to underSteer to control the exact rate of skidding during extreme deceleration.
 * axleRatio\* – The gear ratio present for the axle of this vehicle.  This is a constant, vehicle-specific ratio that will be multiplied with the gear ratio of the currently-selected gear of the engine to determine the rotation of the wheels.  A good many cars have a 3.55 ratio, but other of course are possible.  All depends on how much power you expect your engine to have, and how fast you want your car to go.  Note that this parameter is required if you want your engine to drive wheels and you have isFrontWheelDrive or isRearWheelDrive set.
 * brakingFactor\* – The factor for how effective the brakes are on this vehicle.  1.0 is default, with higher values making for more effective brakes.  Note that this doesn't affect braking in bad weather, with flat tires, or missing wheels, as should be obvious.
 * bodyRollAngle – Used in the same manner as maxTiltAngle but clampable, and less compatible with part animations. Results _will_ vary.
