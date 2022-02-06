@@ -12,8 +12,11 @@ The `decor` section has the following parameters:
 > * chest – Will make the decor have chest functionality.
 > * beacon – Will make the decor have beacon functionality.
 > * signal_controller – Will make the decor have signal controller functionality.
-> * fluid_loader – Will make the decor have fluid loader functionality.  Text rendering may be added by adding textObjects in the rendering section.  These are hard-coded to render the loader's internal fluid name, level, and amount dispensed, in that order.  Adding more textObject entries starts this cycle over.
-> * fuel_pump – Will make the decor have fuel pump functionality.  Text cannot be rendered on loaders like on fuel pumps.
+> * item_loader – Will make the decor have item loader functionality.
+> * item_unloader – Will make the decor have item unloader functionality.
+> * fluid_loader – Will make the decor have fluid loader functionality.
+> * fluid_unloader – Will make the decor have fluid unloader functionality.
+> * fuel_pump – Will make the decor have fuel pump functionality.
 > * radio – Will make the decor have radio functionality.  Exact same system as vehicles.  It even syncs up with them!
 * width – How wide a decor is.  1 is a full block width.  Numbers over 1 will result in unpredictable operations, so don't use them.
 * height – How high a decor is.  1 is a full block height.  Numbers over 1 will result in unpredictable operations, so don't use them.
