@@ -251,8 +251,8 @@ These variables are used on parts.  The part to use them on must be specified as
 
 |Variable|Value|Note|
 |-|-|-|
-|`seat_rider_yaw`|Current yaw of the rider of this seat relative to the vehicle, in degrees|Allows things like cameras that aren’t tied to a gun, or moving spotlights.|
-|`seat_rider_pitch`|Current pitch of the rider of this seat relative to the vehicle, in degrees|Allows things like cameras that aren’t tied to a gun, or moving spotlights.|
+|`seat_rider_yaw`|Current yaw of the rider of this seat relative to the seat itself, in degrees|Allows things like cameras that aren’t tied to a gun, or moving spotlights.|
+|`seat_rider_pitch`|Current pitch of the rider of this seat relative to the seat itself, in degrees|Allows things like cameras that aren’t tied to a gun, or moving spotlights.|
 
 ## Effectors
 ### Binary Variables
