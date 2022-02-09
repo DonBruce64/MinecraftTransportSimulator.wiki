@@ -17,7 +17,8 @@ The collisions parameter is simply a list of boxes that MTS uses to determine th
 * armorThickness – How much armor this collision box has.  If a [[bullet|Pack Making JSON Bullets]] hits a box with an armor thickness greater than its penetration, then the bullet will be stopped and register a collision.  Note that bullets loose penetration over distance, so this is only valid for point-blank range.
 * variableName – If set, clicking this collision box will do variable operations.  The exact operation depends on the variableType and variableValue.  Useful for doors, though can be used for any toggle-able variable, not just custom doors.  Note that if the variable contains "door" in the name, then special logic will be performed to turn the variable off when the vehicle starts moving.  Essentially, an auto-close functionality for the door.
 * variableType – The type of variable this box represents, and how to act when clicked.  Can be one of the following:
-> * toggle – Clicking this box will toggle the variable from 0 to 1.
+> * toggle – Clicking this box will toggle the variable from 0 to 1, or 1 to 0 depending on current value.
 > * set – Clicking this box will set the variable to the defined value.
 > * increment – Clicking this box will increment the variable by the defined value.
+> * button – Clicking this box will set the variable to 1.  When the player lets go of the mouse button, it will be set back to 0.
 * variableValue – The value to set the variable to for `set` types, or the amount to increment by for `increment` types.
