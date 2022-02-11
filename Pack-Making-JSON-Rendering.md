@@ -8,4 +8,4 @@ This section only appears on content that requires OBJ models, however, you'll f
 * customVariables – A list of custom variable names.  These may be assigned any name, and are used for custom animation that don't fit neatly into the pre-defined [[variables|Pack Making JSON Animation Variables]].  You may have up to 4 custom variables on any vehicle. Surely, that's enough?
 * initialVariables – A list of variables that will be set during initial placement of this object.  These can be used to set initial states, such as open doors or lights.
 * constants – A list of constant variable names.  These variables will be added into the listing of active variables and will always return 1 if requested, no matter what.  Useful for grouping parts and things internally where using custom typing would simply cause more issues than it would solve.
-* modelType - The type of model that this entity will render from.  Currently `obj` and `littletiles` (txt format) are supported.
+* modelType - The type of model that this entity will render from.  Currently `obj`, `littletiles` (txt format), and `none` (don't render anything) are supported.
