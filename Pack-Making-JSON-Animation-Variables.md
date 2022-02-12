@@ -193,7 +193,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |Variable|Value|Note|
 |-|-|-|
 |`gun_pitch`|Current gun pitch, in degrees|
-|`gun_yaw`|urrent gun yaw, in degrees|
+|`gun_yaw`|Current gun yaw, in degrees|
 |`gun_windup_time`|Current gun windup time value|Goes from 0 to the gun’s set windup time as the gun winds up.|
 |`gun_windup_rotation`|Rotational value for windup|Incremented by the current gun_windup_time every tick. For example, a gun with a windupTime of 20 will have this variable increment by 20 each tick when fully wound-up. Useful for animating the rotating barrel of wound-up guns.|
 |`gun_ammo_count`|Current gun ammo count|Does NOT take ammo stored in crates in the vehicle that this gun could pull from into account. This is only the gun's internal ammo count.|
