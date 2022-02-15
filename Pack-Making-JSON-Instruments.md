@@ -1,13 +1,14 @@
 Instruments are most likely something you won't be messing with unless you really don't like the stock options available in the Official Content Pack.  Should you want to make your own, pay close attention to this section.  The instrument system is powerful, yet somewhat complex, making it easy to slip up in the JSON file and end up with a tachometer that looks like something clobbered together with spare parts.
 
-If you hadn't noticed already, the MTS instrument system works by taking a bunch of textures and layering them on top of one another to make instruments.  This is a lightweight way of rendering, and since they are textures they work with shaders straight out of the box.  As such, all instrument texture components must be contained within a single texture sheet with a size of 1024x1024, otherwise rendering will be odd.  You may orient your instruments in this file however you like, so you shouldn't run out of space.
-
 # Inherited JSON
 Instruments inherit the following core JSON sections:
 * [[general|Pack Making JSON General]]
 
+# Main Section
+* components - A listing of components for this instrument.  MTS iterates through all the component sections when rendering instruments, so however you set them is how the instrument will render.  Each instrument component represents a single rendering of a texture from the specified instrument PNG file.  These components may be modified in multiple ways.  The standard way is for them to be rotated, translated, made invisible, have their lighting changed, or change what sections of the texture sheet they are pulling their texture from.
+* textureName - The texture sheet to pull this instrument from.  By default, MTS will use `instruments.png`.  This is in the main `textures` folder.  You may use sub-folders here if you wish, but for all files MTS expects a 1024x1024 resolution.  Use other resolutions at your own risk.
+
 # Components
-The JSON structure itself consists of a list of components, each representing an instrument rendering component that make up the instrument.  MTS iterates through all the component sections when rendering instruments, so however you set them is how the instrument will render.  Each instrument component represents a single rendering of a texture from the master instrument PNG file.  These components may be modified in multiple ways.  The standard way is for them to be rotated, translated, made invisible, have their lighting changed, or change what sections of the texture sheet they are pulling their texture from.  The do this via the following parameters:
 * xCenter – The center position to render this instrument component.  By default components will be centered at the center of the instrument, but you can specify this parameter to have the component render to the left or right of the center point.
 * yCenter – Same as above, but for the y coordinate.
 * scale – The optional scale to render this component at.  If not included, then the scale will be 1.0.
