@@ -86,6 +86,7 @@ These variables are available only on vehicles.
 |`slip`|The amount of slip the aircraft is experiencing, unit-less|Normally bounces between the limits of -1 and 1.|
 |`speed`|Current speed of the vehicle, in blocks/second|Will return a positive value, even if the vehicle is going backwards.|
 |`speed_scaled`|'speed' divided by the speed factor|This variable outputs speed that is scaled with the speed factor, useful for when you want consistency between different speed factors.|
+|`speed_factor`|Rather than outputting the current vehicle speed, this variable outputs the server's current _speedfactor_, useful for adjusting and rebalancing things via VMs, or whatever tickles your fancy!|Generally between 0.35 to 1.0|
 |`throttle`|Current throttle / Full throttle||
 |`trim_aileron`|Current aileron trim, between ±10 degrees|Same direction as aileron.|
 |`trim_elevator`|Current elevator trim, between ±10 degrees|Same direction as elevator.|
