@@ -27,5 +27,4 @@ Bullets inherit the following core JSON sections:
 * accelerationDelay – How long, in ticks, to delay initial acceleration.  This can be combined with the initial velocity from the gun to make missiles that detach before igniting.
 * maxVelocity – The maximum velocity of this bullet, in m/s. Only used in conjunction with accelerationTime.
 * turnRate – The rate of turn, in degrees per tick, that this bullet will be able to turn to track entities.  If set, then this bullet will lock-on to entities, and hot engines when fired.
-* angleOfAttack – If used, this defines the size of the vertical angle (in degrees), from which a guided bullet will try to approach its target. The bullet will stay level or even climb up to come down on its target on this angle. This works like a Javelin missile in Call of Duty, and it’s useful for making sure that the bullet doesn’t hit the ground before it reaches your target. Note that this only affects bullets where the turnFactor is > 1, and this should be a positive number.
 * effects – A optional list of [[effects|Pack Making JSON Potion Effects]] that will be applied to the entity hit by this bullet.
