@@ -25,7 +25,7 @@ All road components, no matter what they do, contain a `road` section.  This tel
 * lanes - A list of Lanes that make up the paths for this sector.
 
 ### Lanes
-* startPoint - The starting point for this lane.  Note that vehicles arriving at junctions will only transition to the next road segment if there's a start position for it.  This allows for merge areas where two lanes go into one, as well as one-way roads.
+* startPoint - The starting point for this lane.  Note that vehicles arriving at junctions will only transition to the next road segment if there's a start position for it.  This allows for merge areas where two lanes go into one, as well as one-way roads.  Note that this point does not take into account the collision height of the road: you must account for this as needed.
 * endPoints - A list of Sector End Points for this lane.  This may be, and likely will, be the same as the start points for the lanes from other sectors.
 
 ### Sector End Points
