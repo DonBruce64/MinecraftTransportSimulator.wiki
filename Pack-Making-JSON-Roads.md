@@ -20,7 +20,7 @@ All road components, no matter what they do, contain a `road` section.  This tel
 
 ## Sectors
 * sectorStartPos – The start position for this sector.  This should be the right-most side.  For example, on a 4-lane intersection this would be 0,0,0 for the south-facing sector.
-* sectorStartAngle – The start angle for this sector.  Roads will normally be considered to be heading south, but this rotates them to whatever direction this sector is facing.
+* sectorStartAngles – The start angles for this sector.  Roads are normally considered to be heading south, so any angles applied will modify that orientation.  Pitch and roll are supported here, though be advised they are not considered when doing connection checks.
 * borderOffset – How far from the start position the border of this sector is.  Similar to dynamic roads, this is used to calculate the total road width.
 * lanes - A list of Lanes that make up the paths for this sector.
 
@@ -30,7 +30,7 @@ All road components, no matter what they do, contain a `road` section.  This tel
 
 ### Sector End Points
 * pos - The ending position for this sector-point.
-* angle - The ending rotation for this sector-point.
+* angles - The ending rotation for this sector-point.
 
 ## Collision Areas
 * firstCorner - The first corner point that defines this collision area.
