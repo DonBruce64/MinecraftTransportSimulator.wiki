@@ -17,7 +17,7 @@ Animations are used throughout the MTS JSON structure for things like moving par
 > 5. If worst comes to worst, you can ask the Discord team for help, and grab one of their auto-angle calculators.  But make sure your model is done and good before you get this far!
 
 * offset – The offset for this animation.
-* clampMin – If included, MTS will clamp the total animation value (the value of variable, times the scale, plus the offsets) to always be greater than this value.  If the animation is a visibility, this is the lowest value the object will be visible at.  If the animation is an inhibitor, this is the lowest value at which animations will be inhibited.
+* clampMin – Sets the lower bound for rotation/translation limits (variable * axis + offset).  For `Visibility`, `Inhibitor`s, and `Activator`s, this will be the lowest value these animationTypes are active.
 * clampMax – Like clampMin, but for the max value.
 * absolute – If true, the absolute value of the variable will be used rather than the actual value.  Note that negative movements are still possible via a negative rotation factor or a large negative offset.
 The following parameters are only valid for variables that go from 0-1. 
