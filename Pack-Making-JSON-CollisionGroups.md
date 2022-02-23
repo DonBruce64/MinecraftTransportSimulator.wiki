@@ -22,3 +22,5 @@ The collisions parameter is simply a list of boxes that MTS uses to determine th
 > * increment – Clicking this box will increment the variable by the defined value.
 > * button – Clicking this box will set the variable to the value.  When the player lets go of the mouse button, it will be set back to 0.
 * variableValue – The value to set the variable to for `set` types, or the amount to increment by for `increment` types.
+* clampMin - The min value for this box to set.  Only used when the variable type is increment.
+* clampMax - The max value for this box to set.  Only used when the variable type is increment.
