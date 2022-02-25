@@ -126,7 +126,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |Variable|0|1|Note|
 |-|-|-|-|
 |`part_present`|Specified part empty|Specified part installed||
-|`part_ismirrored'|Part not Mirrored|Part Mirrored|A part is mirrored if it is mounted on the -X axis of a vehicle. If the part's slot on the parent has `inverseMirroring` set to true, this value will be inverted.|
+|`part_ismirrored`|Part not Mirrored|Part Mirrored|A part is mirrored if it is mounted on the -X axis of a vehicle. If the part's slot on the parent has `inverseMirroring` set to true, this value will be inverted.|
 
 ## Engines
 ### Binary Variables
