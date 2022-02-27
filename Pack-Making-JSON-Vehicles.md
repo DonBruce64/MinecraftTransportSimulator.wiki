@@ -2,8 +2,6 @@ Vehicles are the most complex area of the entire JSON system and are where you'l
 
 To ensure your vehicle's model is correct you can simply replace any OBJ model in a pack with your model.  This will cause MTS to load that model instead, allowing you to verify that the model is correct before you go to the work of making a JSON for it.  Once that is done, you're ready to tackle the JSON file.  JSON files can be rather long, so expect a lot of sub-sections here.
 
-Properties that are marked with * can be modified using variableModifiers too, for more advanced functionality!
-
 # Inherited JSON
 Vehicles inherit the following core JSON sections:
 * [[general|Pack Making JSON General]]
@@ -17,6 +15,10 @@ Vehicles inherit the following core JSON sections:
 
 # Motorized
 This section is for all vehicles and defines things like fuel capacity and where to put instruments and controls.
+
+
+Properties that are marked with * can be modified using variableModifiers, for more advanced functionality.
+
 * isAircraft – If this is true, then MTS will consider this vehicle an aircraft and have it use the aircraft control system.  Has no other effect besides this.
 * isBlimp – If this is true, then MTS will consider this vehicle a blimp and have it use the blimp control system.  This modifies how engines reverse on this vehicle; blimps reverse the gears in their engines rather than invert the propeller pitch, so the signal needs to be different.  This does not have to be combined with the isAircraft flag, but it is recommended to do so for actual blimps.
 * isTrailer – If set to true, this vehicle will attempt to get and use the light states of any vehicle that is towing it. Useful for trailers where you want the lights to come on with the vehicle, but not towed cars where you want them to stay off.
