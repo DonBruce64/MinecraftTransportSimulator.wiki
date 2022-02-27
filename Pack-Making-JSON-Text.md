@@ -5,7 +5,7 @@ Text objects are used to render text on models.  This can be used for license pl
 * fieldName – The name for this text field.  If two text fields share a name, then they both will be combined in the text GUI into one entry, and changing the text in the GUI will affect both of them.  Useful for license plates and route signs.
 * variableName - If this is present, then this text field will be set to the value of this variable and will not be editable.  Mainly useful for instruments, but may be used on 3D models if desired.
 * variableFactor - The factor to apply to the variable before formatting.  Not used if the variable is text-based.
-* variableFormat - The format to display the variable in.  This follows the Java String.format() format, with the input being a floating-point number (%f) for normal variables, and a string (%s) for text variables.  This has many different ways of formatting things.  Google will be your friend here, this documentation shall not.
+* variableFormat - The format to display the variable in.  This follows the Java String.format() format, with the input being a floating-point number (%f) for normal variables, and a string (%s) for text variables.  This has many different ways of formatting things.  Google will be your friend here, this documentation shall not. (But [this documentation](https://www.javatpoint.com/java-string-format) will)
 * defaultText – The default text to display.  This is what the field will have when the model is first placed down, and will persist until a player changes it.  Required, but may be blank.
 * maxLength – The max number of characters this entry can have.
 * color – A [[Color Value|Pack Making JSON Colors]].  This tells MTS what color this text should be.
