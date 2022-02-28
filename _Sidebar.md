@@ -39,6 +39,7 @@
     * [[Sounds|Pack Making JSON Sounds]]
     * [[Particles|Pack Making JSON Particles]]
     * [[Cameras|Pack Making JSON Cameras]]
+  * [[Variable Modifiers|Pack Making JSON Variable Modifiers]]
 
 
 * **[[Pack Making JSON Parts]]**
@@ -57,6 +58,7 @@
     * [[Sounds|Pack Making JSON Sounds]]
     * [[Particles|Pack Making JSON Particles]]
     * [[Cameras|Pack Making JSON Cameras]]
+  * [[Variable Modifiers|Pack Making JSON Variable Modifiers]]
 
 
 * **[[Pack Making JSON Bullets]]**
