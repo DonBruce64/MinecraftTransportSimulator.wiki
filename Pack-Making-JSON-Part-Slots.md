@@ -18,10 +18,13 @@ The `parts` section is simply a list of part slot objects, and what parts can go
 * minYaw – The minimum yaw for this part.  Used only on [[guns|Pack Making JSON Parts#Guns]].  Note that if the minYaw is -180, and maxYaw is 180, then this will bypass all min/max yaw checks and allow the gun to rotate a full 360, even if the gun's JSON specifies bounds besides this.
 * maxYaw – Like minYaw, but the max value.
 * defaultYaw – The default yaw for the gun in this slot.  If the gun has resetPosition to true, then it will move to this position if it's not active.  This takes into account the gun's min/max yaw, and if this default exceeds those bounds, it will not be used.
+* yawSpeed – How fast, in degrees/tick, the gun can rotate in the yaw direction.  Note that if this value, and the value on the part are both specified, the lower of the two values will be used.
 * minPitch – Like minYaw, but the pitch value.
 * maxPitch – Like minPitch, but the max value.
 * defaultPitch – Like defaultYaw, but for pitch.
-* intakeOffset – If this part is an engine, this is how far above the engine the intake is. Used to prevent the engine from drowning while submerged.  Mainly used in SUVs and military vehicles.
+* pitchSpeed – Like yawSpeed, but for pitch.
+* intakeOffset – If this part is an engine, this is how far above the engine the intake is. Used to prevent the engine from drowning while submerged.  
+Mainly used in SUVs and military vehicles.
 * extraCollisionBoxOffset – If set, this part will create an extra collision box offset in the +Z direction by this amount when placed on a vehicle.  This collision box will have all the same properties as this part (wheel, floating, friction, etc.).  Useful for treads, where the length depends on the vehicle the tread is placed on.  This parameter overrides the same-named parameter in the [[part JSON|Pack Making JSON Parts#Ground Devices]], if that parameter is set.
 * treadDroopConstant – If set, this will cause treads hanging along the top rollers to droop.  The amount they droop is defined by this constant, with higher values equating to less droop.  Note that if you want to use this parameter, it is recommended to keep your idler rollers at about the same spacing from one another, as it is possible to have too much droop on one set and not enough on another.  Adjust to suit your vehicle.
 * partScale – If included, the part will be scaled along to this X, Y, and Z value.  This will be the base scale, and future scaling will multiply this value.
