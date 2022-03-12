@@ -88,8 +88,7 @@ This part is used on aircraft and is designed to fit on aircraft engines.  It is
 # Seats
 Seats allow users to ride vehicles and have a prefix and JSON section of `seat`.  While most seats won't have anything special about them, there are a few parameters that you set to change how they function:
 * standing – If true, the player will stand in this seat rather than sit.  Note that some mods may mess this up and force the player to sit, so if you're having troubles try removing mods first.
-* widthScale – If included, the player's width will be scaled to this value when sitting in this seat.  Useful for times when you can't fit a regular seat.  You can also use this to make the player invisible with a small enough size.  Keep in mind, however, that this parameter changes the eye position of the player, so the lower you set this the lower they sit!
-* heightScale – If included, the player's height will be scaled to this value when sitting in this seat.  Similar to widthScale, but this parameter will also affect the player's eye height.  Keep this in mind, as the lower you set this the lower they sit!
+* playerScale – If included, the player will be scaled along to this X, Y, and Z value when sitting in this seat.  Useful for times when you can't fit a regular seat.  You can also use this to make the player invisible with a small enough size.
 
 # Guns
 What's a vehicle without guns?  That's right: it's a target!  If weaponized vehicles is your goal, you'll want to pay special attention to this and [[bullets|Pack Making JSON Bullets]], as they in tandem define the abilities and effects of the gun.
