@@ -114,7 +114,7 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 * diameter – The diameter of this gun.  This defines what ammo diameter may be used with it, and is what corresponds to the min-max parameters in the vehicle JSON.  It is also used to calculate rotation speed (if travelSpeed is not set).  Units are in mm.
 * minCaseLength – The minimum case length of bullets that can go into this gun.  Useful for preventing extra-long bullets from going into a gun that normally fires short ones.  Units are in mm.
 * maxCaseLength – Like minCaseLength, but the maximum.
-* yawSpeed – How fast, in degrees/tick, the gun can rotate in the yaw direction.
+* yawSpeed – How fast, in degrees/tick, the gun can rotate in the yaw direction.  Note that if this value, and the value on the part slot are both specified, the lower of the two values will be used.
 * pitchSpeed – Like yawSpeed, but for pitch.
 * defaultYaw – Used when resetPosition is true. Defaults to 0 if not set.
 * defaultPitch – Used when resetPosition is true. Defaults to 0 if not set.
