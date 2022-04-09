@@ -27,7 +27,7 @@ These variables work on anything you create.
 |`tick_sin`|sin(`tick`°)||
 |`tick_cos`|cos(`tick`°)||
 |`time`|Time of day|Same as /time set.|
-|`ground_distance`|Distance to the ground directly below this entity|Slab height is considered.|
+|`terrain_distance`|Distance to the ground directly below this entity|Slab height is considered.|
 |`damage`|Damage accumulated on this entity||
 |`damage_percent`|The percentage of damage accumulated on this entity with respect to its health.||
 |`collision_X_damage`|Damage accumulated on the Xth collision group of this entity||
@@ -249,6 +249,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |-|-|-|
 |`ground_rotation`|Current rotation, in degrees|0 for non-wheels.|
 |`ground_position`|Current rotation, in degrees|Limited between 0 and 359.|
+|`ground_distance`|Current distance between this wheel and the ground.  Like `terrain_distance`, but this uses the ground device's local center rather than the vehicle it is on.|
 
 ## Seats
 ### Binary Variables
