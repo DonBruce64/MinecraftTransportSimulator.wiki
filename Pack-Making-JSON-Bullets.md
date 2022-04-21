@@ -16,6 +16,7 @@ Bullets inherit the following core JSON sections:
 > * water – Not really a bullet as it doesn't cause damage, but will extinguish block fires or entities on fire.  Useful for combating those pesky flammenwerfers....
 * quantity – How many bullets are in the bullet item crafted at the bullet bench. Because nobody wants to have to craft 500 bullets one by one...
 * diameter – The diameter of the bullet.  This determines what guns can fire it, as well as the damage it inflicts.
+* damage – How much damage this bullet does.  Is set to 1/5 the diameter if left out.  Note that 'water' type bullets don't damage things, no matter this value.
 * caseLength – The case length of the bullet.  This determines what guns can fire it, but does not affect damage.  Units are in mm.
 * blastStrength – Only affects explosive bullets.  The damage dealt and size of the blast radius are normally determined by the diameter of the bullet, but you can override that by setting this value. A value of 1 is about equivalent to a single block of TNT. Useful if you want a little more oomph in your explosions, or if you want to tone them down.
 * armorPenetration – How much armor this bullet can penetrate.  This allows the bullet to pass through any [[collision boxes|Pack Making JSON CollisionGroups]] with armorThickness set less than this value.  Note that as the bullet slows down, this value will decrease, so a bullet with 100 penetration may not pass through a collision box with 90 armor if it slows down enough prior to contact.
