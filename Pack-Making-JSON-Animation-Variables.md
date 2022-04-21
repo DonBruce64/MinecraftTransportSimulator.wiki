@@ -181,6 +181,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |Variable|0|1|Note|
 |-|-|-|-|
 |`gun_inhand`|Else|Gun is a hand-held variant and is currently in the hands of a user|Useful for activating cameras that should only be available in hand-held mode.|
+|`gun_inhand_sneaking`|Else|Like gun_inhand, but only active if the player holding the gun is sneaking.||
 |`gun_active`|Else|Gun is active (selected)|Guns without controllers cannot be active as there's nobody controlling them.|
 |`gun_firing`|Else|Gun is trying to fire bullets|A gun will still be marked as firing even if there are no bullets to fire.|
 |`gun_fired`|Else|Gun fires a bullet in this tick|Useful for triggering sounds when a bullet is fired.|
