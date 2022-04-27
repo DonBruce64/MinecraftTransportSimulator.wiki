@@ -22,7 +22,6 @@ The `decor` section has the following parameters:
 * height – How high a decor is.  1 is a full block height.  Numbers over 1 will result in unpredictable operations, so don't use them.
 * depth – How deep a decor is.  1 is a full block depth.  Numbers over 1 will result in unpredictable operations, so don't use them.
 * lightLevel – How much light this decor gives off.  A value from 0-1, with 1 being full possible light.
-Additionally, decor may be used to craft items.  The items it can craft are defined by the following parameters.
 * crafting – An optional [[crafting definition|Pack Making JSON Crafting Definition]] for this decor.  If this is included, the decor will open a GUI for crafting pack components when clicked.
 * inventoryUnits – The number of inventory units for this decor, if it is a chest-type.  This is how many rows (of 9 slots) the inventory has.  Also used in item loaders/unloaders to configure their internal buffers (defaults to 5 slots).
 * inventoryTexture – The texture for the GUI if the decor has an inventory.  Only used if this decor a chest-type.  If not set, the default is used.
