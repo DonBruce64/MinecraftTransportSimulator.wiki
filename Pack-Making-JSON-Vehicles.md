@@ -9,7 +9,6 @@ Vehicles inherit the following core JSON sections:
 * [[parts|Pack Making JSON Part Slots]]
 * [[collision|Pack Making JSON CollisionGroups]]
 * [[connectionGroups|Pack Making JSON Connections]]
-* [[effects|Pack Making JSON Potion Effects]]
 * [[instruments|Pack Making JSON Instrument Slots]]
 * [[rendering|Pack Making JSON Rendering]]
 
