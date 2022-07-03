@@ -26,7 +26,6 @@ For roads, the road component should have one corner anchored at 0,0,0.  All oth
 There are some things that can be done with models that is beyond the normal rendering of a texture on a model and require you to modify your model in special ways.  These are:
 * [[Making parts of your model animate.|Pack Making JSON Animated Objects]]
 * [[Making parts of your model support translucency.|Pack Making Models Translucency]]
-* [[Adding dynamic treads to your model.|Pack Making Models Treads]]
 * [[Lighting up parts of your model.|Pack Making JSON Lights]]
 * [[Adding windows that can have their visibility toggled.|Pack Making Models Windows]]
 * [[Making parts of your model able to pull textures from online sources.|Pack Making Models Online Textures]]
