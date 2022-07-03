@@ -66,7 +66,7 @@ Engines are the most complex JSON in MTS.  While all engines use the same generi
 # Ground Devices
 It's a device, that touches the ground.  Therefore, it's a ground device part.  Simple, no?  Ground devices come in all shapes and sizes.  From the pinnacle of modern motion, wheels, to simple devices like pontoons, ground devices are the bread and butter of movement in MTS.  Unless you're making a boat, you'll probably need a few of these.  Ground device parameters are in the `ground` section and consist of the following:
 * isWheel – If true, then this part will be considered a wheel.  Wheels can transmit power from engines to the ground, making them the go-to choice for ground-based vehicles.
-* isTread – If true, then this part is considered a tread.  Treads are a special case, and therefore have special code and [[special rendering|Pack Making Models Treads]].
+* isTread – If true, then this part is considered a tread.  Treads are a special case, and therefore have special code on their [[part slots|Pack Making JSON Part Slots]].
 * canFloat – If true, then this part will consider water blocks solid and will float on the top of them.  This may be used in conjunction with floating hitboxes.
 * width – How wide this part is.  Used for collision detection.
 * height – How tall this part is.  This is used as the min-max parameter.  In cars, this also affects the max ground speed as the rotation of a larger wheel will cause more movement than the rotation of a smaller wheel.
@@ -127,7 +127,7 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 > ### Muzzles
 > * pos – The position of this muzzle.  This is where the bullet will be spawned on firing.
 > * rot – The rotation of this muzzle.  Allows for slight toe-in on barrels.
-> * center – This is the point this muzzle will rotate about when the gun's pitch is applied.  Should be set to 0,0,0 if this gun doesn't pitch internally.
+> * center – This is the point this muzzle will rotate about when the gun's pitch is applied.  Used to define a point of rotation for things like tank barrels.  If the barrel is part of, and rotates, with the gun, don't include this.
 
 
 # Interactable
