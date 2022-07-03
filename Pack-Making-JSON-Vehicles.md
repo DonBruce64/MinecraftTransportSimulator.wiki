@@ -11,6 +11,7 @@ Vehicles inherit the following core JSON sections:
 * [[connectionGroups|Pack Making JSON Connections]]
 * [[instruments|Pack Making JSON Instrument Slots]]
 * [[rendering|Pack Making JSON Rendering]]
+* [[variableModifiers|Pack Making JSON Variable Modifiers]]
 
 # Motorized
 This section is for all vehicles and defines things like fuel capacity and where to put instruments and controls.
