@@ -14,6 +14,7 @@ Bullets inherit the following core JSON sections:
 > * incendiary – Deals normal damage, but also sets entities and blocks on fire.  If this and `explosive` are both used, the explosion will light blocks on fire within its explosion radius.  Highly recommended for jungle warfare.
 > * armor_piercing – Deals normal damage, but ignores armor values.  Great for dealing with players in those pesky super-suits mods seem to love nowadays.
 > * water – Not really a bullet as it doesn't cause damage, but will extinguish block fires or entities on fire.  Useful for combating those pesky flammenwerfers....
+* isHEAT - If true, then this bullet will be considered a HEAT bullet and will use the HEAT armor value on any hitboxes it finds.  If that value isn't defined, it will just use the normal armor value.
 * quantity – How many bullets are in the bullet item crafted at the bullet bench. Because nobody wants to have to craft 500 bullets one by one...
 * diameter – The diameter of the bullet.  This determines what guns can fire it, as well as the damage it inflicts.
 * damage – How much damage this bullet does.  Is set to 1/5 the diameter if left out.  Note that 'water' type bullets don't damage things, no matter this value.
