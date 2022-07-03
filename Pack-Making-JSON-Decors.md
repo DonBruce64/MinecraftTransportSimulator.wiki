@@ -5,6 +5,7 @@ Decors inherit the following core JSON sections:
 * [[general|Pack Making JSON General]]
 * [[definitions|Pack Making JSON Definitions]]
 * [[rendering|Pack Making JSON Rendering]]
+* [[variableModifiers|Pack Making JSON Variable Modifiers]]
 
 # Decor
 The `decor` section has the following parameters:
