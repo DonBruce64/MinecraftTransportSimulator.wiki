@@ -3,6 +3,7 @@ CollisionGroups is a group of collision boxes, each box with it's own parameters
 # CollisionGroups Parameters
 Each collisionGroup contains the following parameters
 * isInterior - Normal collision boxes will collide with blocks. If set to true, it only collides with entities. It also significantly improves performance, and as such should most preferably set for all but the essential collision boxes.
+* isForBullets - Normally, all boxes block player movement.  If you want a hitbox group to just be there to handle bullet collisions, set this to true as it will let players walk though them, but will stop bullets.
 * health - How much health this collision group has.  When the health reaches 0, this collision group will be disabled.  Useful for armor that can only take so many hits, or parts of models that you want to break off when hit.  If this value is 0, then the collision group will always be present, and damage inflicted will be charged to the entity rather than this collision group.
 * collisions - A list of [Collision Boxes](#collisions)
 * applyAfter - If this is set, then this collision group will first use the animations for this object from the rendering section instead of the animations in this one.  If the specified object has applyAfter on it itself, then the animations will be gotten recursively until an applyAfter is not found.
