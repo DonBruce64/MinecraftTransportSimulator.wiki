@@ -77,6 +77,9 @@ These variables are available only on vehicles.
 |`flaps_setpoint`|Current command to the flaps, in degrees|
 |`fuel`|Fuel currently in the vehicle / Total fuel capacity|
 |`heading`|Yaw with a different format, between 1 and 360 degrees|Increases in the clockwise direction, like real-world headings. By default, 360 represents South to be in line with the Minecraft “0” heading you see in the F3 screen. To change to the real-world North = 360 system, set north360 to “true” in the config. Use this for text objects representing vehicle heading.|
+|`input_aileron`|Current aileron input, between ±25 degrees|Positive when rolling clockwise.|
+|`input_elevator`|Current rudder input, between ±25 degrees|Positive when pitching up.|
+|`input_rudder`|Current rudder input, between ±45 degrees|Positive when turning right.|
 |`lift_reserve`|How much lift this vehicle has, unit-less|Stall occurrs at about -17 when no flaps are deployed, 0 indicates that the plane has no lift at all. In level flight this value will be positive as the plane is generating lift.|
 |`mass`|The mass of the vehicle.  This includes all parts, cargo, players, etc.|
 |`missile_#_direction`|Direction of an incoming missile relative to the direction the vehicle's heading, in degrees|0 is straight forward, and increases counter-clockwise. The number # is ordered by how close they are to the vehicle, increasing from close to far.|
