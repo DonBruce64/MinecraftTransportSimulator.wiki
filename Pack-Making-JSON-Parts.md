@@ -75,6 +75,7 @@ It's a device, that touches the ground.  Therefore, it's a ground device part.  
 * lateralFriction\* – How much friction this part has for sideways movement. Used during turning operations to determine how much the vehicle will skid sideways when turning at speed.
 * extraCollisionBoxOffset – If set, this part will create an extra collision box offset in the +Z direction by this amount when placed on a vehicle.  This collision box will have all the same properties as this part (wheel, floating, friction, etc.).  Useful for longer parts like pontoons or helicopter landing skids.  Note that if this parameter is set in the vehicle JSON the vehicle value will override this value.
 * spacing – Used only for treads.
+* treadOrder – The object order to render for the treads.  Allows rendering of patterned tread links with multiple objects in the same model, rendering in the defined sequence.  Used only if isTread is true.
 * frictionModifiers – A mapping of friction modifiers.  These are used to determine the friction change when on specific surfaces.  Defaults to -0.1 (except for treads) on wet surfaces, and -0.2 on ice and snow for all ground devices.  Valid surfaces are: normal, normal_wet, dirt, dirt_wet, sand, sand_wet, snow, and ice.
 
 # Propellers
