@@ -21,6 +21,7 @@ While every part type has its own section, this section is common to all parts. 
 * customType – This parameter is optional and should only be used for parts that you need in specific places.  This will restrict this part to only work in [[part definitions|Pack Making JSON Part Slots]] with customTypes defined, and only if they contain this customType.
 * useVehicleTexture – This parameter is optional.  If included and set to true, this part will use the texture of the vehicle rather than the texture that corresponds to the part. Useful for parts that need to pull vehicle textures for their rendering, such as tank turrets and vehicle bolt-on components.
 * canBeRemovedByHand – If true, this part will be able to be removed by hand and without a wrench.  This also bypasses owner requirements (but not vehicle locking).  Useful for small parts like luggage that anyone should be able to remove at any time.
+* forwardsDamage - If true, this part will forward damage onto the vehicle it is on when hit by a bullet.  This will also cause the bullet to stop when it hits this part.  Engines ignore this behavior and always forward damage.
 * width – The width of the part.
 * height – The height of the part.
 * mass - The mass of the part.  Is normally 0, but may be used for generic parts or engines or the like.
