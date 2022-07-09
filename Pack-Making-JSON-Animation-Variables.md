@@ -187,7 +187,6 @@ These variables are used on parts.  The part to use them on must be specified as
 |`gun_inhand_sneaking`|Else|Like gun_inhand, but only active if the player holding the gun is sneaking.||
 |`gun_active`|Else|Gun is active (selected)|Guns without controllers cannot be active as there's nobody controlling them.|
 |`gun_firing`|Else|Gun is trying to fire bullets|A gun will still be marked as firing even if there are no bullets to fire.|
-|`gun_fired`|Else|Gun fires a bullet in this tick|Useful for triggering sounds when a bullet is fired.|
 |`gun_lockedon`|Else|Gun is currently locked-on to any entity|Only valid when this gun contains a bullet with lock-on functionality.|
 |`gun_pitching`|Gun stationary|Gun changing pitch||
 |`gun_yawing`|Gun stationary|Gun changing yaw||
@@ -199,6 +198,7 @@ These variables are used on parts.  The part to use them on must be specified as
 
 |Variable|Value|Note|
 |-|-|-|
+|`gun_fired`|Else|Gun fires a bullet in this tick|Useful for triggering sounds when a bullet is fired.|
 |`gun_pitch`|Current gun pitch, in degrees|
 |`gun_yaw`|Current gun yaw, in degrees|
 |`gun_windup_time`|Current gun windup time value|Goes from 0 to the gun’s set windup time as the gun winds up.|
