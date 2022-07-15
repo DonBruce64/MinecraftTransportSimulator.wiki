@@ -191,6 +191,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |`gun_pitching`|Gun stationary|Gun changing pitch||
 |`gun_yawing`|Gun stationary|Gun changing yaw||
 |`gun_fired`|Else|Gun fires a bullet in this tick|Useful for triggering sounds when a bullet is fired.|
+|`gun_muzzleflash`|Else|On when gun_fired is true, but only for 1/2 a tick.  Used mainly for rendering muzzle flashes.|
 |`gun_cooldown`|Gun ready to fire|Gun cooling down||
 |`gun_windup_complete`|Gun still winding up|Gun’s windup is complete|Does not mean the gun will fire, such as if it’s out of bullets.|
 |`gun_reload`|Gun can be fired|Gun has just started reloading||
