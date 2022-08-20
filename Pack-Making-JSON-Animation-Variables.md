@@ -253,8 +253,8 @@ These variables are used on parts.  The part to use them on must be specified as
 
 |Variable|Value|Note|
 |-|-|-|
-|`ground_rotation`|Current rotation, in degrees|0 for non-wheels.|
-|`ground_position`|Current rotation, in degrees|Limited between 0 and 359.|
+|`ground_rotation`|Current rotation, in degrees|0 for non-wheels, negative for mirrored wheels.|
+|`ground_position`|Current rotation, in degrees|Limited between 0 and 359, or 0 and -359 for mirrored wheels.|
 |`ground_distance`|Current distance between this wheel and the ground.  Like `terrain_distance`, but this uses the ground device's local center rather than the vehicle it is on.|
 
 ## Seats
