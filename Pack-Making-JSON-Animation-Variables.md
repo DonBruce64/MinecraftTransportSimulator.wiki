@@ -167,6 +167,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |`engine_rpm_percent`|`engine_rpm` / `engine_rpm_max`|This value should be between 0 and 1.|
 |`engine_rpm_percent_safe`|`engine_rpm` / `engine_rpm_safe`|Allows showing unsafe RPM percentages as those greater than 100%. This value should be roughly between 0 and 1.1.|
 |`engine_fuel_flow`|The fuel flow to the engine, in buckets/minute||
+|`engine_fuel_remaining`|The percentage of rocket fuel left in this rocket.  0 for non-rocket engines.||
 |`engine_temp`|The engine temperature, in Celsius|30C /86F is the cold start temp, under which revving an engine fast will cause damage. 115.5C/240F is the overheat temp #1 at which point engine damage starts to occur and smoke starts forming. 121.1C/250F is the point at which larger smoke appears and engine damage becomes more rapid. At 132C/270F engines experiences critical failure and blow up.|
 |`engine_pressure`|The current pressure, in PSI|For combustion engines, this is the oil pressure, with values before 40PSI causing damage. For steam engines, this is the boiler pressure.|
 |`engine_gear`|The current gear of the engine|Valid only for engines that have gears (not aircraft).  Will be 0 if the vehicle is in neutral, and -1 if the vehicle is in reverse.|
