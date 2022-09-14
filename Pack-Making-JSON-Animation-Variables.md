@@ -16,6 +16,7 @@ These variables work on anything you create.
 |Variable|0|1|Note|
 |-|-|-|-|
 |`text_x_present`|No text is present in slot 'x'.|At least 1 character of text is in the slot.|Will return 0 if specified on something that doesn't have text or if the slot index is higher than the number of text slots.|
+|`config_simplethrottle`|simpleThrottle is false|simpleThrottle is true|Read-only variable that reflects the setting in the MTS config menu.|
 
 ### Analog Variables
 
