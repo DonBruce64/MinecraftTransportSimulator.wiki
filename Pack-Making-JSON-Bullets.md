@@ -30,4 +30,6 @@ Bullets inherit the following core JSON sections:
 * maxVelocity – The maximum velocity of this bullet, in m/s. Only used in conjunction with accelerationTime.
 * impactDespawnTime - The time between when the bullet impacts, and it despawns.  Normally 0 since you want bullets to go away when they impact.  But can be higher if you want them to do fancy animations or sounds.
 * turnRate – The rate of turn, in degrees per tick, that this bullet will be able to turn to track entities.  If set, then this bullet will lock-on to entities, and hot engines when fired.
+* pellets - Number of pellets that this shell has
+* pelletSpreadFactor - How much spread the pellets will have when fired. 0 is no spread, higher values have higher spread.
 * effects – A optional list of [[effects|Pack Making JSON Potion Effects]] that will be applied to the entity hit by this bullet.
