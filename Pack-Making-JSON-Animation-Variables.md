@@ -159,11 +159,11 @@ These variables are used on parts.  The part to use them on must be specified as
 |Variable|Value|Note|
 |-|-|-|
 |`engine_rotation`|Current engine rotation, in degrees|A constantly-increasing number that matches the engine RPM designed for things that need to rotate with the engine speed, such as fans and output shafts.|
-|`engine_sin`|sin(`engine_rotation`°)|Useful for reciprocating parts that move back and forth.|
-|`engine_cos`|cos(`engine_rotation`°)|Useful for reciprocating parts that move back and forth.|
+|`engine_sin`|sin(`engine_rotation`°)|Useful for reciprocating parts that move back and forth. Can be suffexed with `_#` to shift the _input_ to the trig function.|
+|`engine_cos`|cos(`engine_rotation`°)|Useful for reciprocating parts that move back and forth. Can be suffexed with `_#` to shift the _input_ to the trig function.|
 |`engine_driveshaft_rotation`|engine_rotation x gearing x axleRatio|Useful for driveshafts and things that don't turn at the raw engine RPM.
-|`engine_driveshaft_sin`|sin(`engine_driveshaft_rotation`°)|Useful for reciprocating parts that move back and forth.|
-|`engine_driveshaft_cos`|cos(`engine_driveshaft_rotation`°)|Useful for reciprocating parts that move back and forth.|
+|`engine_driveshaft_sin`|sin(`engine_driveshaft_rotation`°)|Useful for reciprocating parts that move back and forth. Can be suffexed with `_#` to shift the _input_ to the trig function.|
+|`engine_driveshaft_cos`|cos(`engine_driveshaft_rotation`°)|Useful for reciprocating parts that move back and forth. Can be suffexed with `_#` to shift the _input_ to the trig function.|
 |`engine_rpm`|Current RPM of the engine||
 |`engine_rpm_max`|The max RPM of the engine||
 |`engine_rpm_safe`|The max safe RPM of the engine||
@@ -180,7 +180,7 @@ These variables are used on parts.  The part to use them on must be specified as
 * `engine_gearshift` - Is always 0 degrees when in neutral gear.  Is -5 degrees when in reverse for manuals, -15 for automatics.  For automatics, is +15 degrees when in forwards gear.  For manuals, increments 5 degrees for every gear.  e.g., gear 4 is 20 degrees.
 * `engine_gearshift_hvertical` – Used to rotate the gearshift forwards and backwards for H-pattern shifters.  Ranges from -15 to 15 depending on the selected gear and number of gears in the transmission.  Is 0 degrees when in neutral gear.
 * `engine_gearshift_hhorizontal` – Used to rotate the gearshift left and right for H-pattern shifters.  If an engine with only two gears (R, N, 1) is present, this will always be 0.  Otherwise, 5 degrees will be put between all columns, except when there's only 3 or 4 gears, in which case it will be 10.  So for a 5-speed this will range from -5 to 5, with a stop at 0 for gears 3 and 4.  Is 0 degrees when in neutral gear.
-* `engine_piston_#_%_cam` – This variable becomes 1 based on the total number of engine pistons (%), relative to the specified piston number (#).  It does this only for 1 cam cycle, with each cam cycle being the "section" the piston takes relative to the engine's speed.  For example: `engine_piston_1_2` tells MTS this is piston 1 of a two-piston engine, and that for each revolution of the engine, the particle can spawn in half of it.
+* `engine_piston_X_Y` – This variable divides the crankshaft rotation (`engine_rotation`) into Y sectors, and is '1' when the crank is in sector X(otherwise returns '0'). For example, engine_piston_2_3 will return `1` when the crank shaft is between 1/3 and 2/3 rotation. Suffixing the variable with `_cam` will return this value for the camshaft (1/2 crankshaft rotation).
 
 ## Guns
 ### Binary Variables
