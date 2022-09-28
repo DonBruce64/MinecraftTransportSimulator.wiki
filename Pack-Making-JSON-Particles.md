@@ -12,7 +12,7 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 # Optional Parameters
 * spawningAnimations– This is a list of [[animations|Pack Making JSON Animations]] that can be used to move the spawn position of this particle.
 * spawnEveryTick - Forces this particle to spawn every tick it is active.  Useful for constant particle flows, like smoke.
-* spawnEveryTick - If true, this particle will ignore lighting and will render bright at all times.  Useful for muzzle flashes and sparks.
+* isBright - If true, this particle will ignore lighting and will render bright at all times.  Useful for muzzle flashes and sparks.
 * quantity - How many of this particle to spawn at a time. Defaults to 1.
 * duration - How long, in ticks, the particle should remain.  If not set, the age will be auto-calculated the same way it would be if spawned naturally in-game.
 * transparency - A number between 0.0 and 1.0 describing how transparent the particle should be.  If this is not set (or has a value of 0), it is assumed to be 1.0.
