@@ -16,6 +16,7 @@ These variables work on anything you create.
 |Variable|0|1|Note|
 |-|-|-|-|
 |`text_x_present`|No text is present in slot 'x'.|At least 1 character of text is in the slot.|Will return 0 if specified on something that doesn't have text or if the slot index is higher than the number of text slots.|
+|`inliquid`|Else|Entity is in liquid||
 |`config_simplethrottle`|simpleThrottle is false|simpleThrottle is true|Read-only variable that reflects the setting in the MTS config menu.|
 
 ### Analog Variables
@@ -247,7 +248,6 @@ These variables are used on parts.  The part to use them on must be specified as
 |Variable|0|1|Note|
 |-|-|-|-|
 |`ground_onground`|Ground device in the air|Ground device on the ground||
-|`ground_inliquid`|Else|Ground device is in liquid||
 |`ground_isflat`|Ground device operational|Ground device is flat||
 |`ground_striking`|Else|Ground device has just struck a block|More formally, this happens when the ground device changes RPM suddenly, like when an airplane lands and the wheels start turning. Only valid for ground devices flagged as isWheel.|
 |`ground_skidding`|Else|Ground device is turning, but slips on the block below it|Used for skidding animations for burnouts.|
