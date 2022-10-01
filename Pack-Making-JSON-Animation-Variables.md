@@ -88,6 +88,8 @@ These variables are available only on vehicles.
 |`missile_#_direction`|Direction of an incoming missile relative to the direction the vehicle's heading, in degrees|0 is straight forward, and increases counter-clockwise. The number # is ordered by how close they are to the vehicle, increasing from close to far.|
 |`missile_#_distance`|Distance to an incoming missile, in blocks|Using missile distance and direction together allow making a radar-style display that shows multiple missiles’ distance and direction relative to the vehicle|
 |`pitch`|Current pitch of the vehicle, in degrees|0 when level and increases when pitching down.|
+|`road_angle_front`|The angle between the vehicle, and the road it is on, for the front set of ground devices.|0 when not on a road.|
+|`road_angle_rear`|The angle between the vehicle, and the road it is on, for the rear set of ground devices.|0 when not on a road.|
 |`roll`|Current roll of the vehicle, in degrees|0 when level and increases when rolling clockwise.|
 |`rudder`|Current rudder angle, between ±45 degrees|Positive when turning right.|
 |`slip`|The amount of slip the aircraft is experiencing, unit-less|Normally bounces between the limits of -1 and 1.|
