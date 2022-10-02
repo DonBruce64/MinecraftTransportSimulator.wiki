@@ -31,4 +31,4 @@ Properties that are marked with * can be modified using variableModifiers, for m
 * inventoryUnits – The number of inventory units for this decor, if it is a chest-type.  This is how many rows (of 9 slots) the inventory has.  Also used in item loaders/unloaders to configure their internal buffers (defaults to 5 slots).
 * inventoryTexture – The texture for the GUI if the decor has an inventory.  Only used if this decor a chest-type.  If not set, the default is used.
 * fuelCapcacity – The fuel capacity of the decor. Units are in milli-buckets. Only use if this decor is a fuel pump/fluid loader. If not set, a value of 15000 is used.
-* pumpRate – The quantity of fuel to pump per tick. Units are in milli-buckets. Only use if this decor is a fuel pump/fluid loader. If not set, a value of 10 is used.
+* pumpRate – The quantity of fuel or energy to pump per tick. Units are in milli-buckets/electric. Only use if this decor is a fuel pump/fluid loader/charger. If not set, a value of 10 is used.
