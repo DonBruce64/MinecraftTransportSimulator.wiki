@@ -354,6 +354,22 @@ The following variables are <axis>-based, and can have the following suffixes: u
 |-|-|-|
 |`fuelpump_fluid`|The name of the fluid currently stored in the fuel pump, or a blank string if no fluid is in the pump.|
 
+## Chargers
+### Binary Variables
+
+|Variable|0|1|Note|
+|-|-|-|-|
+|`charger_active`|Charger idle|Charger connected to a vehicle||
+|`charger_free`|Charger charges a price for energy|No prices set for charger||
+
+### Analog Variables
+
+|Variable|Value|Note|
+|-|-|-|
+|`charger_dispensed`|Amount of energy dispensed from the charger, in mb (don't ask)||
+|`charger_purchased`|Amount of energy currently purchased from this charger|Goes down as the charger is used, to eventually be 0 when the charger has finished charging.|
+
+
 # Radio variables
 These variables are used on all radios.  Be them on vehicles or blocks.
 ### Binary Variables
