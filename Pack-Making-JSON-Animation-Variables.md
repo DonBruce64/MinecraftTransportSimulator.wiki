@@ -368,7 +368,7 @@ The following variables are <axis>-based, and can have the following suffixes: u
 |-|-|-|
 |`charger_dispensed`|Amount of energy dispensed from the charger, in mb (don't ask)||
 |`charger_purchased`|Amount of energy currently purchased from this charger|Goes down as the charger is used, to eventually be 0 when the charger has finished charging.|
-
+|`charger_vehicle_percentage`|Percentage full the battery of the connected vehicle is, up to 1 when completely full.|Is 0 when no vehicle is connected.|
 
 # Radio variables
 These variables are used on all radios.  Be them on vehicles or blocks.
