@@ -21,6 +21,7 @@ Properties that are marked with * can be modified using variableModifiers, for m
 > * fluid_loader – Will make the decor have fluid loader functionality.
 > * fluid_unloader – Will make the decor have fluid unloader functionality.
 > * fuel_pump – Will make the decor have fuel pump functionality.
+> * charger – Will make the decor have electric vehicle charger functionality.
 > * radio – Will make the decor have radio functionality.  Exact same system as vehicles.  It even syncs up with them!
 * width – How wide a decor is.  1 is a full block width.  Numbers over 1 will result in unpredictable operations, so don't use them.
 * height – How high a decor is.  1 is a full block height.  Numbers over 1 will result in unpredictable operations, so don't use them.
