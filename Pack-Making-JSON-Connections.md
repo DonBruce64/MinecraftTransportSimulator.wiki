@@ -13,6 +13,7 @@ Each entry in the `connectionGroups` contains the following:
 * canInitiateSubConnections - Normally vehicles towing vehicle/trailers can't connect or disconnect trailers on the things they are towing.  If this is set, any buttons that would appear on the towed vehicle/trailer will also appear on the main vehicle's panel when connected via this group.  Useful for multi-trailer semi trucks.  Only works on the hookup part of the connection, as this is decided by the towed vehicle.
 * isHitch - If true, this group will be allowed to tow hookup groups.
 * isHookup - If true, this group will be allowed to tow hitch groups.  Note that you can have a connection group as both a hookup and a hitch if you want connections for either.  Think train couplers.
+* isSnap - If true, this group will auto-connect to any valid connections.  It will only disconnect if disabled.  This can be done by clicking the hitbox, or clicking the button in the panel.  After going double the connection distance away, it will re-enable itself.
 * connections - The list of connections for this group.
 
 # Connections
