@@ -146,6 +146,8 @@ Interactable is a generic bucket for parts that can be interacted with.  These p
 > * crate – Stores items.  If feedsVehicles is set, then this crate will allow other parts such as guns, engines, and effectors to pull inventory out for their operations.
 > * barrel – Stores liquid.  If feedsVehicles is set, and this barrel contains fuel, then fuel will be taken out of this barrel to be put into the main fuel tank.  If the vehicle containing this barrel explodes, and the barrel contains fuel, the explosion size will be increased as if the vehicle had the fuel in the barrel in its fuel tank.
 > * crafting_table – Works as a standard crafting table when clicked.
+> * crafting_bench – Works as a MTS crafting bench when clicked.  This requires supplemental parameters.
+> * jerrycan - Works as a jerrycan, allowing for fuel to be stored inside and then used to fuel vehicles without a fuel pump.
 > * furnace – Works as a furnace when clicked.  Will take fuel internally, or externally depending on the furnace type.
 * furnaceType - What type of furnace this is.  Only required if this is a furnace component.  Valid types are:
 > * standard - Standard furnace with Vanilla burnable fuel.  Will pull from crates if those feed vehicles.
