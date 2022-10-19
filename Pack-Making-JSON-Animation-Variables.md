@@ -149,10 +149,11 @@ These variables are used on parts.  The part to use them on must be specified as
 |`engine_magneto`|Magneto off|Magneto on|For engines without their own magneto button, this will return 1 when the key is in the ON position.|
 |`engine_starter`|Starter off|Starter on||
 |`engine_starter_hand`|Else|Engine is crank-started by hand||
+|`engine_running`|Engine off|Engine running and consuming fuel||
+|`engine_powered`|Engine off|Engine spinning||
 |`engine_shift_up`|Else|Engine needs to try to up-shift this tick|Is set to 0 after the tick (and possible up-shift operation) completes.|
 |`engine_shift_down`|Else|Engine needs to try to down-shift this tick|Is set to 0 after the tick (and possible down-shift operation) completes.|
 |`engine_shift_neutral`|Else|Engine needs to try to shift into neutral this tick|Is set to 0 after the tick.|
-|`engine_running`|Engine off|Engine running||
 |`engine_jumper_cable`|Else|Engine connected to another engine via a jumper cable||
 |`engine_oilleak`|Else|Engine has an oil leak||
 |`engine_fuelleak`|Else|Engine has a fuel leak||
