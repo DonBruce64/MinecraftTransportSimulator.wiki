@@ -227,6 +227,13 @@ These variables are used on parts.  The part to use them on must be specified as
 
 
 ## Interactables
+### Binary Variables
+
+|Variable|0|1|Note|
+|-|-|-|-|
+|`interactable_active`|A player currently has the interactable GUI open.||Multiple players can interact with an interactable for this.  The variable only goes to 0 when they all stop interacting.|
+
+
 ### Analog Variables
 
 |Variable|Value|Note|
