@@ -150,7 +150,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |`engine_starter`|Starter off|Starter on||
 |`engine_starter_hand`|Else|Engine is crank-started by hand||
 |`engine_running`|Engine off|Engine running and consuming fuel||
-|`engine_powered`|Engine off|Engine spinning||
+|`engine_powered`|Engine stationary|Engine spinning||
 |`engine_shift_up`|Else|Engine needs to try to up-shift this tick|Is set to 0 after the tick (and possible up-shift operation) completes.|
 |`engine_shift_down`|Else|Engine needs to try to down-shift this tick|Is set to 0 after the tick (and possible down-shift operation) completes.|
 |`engine_shift_neutral`|Else|Engine needs to try to shift into neutral this tick|Is set to 0 after the tick.|
