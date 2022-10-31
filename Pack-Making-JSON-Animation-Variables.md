@@ -144,6 +144,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |-|-|-|-|
 |`engine_clutch_upshift`|Else|Engine shifting up|It stays at this value for the duration of clutchTime as specified in the engine.  If clutchTime is 0, then this variable will always return 0.|
 |`engine_clutch_downshift`|Else|Engine shifting down|It stays at this value for the duration of clutchTime as specified in the engine.  If clutchTime is 0, then this variable will always return 0.|
+|`engine_isautomatic`|Else|Engine shifts automatically|If the engine has an automatic gearbox rather than a standard one, this variable will return 1. Otherwise this variable will always return 0.|
 |`engine_badshift`|Else|Engine attempted to shift in the wrong direction and was unsuccessful.|
 |`engine_reversed`|Engine in forward gears|Engine in reverse gear|A more continent way to do animations for reversing things instead of clamped gear checks.|
 |`engine_magneto`|Magneto off|Magneto on|For engines without their own magneto button, this will return 1 when the key is in the ON position.|
