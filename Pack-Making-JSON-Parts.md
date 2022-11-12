@@ -78,7 +78,7 @@ It's a device, that touches the ground.  Therefore, it's a ground device part.  
 * isTread – If true, then this part is considered a tread.  Treads are a special case, and therefore have special code on their [[part slots|Pack Making JSON Part Slots]].
 * canFloat – If true, then this part will consider water blocks solid and will float on the top of them.  This may be used in conjunction with floating hitboxes.
 * width – How wide this part is.  Used for collision detection.
-* height – How tall this part is.  This is used as the min-max parameter.  In cars, this also affects the max ground speed as the rotation of a larger wheel will cause more movement than the rotation of a smaller wheel.
+* height* – How tall this part is.  This is used as the min-max parameter.  In cars, this also affects the max ground speed as the rotation of a larger wheel will cause more movement than the rotation of a smaller wheel.
 * flatHeight – If set, then this part can go “flat”, and the height of the part will be set to this.  This also reduces the friction it provides.
 * motiveFriction\* – How much friction this part has for forwards movement. Used in cars to determine how much grip wheels have with the ground and if they should spin out, and used with all vehicles when brakes are applied to determine how much force they should be able to apply.
 * lateralFriction\* – How much friction this part has for sideways movement. Used during turning operations to determine how much the vehicle will skid sideways when turning at speed.
