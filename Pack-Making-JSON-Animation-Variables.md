@@ -254,7 +254,8 @@ These variables are used on parts.  The part to use them on must be specified as
 |`propeller_pitch_deg`|Current propeller pitch, in degrees|
 |`propeller_pitch_in`|Current propeller pitch, in inches|
 |`propeller_pitch_percent`|Current propeller pitch / Max pitch|Will return a negative value for negative pitch if reverse thrust is activated.|
-|`propeller_rotation`|Ccurrent rotation of the propeller, in degrees|This takes the engine gearing into account so it may not match the engine RPM.|
+|`propeller_rotation`|Current rotation of the propeller, in degrees|This takes the engine gearing into account so it may not match the engine RPM.|
+|`propeller_rpm`|Current RPM of the propeller|This takes the engine gearing into account so it may not match the engine RPM.|
 
 ## Ground Devices
 ### Binary Variables
