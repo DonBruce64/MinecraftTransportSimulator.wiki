@@ -20,6 +20,8 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 * scale - "How big to spawn each particle.  A value of 1.0 will result in 1 pixel of the particle texture per 1 pixel in-game.  This is the default if this is not set.
 * toScale - Like above, but tells the particle to gradually change from its initial scale to this value.  If scale is not set, this value is ignored.  If scale is set, and this value is not set (or has a value of 0) then this defaults to 1.0.  Otherwise, it is used as-is.
 * texture - Normally particles use the standard particle texture that best fits their type.  However, you can specify a custom texture here for custom particles.  Format is packID:path/to/texture.
+* textureList - This allows for a list of textures, rather than a single one.  The delay between each texture is governed by the textureDelay variable.
+* textureDelay - The delay between each texture in the textureList.  This list will always have one fewer entry than the textureList, since there won't be any delay for the first texture.
 * color - A [[Color Value|Pack Making JSON Colors]] representing the particle's color.  Defaults to white if not set, which essentially does no color modification.
 * toColor - Like above, but tells the particle to gradually change from its initial color to this value.  Defaults to be the same as the initial color if not set.
 * pos - The position where this particle should be spawned relative to the spawning object.  May be left out if the particle should spawn at the same position.
