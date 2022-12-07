@@ -157,8 +157,6 @@ These variables are used on parts.  The part to use them on must be specified as
 |`engine_shift_down`|Else|Engine needs to try to down-shift this tick|Is set to 0 after the tick (and possible down-shift operation) completes.|
 |`engine_shift_neutral`|Else|Engine needs to try to shift into neutral this tick|Is set to 0 after the tick.|
 |`engine_jumper_cable`|Else|Engine connected to another engine via a jumper cable||
-|`engine_oilleak`|Else|Engine has an oil leak||
-|`engine_fuelleak`|Else|Engine has a fuel leak||
 |`engine_backfired`|Else|Engine has backfired this tick|Is set to 0 after the tick.|
 
 ### Analog Variables
