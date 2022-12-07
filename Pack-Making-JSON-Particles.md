@@ -3,7 +3,6 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 * type – Which type of particle to use.  Can be one of the following:
 > * `smoke` – The standard smoke particle.  Slowly floats up.
 > * `flame` – The standard flame particle.  Slowly gets bigger and floats up a bit.  Slso will be rendered bright, even at night.
-> * `drip` – The standard water/drip particle.  Falls down until it hits a block, then stops.
 > * `bubble` – The standard bubble particle.  Slowly floats up in water.  De-spawns when in air.
 > * `break` – Block breakage particles, spawned to match the texture of the block below the particle's spawning location.
 > * `generic` – A generic particle.  Doesn't have any pre-defined movement except some of the default randomness in initial velocity and age all particles have.  Useful if you want to make particles that have specific movement that doesn't fix existing types.
