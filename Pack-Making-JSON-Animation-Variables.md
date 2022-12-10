@@ -205,6 +205,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |`gun_cooldown`|Gun ready to fire|Gun cooling down||
 |`gun_windup_complete`|Gun still winding up|Gun’s windup is complete|Does not mean the gun will fire, such as if it’s out of bullets.|
 |`gun_reload`|Gun can be fired|Gun has just started reloading||
+|`gun_bullet_present`|Gun has not fired a bullet yet, or the bullet is no longer in the world|Gun has fired a bullet and it is in the world|This tracks only the most recent bullet.  So if you fire a second bullet after the first, but that second bullet de-spawns before the first, this variable will be 0, despite the first bullet still existing|
 
 ### Analog Variables
 
@@ -220,6 +221,11 @@ These variables are used on parts.  The part to use them on must be specified as
 |`gun_lockedon_y`|The y coordinate of where the gun is currently locked-on to.|
 |`gun_lockedon_z`|The z coordinate of where the gun is currently locked-on to.|
 |`gun_active_muzzlegroup`|Current active muzzle group on this gun|Incremented as muzzle groups are cycled though. Will just stay at 1 for guns with only one muzzle group.|
+|`gun_bullet_x`|The x-position of the bullet just fired, in the gun's coordinate system.|
+|`gun_bullet_y`|The y-position of the bullet just fired, in the gun's coordinate system.|
+|`gun_bullet_z`|The z-position of the bullet just fired, in the gun's coordinate system.|
+|`gun_bullet_yaw`|The yaw difference between the gun's yaw and the bullet's yaw.|
+|`gun_bullet_pitch`|The pitch difference between the gun's pitch and the bullet's pitch.|
 
 ### Text Variables
 
