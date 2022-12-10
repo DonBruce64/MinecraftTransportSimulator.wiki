@@ -17,6 +17,7 @@ These variables work on anything you create.
 |-|-|-|-|
 |`text_x_present`|No text is present in slot 'x'.|At least 1 character of text is in the slot.|Will return 0 if specified on something that doesn't have text or if the slot index is higher than the number of text slots.|
 |`inliquid`|Else|Entity is in liquid||
+|`damage_totaled`|Else|Entity is completely out of health|
 |`config_simplethrottle`|simpleThrottle is false|simpleThrottle is true|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
 
 ### Analog Variables
@@ -32,7 +33,6 @@ These variables work on anything you create.
 |`terrain_distance`|Distance to the ground directly below this entity|Slab height is considered.|
 |`damage`|Damage accumulated on this entity||
 |`damage_percent`|The percentage of damage accumulated on this entity with respect to its health.||
-|`damage_totaled`|1 when the entity is completely out of health.  0 otherwise.||
 |`collision_X_damage`|Damage accumulated on the Xth collision group of this entity||
 |`random`|A random number picked between 0 and 1|Updates every tick and is separate between serverside and clientside, so AVOID using this for parts animations of any kind.||
 
