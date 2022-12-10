@@ -32,6 +32,7 @@ These variables work on anything you create.
 |`terrain_distance`|Distance to the ground directly below this entity|Slab height is considered.|
 |`damage`|Damage accumulated on this entity||
 |`damage_percent`|The percentage of damage accumulated on this entity with respect to its health.||
+|`damage_totaled`|1 when the entity is completely out of health.  0 otherwise.||
 |`collision_X_damage`|Damage accumulated on the Xth collision group of this entity||
 |`random`|A random number picked between 0 and 1|Updates every tick and is separate between serverside and clientside, so AVOID using this for parts animations of any kind.||
 
