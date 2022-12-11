@@ -19,6 +19,8 @@ These variables work on anything you create.
 |`inliquid`|Else|Entity is in liquid||
 |`damage_totaled`|Else|Entity is completely out of health|
 |`config_simplethrottle`|simpleThrottle is false|simpleThrottle is true|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
+|`config_innerwindows`|innerWindows is false|innerWindows is true|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
+
 
 ### Analog Variables
 
