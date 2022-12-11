@@ -35,6 +35,14 @@ These variables work on anything you create.
 |`damage_percent`|The percentage of damage accumulated on this entity with respect to its health.||
 |`collision_X_damage`|Damage accumulated on the Xth collision group of this entity||
 |`random`|A random number picked between 0 and 1|Updates every tick and is separate between serverside and clientside, so AVOID using this for parts animations of any kind.||
+|`radar_aircraft_X_distance`|The distance between the entity this is on, and the X nearest aircraft|||
+|`radar_aircraft_X_direction`|The angle between the entity this is on, and the X nearest aircraft|||
+|`radar_aircraft_X_speed`|The speed of the X nearest aircraft|||
+|`radar_aircraft_X_altitude`|The altitude (Y-value) of the X nearest aircraft|||
+|`radar_ground_X_distance`|The distance between the entity this is on, and the X nearest ground vehicle|||
+|`radar_ground_X_direction`|The angle between the entity this is on, and the X nearest ground vehicle|||
+|`radar_ground_X_speed`|The speed of the X nearest ground vehicle|||
+|`radar_ground_X_altitude`|The altitude (Y-value) of the X nearest ground vehicle|||
 
 ### Special Variables
 * `XXX_YYY_ZZZ_cycle` – This variable cycles between 0 and 1 at the interval specified.  It is unique, in that it has different formatting than most.  The formatting consists of three different numbers: XXX, YYY, and ZZZ.  The first number, XXX, defines how many ticks the variable should be off from the start of the cycle.  The second number, YYY, defines how many ticks the variable should be on in the cycle after the XXX time.  The third number, ZZZ, defines how long the variable should be off before repeating.  As an example, a variable named 5_10_40_cycle would result in a variable that would be off for 5 ticks, then on for 10 ticks, then off for 40 ticks, for a total of a 55-tick cycle time.
