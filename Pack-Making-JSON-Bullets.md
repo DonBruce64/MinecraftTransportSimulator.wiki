@@ -28,6 +28,7 @@ Bullets inherit the following core JSON sections:
 * accelerationTime – How long, in ticks, the bullet should take to accelerate from its initial velocity to its maxVelocity.
 * accelerationDelay – How long, in ticks, to delay initial acceleration.  This can be combined with the initial velocity from the gun to make missiles that detach before igniting.
 * maxVelocity – The maximum velocity of this bullet, in m/s. Only used in conjunction with accelerationTime.
+* despawnTime - The time between bullet firing and de-spawning.  Normally 200 ticks (10 seconds) but can be shorter or longer as needed.  e.g., water might not need to exist more than 2 seconds, but a lob shot from artillery might need 30 seconds.
 * impactDespawnTime - The time between when the bullet impacts, and it despawns.  Normally 0 since you want bullets to go away when they impact.  But can be higher if you want them to do fancy animations or sounds.
 * turnRate – The rate of turn, in degrees per tick, that this bullet will be able to turn to track entities.  If set, then this bullet will lock-on to entities, and hot engines when fired.
 * pellets - Number of pellets that this shell has
