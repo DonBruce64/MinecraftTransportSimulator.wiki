@@ -41,7 +41,7 @@ These variables work on anything you create.
 |`radar_aircraft_X_direction`|The angle between the entity this is on, and the X nearest aircraft|||
 |`radar_aircraft_X_speed`|The speed of the X nearest aircraft|||
 |`radar_aircraft_X_altitude`|The altitude (Y-value) of the X nearest aircraft|||
-|`radar_ground_X_angle`|The angle between the entity this is on, and the X nearest aircraft, vertically|||
+|`radar_aircraft_X_angle`|The angle between the entity this is on, and the X nearest aircraft, vertically|||
 |`radar_ground_X_distance`|The distance between the entity this is on, and the X nearest ground vehicle|||
 |`radar_ground_X_direction`|The angle between the entity this is on, and the X nearest ground vehicle|||
 |`radar_ground_X_speed`|The speed of the X nearest ground vehicle|||
