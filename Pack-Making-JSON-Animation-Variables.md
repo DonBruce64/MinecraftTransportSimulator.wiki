@@ -115,6 +115,7 @@ These variables are available only on vehicles.
 |`trim_rudder`|Current rudder trim, between ±10 degrees|Same direction as rudder.|
 |`turn_coordinator`|Current change in roll and yaw, unit-less||
 |`turn_indicator`|Current change in yaw||
+|`pitch_indicator`|Current change in pitch||
 |`vertical_speed`|Vertical speed of the vehicle|Can be positive or negative depending on vehicle movement on the Y axis.|
 |`yaw`|Current yaw of the vehicle|0 when facing south, increases in the counter-clockwise direction.|
 
