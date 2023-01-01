@@ -18,6 +18,8 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 * toTransparency - Like above, but tells the particle to gradually change from its initial transparency to this value.  If transparency is not set, this value is ignored.  If transparency is set, and this value is not set (or has a value of 0) then this defaults to 1.0.  Otherwise, it is used as-is.
 * scale - "How big to spawn each particle.  A value of 1.0 will result in 1 pixel of the particle texture per 1 pixel in-game.  This is the default if this is not set.
 * toScale - Like above, but tells the particle to gradually change from its initial scale to this value.  If scale is not set, this value is ignored.  If scale is set, and this value is not set (or has a value of 0) then this defaults to 1.0.  Otherwise, it is used as-is.
+* spreadFactorHorizontal - How much off-zero the particle will be when spawned, in the XZ plane.  0 is no spread, higher values have higher spread.  This is per-particle, so if quantity is 10 they will all have different spread.
+* spreadFactorVertical - Like spreadFactorHorizontal, just for the vertical (Y) component.
 * texture - Normally particles use built-in textures.  However, one can specify a texture sheet to use if they wish.  Format is packID:path/to/texture.
 * textureList - If you want your particle to have multiple textures, you can specify the texture PNG files to use here.  The delay between each texture segment is goverend by the textureDelay variable.  If you delay past the last texture, the cycle repeats.
 * textureDelay - A list of delays between cycling to the next texture.  If the end of this list is reached, the delay sequence will repeat from the start of the list.
