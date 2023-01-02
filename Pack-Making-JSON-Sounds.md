@@ -1,6 +1,6 @@
 Sounds are what they sound like.  Entries here are sounds this object will play based on the [[animations|Pack Making JSON Animations]].  Each animation, rather than adjusting the movement, adjusts the sound properties.  Do note that an excess number of muted, but playing, loopable sounds will clog up sound slots, so make sure to only use loopable sounds when absolutely required.  All `sound`  properties are as follows:
 * name – The name for this sound.  This tells MTS where to find it.  Format is `packID:soundName`. 
-* soundVariations – List of sounds that will be played __randomly__. Leave the `name` field empty if you want to use this option. Format is `packID:soundName`. 
+* soundVariations – A list of sounds to play instead of the main sound.  If this is present, then one of these at random will be played each time this sound is played rather than the normal sound.  Note that a parameter for name is still required to allow the audio system to track this sound, and should be unique to the entity this is defined on.
 * activeAnimations – A required listing of animation objects for determining if this sound is active.  Visibility transforms will turn the sound on and off.  Inhibitor and activator transforms may be used in conjunction with these for advanced on/off logic.  Note that non-looping sounds are only played when all the animations in this block change the visibility state from 0 to 1.  If you want the sound to play every tick the visibility state is at 1, set forceSound to true.
 * volumeAnimations – A listing of animations for the volume.  Leaving this blank will make for a volume of 1.0.  `translation` will result in a linear transform, and uses a formula in the form of: Volume=axis.y*variableValue + offset.  `rotation` will result in a parabolic transform, and uses a formula in the form of: Volume=axis.x*(axis.y*variableValue - axis.z)^2 + offset.  Between these two, you have full control of the sound's volume.  Note that per JSON system specifications, you must include a centerPoint when using the rotation animation.  This does nothing with sounds, but is required to keep the JSON compliant.
 
@@ -13,7 +13,7 @@ Sounds are what they sound like.  Entries here are sounds this object will play 
 * canPlayOnPartialTicks – Normally sounds are queried every tick for their state.  However, some sounds may be played too fast for this and need to be played more than once per tick, or at an odd rate.  You can set this to do so, but keep in mind it's more work for the system to check sounds every frame vs every tick.  Use only when required!
 * isInterior – This causes the sound to only play if the player is riding this entity and is in first-person.
 * isExterior – Like isInterior, but blocks this sound if the player is in first-person and riding this entity.
-* blockDoppler – Blocks the Doppler effect. False by default.
-* minDistance – The minimum distance to play sound.
-* maxDistance – Like to minDistance, but the maximum distance.
+* blockDoppler – Normally, all looping sounds have a doppler effect applied.  Setting this to true will block this.
 * pos – An entry of x, y, and z coordinates that define the center point of where this sound will be played relative to the center of the object.  May be omitted if you just want the sound to play at the center.
+* minDistance – The minimum distance for where this sound can be heard.
+* maxDistance – The maximum distance as to where this sound can be heard.  If minDistance is set to 0, then the sound will have its volume scaled to be 100% at the origin, and 0% at this distance.  If minDistance is included, then no scaling will be performed.  If this and minDistance are left out, 0-64 is used.
