@@ -14,6 +14,7 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 * isBright - If true, this particle will ignore lighting and will render bright at all times.  Useful for muzzle flashes and sparks.
 * quantity - How many of this particle to spawn at a time. Defaults to 1.
 * duration - How long, in ticks, the particle should remain.  If not set, the age will be auto-calculated the same way it would be if spawned naturally in-game.
+* movementDuration - If set, the particle will linearly change its speed from the intialVelocity, to 0, after this many ticks.  If the particle is still present after this, it will not move.  If the particle's duration is less than this value, then the particle will only slow down according to the linear interpolation and will never stop.  Note that movementVelocity and terminalVelocity is still applied if applicable, so the velocity may not follow this exact value if those are present.
 * transparency - A number between 0.0 and 1.0 describing how transparent the particle should be.  If this is not set (or has a value of 0), it is assumed to be 1.0.
 * toTransparency - Like above, but tells the particle to gradually change from its initial transparency to this value.  If transparency is not set, this value is ignored.  If transparency is set, and this value is not set (or has a value of 0) then this defaults to 1.0.  Otherwise, it is used as-is.
 * scale - "How big to spawn each particle.  A value of 1.0 will result in 1 pixel of the particle texture per 1 pixel in-game.  This is the default if this is not set.
