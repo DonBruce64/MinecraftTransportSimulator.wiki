@@ -136,6 +136,7 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 * lockRange – Maximum range that the gun can lock on to a target, in blocks.
 * handHeldNormalOffset – The offset where this gun will be when held normally by the player.  An offset of 0,0,0 will render the gun in the center of the player's right shoulder rotation point.  For reference, this is 0.3125 blocks to the right, and 1.375 blocks from the bottom-center of the player's feet.
 * handHeldAimedOffset – Like the normal offset, but this applies when the player starts sneaking/aiming.
+* handHeldModelOffset - An optional offset to move the gun in the player's hand off-center from the model.  This is different from the other offsets as it offsets the position the player holds the gun, but NOT where they actually hold their arm.
 * muzzleGroups – A list of muzzle groups.  When firing this gun, the list is cycled though, and each group of muzzles takes turns firing.  If there are multiple muzzles in the group, they are all fired.  This allows for guns with muzzles that fire in sequence, or all at once.
 > ### Muzzle Groups
 > * muzzles – A listing of muzzles that are in this group.  They will all be fired when this group is active.
