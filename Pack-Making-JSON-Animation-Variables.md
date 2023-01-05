@@ -210,6 +210,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |`gun_inhand`|Else|Gun is a hand-held variant and is currently in the hands of a user|Useful for activating cameras that should only be available in hand-held mode.|
 |`gun_controller_firstperson`|Else|The controller of the gun is the current client player, and they are in first-person.|This should never be used on something that can check for this variable on the server, as it checks for the client player.|
 |`gun_inhand_sneaking`|Else|Like gun_inhand, but only active if the player holding the gun is sneaking.||
+|`gun_inhand_aiming`|Else|Like gun_inhand, but only active if the player holding the gun is aiming the gun.||
 |`gun_active`|Else|Gun is active (selected)|Guns without controllers cannot be active as there's nobody controlling them.|
 |`gun_firing`|Else|Gun is trying to fire bullets|A gun will still be marked as firing even if there are no bullets to fire.|
 |`gun_lockedon`|Else|Gun is currently locked-on to any entity|Only valid when this gun contains a bullet with lock-on functionality.|
