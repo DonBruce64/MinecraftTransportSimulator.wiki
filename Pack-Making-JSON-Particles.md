@@ -12,6 +12,7 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 * spawningAnimations– This is a list of [[animations|Pack Making JSON Animations]] that can be used to move the spawn position of this particle.
 * spawnEveryTick - Forces this particle to spawn every tick it is active.  Useful for constant particle flows, like smoke.
 * isBright - If true, this particle will ignore lighting and will render bright at all times.  Useful for muzzle flashes and sparks.
+* axisAligned - Normally, particles align themselves to face the player.  Set this to true if you want them to not do this and just be aligned as spawned.
 * quantity - How many of this particle to spawn at a time. Defaults to 1.
 * duration - How long, in ticks, the particle should remain.  If not set, the age will be auto-calculated the same way it would be if spawned naturally in-game.
 * movementDuration - If set, the particle will linearly change its speed from the intialVelocity, to 0, after this many ticks.  If the particle is still present after this, it will not move.  If the particle's duration is less than this value, then the particle will only slow down according to the linear interpolation and will never stop.  Note that movementVelocity and terminalVelocity is still applied if applicable, so the velocity may not follow this exact value if those are present.
@@ -27,6 +28,7 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 * color - A [[Color Value|Pack Making JSON Colors]] representing the particle's color.  Defaults to white if not set, which essentially does no color modification.
 * toColor - Like above, but tells the particle to gradually change from its initial color to this value.  Defaults to be the same as the initial color if not set.
 * pos - The position where this particle should be spawned relative to the spawning object.  May be left out if the particle should spawn at the same position.
+* rot - The rotation to rotate this particle to.  Has no effect if axisAligned is false, as particles normally rotate to face the player.
 * initialVelocity - The initial velocity of the particle, where +Z is straight ahead relative to the thing that is producing it.  May be omitted to make a particle that doesn't spawn with any initial velocity except the velocity of the object spawning it.
 * movementVelocity - The velocity to apply every tick to the particle.  This can be used to make smoke float up, oil drip down, etc.  If not set, the default particle velocity is used.
 * terminalVelocity - The max velocity this particle can have in any axis.  Used to prevent particles from going to fast if they move a long way.  If not set, velocity will be assumed to be infinite.
