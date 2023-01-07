@@ -30,3 +30,6 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 * initialVelocity - The initial velocity of the particle, where +Z is straight ahead relative to the thing that is producing it.  May be omitted to make a particle that doesn't spawn with any initial velocity except the velocity of the object spawning it.
 * movementVelocity - The velocity to apply every tick to the particle.  This can be used to make smoke float up, oil drip down, etc.  If not set, the default particle velocity is used.
 * terminalVelocity - The max velocity this particle can have in any axis.  Used to prevent particles from going to fast if they move a long way.  If not set, velocity will be assumed to be infinite.
+* subParticles - A list of subParticle objects.  Each object consists of the following parameters:
+> * time - How many ticks after this particle has been active, should the subParticle be spawned.
+> * particle - The particle to spawn.  This is the same format as particles, and can include other subParticles itself.
