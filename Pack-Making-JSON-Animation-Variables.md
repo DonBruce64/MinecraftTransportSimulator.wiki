@@ -60,7 +60,7 @@ These variables are available only on vehicles.
 |-|-|-|-|
 |`door`|Else|Parking brake off AND vehicle unlocked||
 |`enginesOn`|No engine switch on|Any engine switch on|Does not mean the engine is running, just it *could* be running.|
-|`enginesRunning`|No engine running|Any engine running||
+|`engines_running`|No engine running|Any engine running||
 |`flaps_moving`|Flaps at setpoint|Flaps moving to setpoint||
 |`fueling`|Else|Vehicle being fueled||
 |`gear_setpoint`|Down|Up|Current command to the landing gear.|
