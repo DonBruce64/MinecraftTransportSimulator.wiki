@@ -4,7 +4,7 @@ To ensure your vehicle's model is correct you can simply replace any OBJ model i
 
 # Inherited JSON
 Vehicles inherit the following core JSON sections:
-* [[all renderable sections|Pack Making JSON Renderables]]
+* [[all animatable sections|Pack Making JSON Animatables]]
 * [[parts|Pack Making JSON Part Slots]]
 * [[collision|Pack Making JSON CollisionGroups]]
 * [[connectionGroups|Pack Making JSON Connections]]
