@@ -21,29 +21,22 @@
   * [[Pack Making Models Online Textures]]
 
 
-### JSON:
+### JSON Main Components:
 * **[[Pack Making JSON Vehicles]]**
-  * [[General|Pack Making JSON General]]
-  * [[Definitions|Pack Making JSON Definitions]]
-  * [[Motorized|Pack Making JSON Vehicles#Motorized]]
-  * [[Instruments|Pack Making JSON Instrument Slots]]
-  * [[Parts|Pack Making JSON Part Slots]]
-  * [[Collision Groups|Pack Making JSON CollisionGroups]]
-  * [[Connection Groups|Pack Making JSON Connections]]
-  * [[Rendering|Pack Making JSON Rendering]]
-    * [[Light Objects|Pack Making JSON Lights]]
-    * [[Text Objects|Pack Making JSON Text]]
-    * [[Animated Objects|Pack Making JSON Animated Objects]]
-    * [[Sounds|Pack Making JSON Sounds]]
-    * [[Particles|Pack Making JSON Particles]]
-    * [[Cameras|Pack Making JSON Cameras]]
-  * [[Variable Modifiers|Pack Making JSON Variable Modifiers]]
-
-
 * **[[Pack Making JSON Parts]]**
+* **[[Pack Making JSON Bullets]]**
+* **[[Pack Making JSON Instruments]]**
+* **[[Pack Making JSON Decors]]**
+* **[[Pack Making JSON Roads]]**
+* **[[Pack Making JSON Poles/Signs|Pack Making JSON Poles]]**
+* **[[Pack Making JSON Custom Items]]**
+* **[[Pack Making JSON Skins]]**
+
+
+### JSON Sub-Components:
   * [[General|Pack Making JSON General]]
   * [[Definitions|Pack Making JSON Definitions]]
-  * [[Generic|Pack Making JSON Parts#Generic]]
+  * [[Variable Modifiers|Pack Making JSON Variable Modifiers]]
   * [[Instruments|Pack Making JSON Instrument Slots]]
   * [[Parts|Pack Making JSON Part Slots]]
   * [[Collision Groups|Pack Making JSON CollisionGroups]]
@@ -55,75 +48,3 @@
     * [[Sounds|Pack Making JSON Sounds]]
     * [[Particles|Pack Making JSON Particles]]
     * [[Cameras|Pack Making JSON Cameras]]
-  * [[Variable Modifiers|Pack Making JSON Variable Modifiers]]
-
-
-* **[[Pack Making JSON Bullets]]**
-  * [[General|Pack Making JSON General]]
-  * [[Definitions|Pack Making JSON Definitions]]
-  * [[Bullet|Pack Making JSON Bullets#Bullet]]
-  * [[Rendering|Pack Making JSON Rendering]]
-    * [[Light Objects|Pack Making JSON Lights]]
-    * [[Text Objects|Pack Making JSON Text]]
-    * [[Animated Objects|Pack Making JSON Animated Objects]]
-    * [[Sounds|Pack Making JSON Sounds]]
-    * [[Particles|Pack Making JSON Particles]]
-
-
-* **[[Pack Making JSON Instruments]]**
-  * [[General|Pack Making JSON General]]
-  * [[Components|Pack Making JSON Instruments#Components]]
-
-
-* **[[Pack Making JSON Skins]]**
-  * [[Definitions|Pack Making JSON Definitions]]
-
-
-* **[[Pack Making JSON Decors]]**
-  * [[General|Pack Making JSON General]]
-  * [[Definitions|Pack Making JSON Definitions]]
-  * [[Decor|Pack Making JSON Decors#Decor]]
-  * [[Rendering|Pack Making JSON Rendering]]
-    * [[Light Objects|Pack Making JSON Lights]]
-    * [[Text Objects|Pack Making JSON Text]]
-    * [[Animated Objects|Pack Making JSON Animated Objects]]
-    * [[Sounds|Pack Making JSON Sounds]]
-    * [[Particles|Pack Making JSON Particles]]
-  * [[Variable Modifiers|Pack Making JSON Variable Modifiers]]
-
-* **[[Pack Making JSON Roads]]**
-  * [[General|Pack Making JSON General]]
-  * [[Definitions|Pack Making JSON Definitions]]
-  * [[Road|Pack Making JSON Roads#Road]]
-    * [[Sectors|Pack Making JSON Roads#Sectors]]
-    * [[Collision Areas|Pack Making JSON Roads#Collision-Areas]]
-  * [[Rendering|Pack Making JSON Rendering]]
-    * [[Light Objects|Pack Making JSON Lights]]
-    * [[Text Objects|Pack Making JSON Text]]
-    * [[Animated Objects|Pack Making JSON Animated Objects]]
-    * [[Sounds|Pack Making JSON Sounds]]
-    * [[Particles|Pack Making JSON Particles]]
-
-* **[[Pack Making JSON Poles/Signs|Pack Making JSON Poles]]**
-  * [[General|Pack Making JSON General]]
-  * [[Definitions|Pack Making JSON Definitions]]
-  * [[Pole|Pack Making JSON Poles#Pole]]
-  * [[Cores|Pack Making JSON Poles#Cores]]
-  * [[Traffic Signals|Pack Making JSON Poles#Traffic signals]]
-  * [[Street Lights|Pack Making JSON Poles#Street lights]]
-  * [[Signs|Pack Making JSON Poles#Signs]]
-  * [[Rendering|Pack Making JSON Rendering]]
-    * [[Light Objects|Pack Making JSON Lights]]
-    * [[Text Objects|Pack Making JSON Text]]
-    * [[Animated Objects|Pack Making JSON Animated Objects]]
-    * [[Sounds|Pack Making JSON Sounds]]
-    * [[Particles|Pack Making JSON Particles]]
-
-
-* **[[Pack Making JSON Custom Items]]**
-  * [[General|Pack Making JSON General]]
-  * [[Item|Pack Making JSON Custom Items#Item]]
-  * [[Booklet|Pack Making JSON Custom Items#Booklet]]
-    * [[Pages|Pack Making JSON Custom Items#Pages]]
-  * [[Food|Pack Making JSON Custom Items#Food]]
-  * [[Weapon|Pack Making JSON Custom Items#Weapon]]
