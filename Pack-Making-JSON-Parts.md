@@ -6,14 +6,11 @@ Properties that are marked with * can be modified using variableModifiers too, f
 
 # Inherited JSON
 Parts inherit the following core JSON sections:
-* [[general|Pack Making JSON General]]
-* [[definitions|Pack Making JSON Definitions]]
+* [[all animatable sections|Pack Making JSON Animatables]]
 * [[parts|Pack Making JSON Part Slots]]
 * [[collision|Pack Making JSON CollisionGroups]]
 * [[connectionGroups|Pack Making JSON Connections]]
 * [[instruments|Pack Making JSON Instrument Slots]]
-* [[rendering|Pack Making JSON Rendering]]
-* [[variableModifiers|Pack Making JSON Variable Modifiers]]
 
 # Generic
 While every part type has its own section, this section is common to all parts.  Being generic, it is used on all parts to define their generic properties.  Note that some parameters in it may not apply on some parts, such as [wheels](#ground-devices) which define properties like height based on other parameters, but it will work on the majority of parts for more fine-tuning of things like interaction box size.  All parameters go in the `generic` section.
