@@ -1,4 +1,4 @@
-This isn't so much an item in a pack, as it is a framework that a lot of the pack content is based on.  Specifically, renderables are pack content that can be rendered and animated, though not necessarily interacted with.  Examples include vehicles, decor, and bullets. All things that are renderables contain the following JSON sections:
+This isn't so much an item in a pack, as it is a framework that a lot of the pack content is based on.  Specifically, animatables are pack content that can be rendered and animated.  Examples include vehicles, decor, and bullets. All things that are animatables contain the following JSON sections:
 
 * [[general|Pack Making JSON General]]
 * [[definitions|Pack Making JSON Definitions]]
