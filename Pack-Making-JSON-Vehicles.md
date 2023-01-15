@@ -4,14 +4,12 @@ To ensure your vehicle's model is correct you can simply replace any OBJ model i
 
 # Inherited JSON
 Vehicles inherit the following core JSON sections:
-* [[general|Pack Making JSON General]]
-* [[definitions|Pack Making JSON Definitions]]
+* [[all renderable sections|Pack Making JSON Renderables]]
 * [[parts|Pack Making JSON Part Slots]]
 * [[collision|Pack Making JSON CollisionGroups]]
 * [[connectionGroups|Pack Making JSON Connections]]
 * [[instruments|Pack Making JSON Instrument Slots]]
-* [[rendering|Pack Making JSON Rendering]]
-* [[variableModifiers|Pack Making JSON Variable Modifiers]]
+
 
 # Motorized
 This section is for all vehicles and defines things like fuel capacity and where to put instruments and controls.
