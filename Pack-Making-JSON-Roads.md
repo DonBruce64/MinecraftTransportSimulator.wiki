@@ -2,9 +2,7 @@ Roads are pretty much what you'd think them to be: roads.  Exactly how you model
 
 # Inherited JSON
 Roads inherit the following core JSON sections:
-* [[general|Pack Making JSON General]]
-* [[definitions|Pack Making JSON Definitions]]
-* [[rendering|Pack Making JSON Rendering]]
+* [[all animatable sections|Pack Making JSON Animatables]]
 
 # Road
 All road components, no matter what they do, contain a `road` section.  This tells MTS what type of road component the road is, and a few other core things.  It contains the following parameters:
