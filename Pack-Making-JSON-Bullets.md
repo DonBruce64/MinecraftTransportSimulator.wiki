@@ -4,9 +4,7 @@ Bullets are pretty simple.  They only have a few parameters that define their ba
 
 # Inherited JSON
 Bullets inherit the following core JSON sections:
-* [[general|Pack Making JSON General]]
-* [[definitions|Pack Making JSON Definitions]]
-* [[rendering|Pack Making JSON Rendering]]
+* [[all animatable sections|Pack Making JSON Animatables]]
 
 # Bullet
 * types – A list of types describing the bullet.  This defines how it inflicts damage on whatever it hits.  For a normal bullet, you can leave this list empty, but it must be includes to load your bullet into the game! Valid types are:
