@@ -2,9 +2,7 @@ What's a city without road signs or traffic lights?  A bland street, that's what
 
 # Inherited JSON
 Poles inherit the following core JSON sections:
-* [[general|Pack Making JSON General]]
-* [[definitions|Pack Making JSON Definitions]]
-* [[rendering|Pack Making JSON Rendering]]
+* [[all animatable sections|Pack Making JSON Animatables]]
 
 # Pole
 All poles, no matter what they do, contain a `pole` section.  This tells MTS what type of pole the pole is, and a few other core things.  It contains the following parameters:
