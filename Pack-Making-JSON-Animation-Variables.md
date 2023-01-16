@@ -142,6 +142,7 @@ Connection (hitch and hookup) variables follow a slightly different format, as t
 * groupIndex - The index of the connectionGroup to use in the list of [[connectionGroups|Pack Making JSON Connections]] defined in this vehicle's JSON.
 * connectionIndex - The index of the connection inside the connectionGroup to use.
 * animation - the animation requested for this connection, one of the following:
+> * present – 1 if this entity has a connection group of this index present, 0 if not.  This does not take into account connection indexes.
 > * connected – 1 if the connection is connected, 0 if not.
 > * pitch – The pitch angle between this vehicle and the connected vehicle, or 0 if nothing is connected.
 > * roll – The roll angle between this vehicle and the connected vehicle, or 0 if nothing is connected.
