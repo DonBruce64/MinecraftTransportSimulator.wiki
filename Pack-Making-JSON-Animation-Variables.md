@@ -137,7 +137,7 @@ One may also use a vehicle-based light as a variable.  These are the lights that
 * `right_turn_signal`
 
 ## Connection
-Connection (hitch and hookup) variables follow a slightly different format, as the connection system allows for multiple connections per vehicle.  The specific format is in the form of `connection_groupIndex_connectionIndex_animation`.  This is parsed as follows:
+Connection (hitch and hookup) variables follow a slightly different format, as the connection system allows for multiple connections per vehicle.  The specific format is in the form of `connection_groupIndex_connectionIndex_animation`, or you can use `connection_groupIndex_animation` if you don't care about the specific connection in a group (in which only the first, or active one, will be chosen).  This is parsed as follows:
 * connection - Required, but does nothing outside telling the animation system this is a connection animation.
 * groupIndex - The index of the connectionGroup to use in the list of [[connectionGroups|Pack Making JSON Connections]] defined in this vehicle's JSON.
 * connectionIndex - The index of the connection inside the connectionGroup to use.
