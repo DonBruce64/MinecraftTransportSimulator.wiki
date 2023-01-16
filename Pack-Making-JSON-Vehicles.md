@@ -58,6 +58,7 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * crossSectionalArea – The cross-sectional area of this vehicle, at its thickest point.  This is used to calculate yaw-based drag on vehicles.  Auto-calculated if left blank, and not required for most vehicles (and has no effect on winged vehicles), but is pretty much required on blimps to ensure they generate enough dynamic drag to allow the rudder to change their direction.
 * ballastVolume\* – How big the ballast volume is for this vehicle.  An average value is 1/1000 of the empty weight.  Set higher or lower to your liking.  This will let your vehicle vertically ascend without power.  Useful for blimps and janky elevators.
 * gearSequenceDuration – This parameter is optional.  If included, and set to anything besides 0, the vehicle will be considered to have landing gear, with the transition between up and down having the passed-in duration.
+* litVariable - When this variable is 1, the vehicle will be considered to be 'lit'.  This makes text and instruments light up, provided there's enough battery power to do so.
 * hudTexture – If this is present, MTS will render this texture for the HUD rather than the default texture.  Make sure to include a _lit variant otherwise things will look weird!
 * panelTexture – Same as hudTexture, but for the panel.
 * panelTextColor – The [[Color|Pack Making JSON Colors]] for the text in the panel that renders below components.  If this is not included MTS will default to white.
