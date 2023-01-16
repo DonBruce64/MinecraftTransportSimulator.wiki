@@ -61,8 +61,12 @@ These variables are available only on vehicles.
 |`autopilot_present`|Else|The vehicle has an autopilot or cruise control option||
 |`autopilot_active`|Else|Autopilot or cruise control is active||
 |`door`|Else|Parking brake off AND vehicle unlocked||
-|`engines_on`|No engine switch on|Any engine switch on|Does not mean the engine is running, just it *could* be running.|
+|`engines_on`|Else|At least one engine is switched on.|Does not mean the engine is running, just that it is switched on.|
+|`engines_on_request`|Else|A request has been made to change the engines_on state.  If engines_on is 1, then all engines are switched off.  Otherwise, they are all switched on.|Only active for 1 tick, after handling the request, this variable is turned off.|
+|`engines_starting`|Else|At least one engine has a starter engaged.||
+|`engines_start_request`|Else|A request has been made to change the engines_starting state.  If engines_starting is 1, then all starters are turned off.  Otherwise, they are all turned on (provided the engine supports electric start)|Only active for 1 tick, after handling the request, this variable is turned off.|
 |`engines_running`|No engine running|Any engine running||
+|`engines_single_control`|Else|hasSingleEngineControl is true in the motorized section|This is mostly used for switches in panels to allow for different switches for different engine configurations.|
 |`flaps_moving`|Flaps at setpoint|Flaps moving to setpoint||
 |`fueling`|Else|Vehicle being fueled||
 |`gear_setpoint`|Down|Up|Current command to the landing gear.|
