@@ -59,6 +59,7 @@ These variables are available only on vehicles.
 |Variable|0|1|Note|
 |-|-|-|-|
 |`autopilot_present`|Else|The vehicle has an autopilot or cruise control option||
+|`autopilot_active`|Else|Autopilot or cruise control is active||
 |`door`|Else|Parking brake off AND vehicle unlocked||
 |`engines_on`|No engine switch on|Any engine switch on|Does not mean the engine is running, just it *could* be running.|
 |`engines_running`|No engine running|Any engine running||
