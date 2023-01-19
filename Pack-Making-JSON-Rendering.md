@@ -5,5 +5,5 @@ This section only appears on content that requires OBJ models, however, you'll f
 * cameraObjects – A list of [[cameras|Pack Making JSON Cameras]] this object provides.
 * sounds – A list of [[sounds|Pack Making JSON Sounds]] this object will play.  Can be used for anything, be it gun firing sounds, engine sounds, the whine of tires, etc.  A quiet car is a bland car!
 * particles– A list of [[particles|Pack Making JSON Particles]] that this object can spawn.  Think exhausts and burnout smoke, but also dirt from tires and water from outboard motors.
-* customVariables – A list of custom variable names.  These may be assigned any name, and are used for custom animation that don't fit neatly into the pre-defined [[variables|Pack Making JSON Animation Variables]].  You may have up to 4 custom variables on any vehicle. Surely, that's enough?
+* customVariables – A list of custom variable names.  These may be assigned any name, and are used for custom animation that don't fit neatly into the pre-defined [[variables|Pack Making JSON Animation Variables]].  The default panel will fit up to 4 of these.  However, custom panels may be used to fit as many as you can put on the screen itself.
 * modelType - The type of model that this entity will render from.  Currently `obj`, `littletiles` (txt format), and `none` (don't render anything) are supported.
