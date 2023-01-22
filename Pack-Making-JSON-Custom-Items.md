@@ -11,6 +11,7 @@ Items inherit the following core JSON sections:
 # Item
 The `item` section is common to all items, and has the following parameters:
 * type – This parameter is optional.  If included, the item will be created with specific functionality.  The following special types are currently supported:
+> * none – Creates a base item with no functionality.
 > * booklet – Creates a booklet, which is a book-like item.
 > * food – Creates an item that can be eaten.
 > * weapon – Creates an item that can be used as a weapon.
