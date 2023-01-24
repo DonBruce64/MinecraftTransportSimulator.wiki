@@ -134,8 +134,12 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 > * boresight -Gets the closest target within a cone around the gun's barrel vector. Requires lockRange & lockMaxAngle to be used.
 > * radar -Currently unimplemented.
 > * manual -Beam riding logic. Goes to wherever you are currently looking.
-* targetType – What type of target the gun will lock on to. Options are: "all"-default, will lock any type of target. "aircraft"-will only lock aircraft.
-"ground"-will lock only ground vehicles."hard"-will lock all vehicles, but not other entities. "soft"-Will lock living entities.
+* targetType – What type of target the gun will lock on to.
+> * all -Default, will lock any type of target.
+> * aircraft -will only lock aircraft.
+> * ground -will lock only ground vehicles.
+> * hard -will lock all vehicles, but not other entities.
+> * soft -Will lock living entities.
 * lockMaxAngle – Used in boresight lockOnType. The maximum angle, in degrees, from the gun's current orientation, that it can lock on to a target.
 * lockRange – Maximum range that the gun can lock on to a target, in blocks.
 * handHeldNormalOffset – The offset where this gun will be when held normally by the player.  An offset of 0,0,0 will render the gun in the center of the player's right shoulder rotation point.  For reference, this is 0.3125 blocks to the right, and 1.375 blocks from the bottom-center of the player's feet.
