@@ -14,7 +14,7 @@ Bullets inherit the following core JSON sections:
 > * water – Not really a bullet as it doesn't cause damage, but will extinguish block fires or entities on fire.  Useful for combating those pesky flammenwerfers....
 
 
-*guidanceType - Once fired, this determines the logic used for how the bullet guides to its target.
+* guidanceType - Once fired, this determines the logic used for how the bullet guides to its target.
 > * passive -(unimplemented) Doesn't need a prior target lock to guide. If a valid target gets into the seeker's FOV, it will guide to the first thing it sees or closest thing it sees if multiple targets are present.
 > * semi_active - Requires a prior lock to guide. However, the shooter must retain a lock throughout the bullet's flight or guidance will cease.
 > * active - Default Method. Guides to whatever the gun was locked on to at the moment of firing.
