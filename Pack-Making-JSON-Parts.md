@@ -128,7 +128,12 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 * pitchSpeed – Like yawSpeed, but for pitch.
 * defaultYaw – Used when resetPosition is true. Defaults to 0 if not set.
 * defaultPitch – Used when resetPosition is true. Defaults to 0 if not set.
-* lockOnType – How this gun obtains a lock. Options are: "default"-Same as before, like a laser designator, locks the entity you are looking at. "boresight"-Gets the closest target within a cone around the gun's barrel vector. Requires lockRange & lockMaxAngle to be used. "radar"-Currently unimplemented. "manual"-Currently unimplemented.
+* canLockTargets - Whether this gun can lock on to targets, regardless of if the loaded bullet is guided."True" required for semi-active bullets.
+* lockOnType – How this gun obtains a lock.
+> * default -Same as before, like a laser designator, locks the entity you are looking at. 
+> * boresight -Gets the closest target within a cone around the gun's barrel vector. Requires lockRange & lockMaxAngle to be used.
+> * radar -Currently unimplemented.
+> * manual -Beam riding logic. Goes to wherever you are currently looking.
 * targetType – What type of target the gun will lock on to. Options are: "all"-default, will lock any type of target. "aircraft"-will only lock aircraft.
 "ground"-will lock only ground vehicles."hard"-will lock all vehicles, but not other entities. "soft"-Will lock living entities.
 * lockMaxAngle – Used in boresight lockOnType. The maximum angle, in degrees, from the gun's current orientation, that it can lock on to a target.
