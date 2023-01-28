@@ -66,6 +66,7 @@ These variables are available only on vehicles.
 |`engines_running`|No engine running|Any engine running||
 |`flaps_moving`|Flaps at setpoint|Flaps moving to setpoint||
 |`fueling`|Else|Vehicle being fueled||
+|`gear_present`|Else|Vehicle has landing gear as defined by gearSequenceDuration being non-zero||
 |`gear_setpoint`|Down|Up|Current command to the landing gear.|
 |`gear_moving`|Landing gear stationary|Landing gear moving|Duration controlled by gearSequenceDuration.|
 |`horn`|Horn key released|Horn key pressed||
