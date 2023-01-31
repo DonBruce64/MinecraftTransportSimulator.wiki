@@ -4,7 +4,7 @@ If you're here for mod information, that's in the in-game manual.  This wiki cur
 If you're a new pack creator, head on over to the [[introduction|Pack Making General Introduction]] section first.  If you're an old hand, see the menus below or the sidebar to the right.
 
 # Useful Links
-* [Conventions](https://www.dropbox.com/s/hg3mw86d4r340dv/MTS%20Part%20Pack%20Conventions.pdf?dl=1): Current community pack conventions.
+* [Conventions](https://discord.gg/SkzqcRfNEZ): Current community pack conventions.
 * [Pack Creation Tutorial Videos](https://www.youtube.com/playlist?list=PLtWGJnwNYwi0VKNOojsBujdtOpgtxK2tb): A video series that takes you from a raw model, to a functional vehicle in the game.  Essentially, a video demo of what's in this wiki.
 * [Toolbox Conversion Tutorial Videos](https://www.youtube.com/playlist?list=PL1qjnoaTdpgTUaPCeW-h7jdUqE7OvJP-L): A video series that shows you how to convert a model from SMP Toolbox into an OBJ format that works with MTS.  Created by Dr. Prof. Luigi.
 * [Official Content Pack](https://github.com/DonBruce64/MTSOfficialPack): Useful as a JSON reference.
