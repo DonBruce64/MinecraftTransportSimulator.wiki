@@ -16,4 +16,8 @@ Sounds are what they sound like.  Entries here are sounds this object will play 
 * blockDoppler – Normally, all looping sounds have a doppler effect applied.  Setting this to true will block this.
 * pos – An entry of x, y, and z coordinates that define the center point of where this sound will be played relative to the center of the object.  May be omitted if you just want the sound to play at the center.
 * minDistance – The minimum distance for where this sound can be heard.
+* minDistanceVolume - The volume of the sound at the minimum distance. Input any value between 1-0. 1 = Maximum Volume.
+* middleDistance - A special distance that causes a middle calculation in the sound volume.  This allows for a triangular interpolation of sound volume.
+* middleDistanceVolume - The volume of the sound at the middle distance. Input any value between 1-0. 1 = Maximum Volume.
 * maxDistance – The maximum distance as to where this sound can be heard.  If minDistance is set to 0, then the sound will have its volume scaled to be 100% at the origin, and 0% at this distance.  If minDistance is included, then no scaling will be performed.  If this and minDistance are left out, 0-64 is used.
+* maxDistanceVolume - The volume of the sound at the maximum distance. Input any value between 1-0. 1 = Maximum Volume.
