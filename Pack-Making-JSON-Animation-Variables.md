@@ -193,8 +193,10 @@ These variables are used on parts.  The part to use them on must be specified as
 |`engine_rpm`|Current RPM of the engine||
 |`engine_rpm_max`|The max RPM of the engine||
 |`engine_rpm_safe`|The max safe RPM of the engine||
+|`engine_rpm_revlimit`|The max rev limiter RPM of the engine|Reports -1 if engine does not have a rev limiter.|
 |`engine_rpm_percent`|`engine_rpm` / `engine_rpm_max`|This value should be between 0 and 1.|
 |`engine_rpm_percent_safe`|`engine_rpm` / `engine_rpm_safe`|Allows showing unsafe RPM percentages as those greater than 100%. This value should be roughly between 0 and 1.1.|
+|`engine_rpm_percent_revlimit`|`engine_rpm` / `engine_rpm_revlimit`|If this engine does not have a rev limiter, it will report the value of `engine_rpm_percent_safe` instead.|
 |`engine_fuel_flow`|The fuel flow to the engine, in buckets/minute||
 |`engine_fuel_remaining`|The percentage of rocket fuel left in this rocket.  0 for non-rocket engines.||
 |`engine_temp`|The engine temperature, in Celsius|30C /86F is the cold start temp, under which revving an engine fast will cause damage. 115.5C/240F is the overheat temp #1 at which point engine damage starts to occur and smoke starts forming. 121.1C/250F is the point at which larger smoke appears and engine damage becomes more rapid. At 132C/270F engines experiences critical failure and blow up.|
