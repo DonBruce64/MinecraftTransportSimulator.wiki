@@ -25,6 +25,7 @@
 * **[[Pack Making JSON Vehicles]]**
 * **[[Pack Making JSON Parts]]**
 * **[[Pack Making JSON Bullets]]**
+* **[[Pack Making JSON Panels]]**
 * **[[Pack Making JSON Instruments]]**
 * **[[Pack Making JSON Decors]]**
 * **[[Pack Making JSON Roads]]**
