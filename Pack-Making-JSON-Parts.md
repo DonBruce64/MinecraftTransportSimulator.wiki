@@ -188,6 +188,6 @@ All effector parameters are contained in the `effector` sub-section as follows:
 > * plow: Turns dirt and grass into farmland, and coarse dirt into dirt.
 > * snowplow: Removes snow wherever it touches.  Does NOT create snowballs to prevent lag.
 > * drill: Removes blocks matching the parameters from the world when touched.
-* drillHardness – How hard a block the effector can break.  Only valid for drills.
+* drillHardness – How hard a block the effector can break.  Only valid for drills.  [https://minecraft.fandom.com/wiki/Module:Hardness_values](Link to Vanilla hardness chart.)
 * drillSpeed – How fast a drill can break a block at the specified hardness.  Softer blocks will break quicker.
 * drillDurability – "How many blocks the drill can break before it itself breaks.
