@@ -244,6 +244,12 @@ These variables are used on parts.  The part to use them on must be specified as
 |`gun_lockedon_x`|The x coordinate of where the gun is currently locked-on to.|
 |`gun_lockedon_y`|The y coordinate of where the gun is currently locked-on to.|
 |`gun_lockedon_z`|The z coordinate of where the gun is currently locked-on to.|
+|`gun_lockedon_direction`|The horizontal angle of the locked on target, in degrees, relative to where the gun is pointed|
+|`gun_lockedon_angle`|The vertical angle of the locked on target, in degrees, relative to where the gun is pointed|
+|`gun_lockedon_leadpoint_direction`|The horizontal angle of the point to aim to to hit the locked on target, in degrees, relative to where the gun is pointed.|
+|`gun_lockedon_leadpoint_angle`|The vertical angle of the point to aim to to hit the locked on target, in degrees, relative to where the gun is pointed.|
+|`gun_lockedon_distance`|The straight-line distance between the gun and it's locked target.|
+|`gun_bullet_x`|The x-position of the bullet just fired, in the gun's coordinate system.|
 |`gun_active_muzzlegroup`|Current active muzzle group on this gun|Incremented as muzzle groups are cycled though. Will just stay at 1 for guns with only one muzzle group.|
 |`gun_bullet_x`|The x-position of the bullet just fired, in the gun's coordinate system.|
 |`gun_bullet_y`|The y-position of the bullet just fired, in the gun's coordinate system.|
