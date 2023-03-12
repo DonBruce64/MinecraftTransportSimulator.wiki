@@ -23,6 +23,7 @@ While every part type has its own section, this section is common to all parts. 
 * forwardsDamage - If true, this part will forward damage onto the vehicle it is on when hit by a bullet.  This will also cause the bullet to stop when it hits this part.  Engines ignore this behavior and always forward damage.
 * canBePlacedOnGround - If true, this part can be placed on the ground.  It will be placed axis-aligned when placed.
 * destroyable - If true, then when this part runs out of health it will be destroyed and removed rather than just become inoperable.
+* forceAllLinks - If true, this part will link to all parts that it could possibly link to, no matter if they are specified in their linkedParts.
 * width – The width of the part.
 * height – The height of the part.
 * placedOffset - The offset, in the Y direction, as to where this part will exist when placed in the world.  Has no effect if canBePlacedOnGround is false.
