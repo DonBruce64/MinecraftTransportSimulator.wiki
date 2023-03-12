@@ -393,7 +393,7 @@ The following variables are <axis>-based, and can have the following suffixes: u
 |-|-|-|
 |`fuelpump_stored`|Amount of fuel currently stored in the fuel pump, in mb||
 |`fuelpump_dispensed`|Amount of fuel dispensed from the fuel pump, in mb||
-|`fuelpump_purchased`|Amount of fuel currently purchased from this pump|Goes down as the pump fills up with fuel, to eventually be 0 when the pump has pulled in all the purchased fuel.|
+|`fuelpump_purchased`|Amount of fuel currently purchased from this pump|Stays at this level until all the purchased fuel is used from the pump, resets to new purchases.  Much like gas pumps in real-life where they show the last transaction until a new one is started.|
 
 ### Text Variables
 
