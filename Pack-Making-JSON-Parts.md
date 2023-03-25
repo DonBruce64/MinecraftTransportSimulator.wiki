@@ -79,6 +79,7 @@ It's a device, that touches the ground.  Therefore, it's a ground device part.  
 * canFloat – If true, then this part will consider water blocks solid and will float on the top of them.  This may be used in conjunction with floating hitboxes.
 * width – How wide this part is.  Used for collision detection.
 * height* – How tall this part is.  This is used as the min-max parameter.  In cars, this also affects the max ground speed as the rotation of a larger wheel will cause more movement than the rotation of a smaller wheel.
+* climbHeight – If set, defines how many blocks this wheel can climb. Can be a decimal value. Defaults to 1.5 when not set.
 * flatHeight – If set, then this part can go “flat”, and the height of the part will be set to this.  This also reduces the friction it provides.
 * motiveFriction\* – How much friction this part has for forwards movement. Used in cars to determine how much grip wheels have with the ground and if they should spin out, and used with all vehicles when brakes are applied to determine how much force they should be able to apply.
 * lateralFriction\* – How much friction this part has for sideways movement. Used during turning operations to determine how much the vehicle will skid sideways when turning at speed.
@@ -86,8 +87,6 @@ It's a device, that touches the ground.  Therefore, it's a ground device part.  
 * spacing – Used only for treads.
 * treadOrder – The object order to render for the treads.  Allows rendering of patterned tread links with multiple objects in the same model, rendering in the defined sequence.  Used only if isTread is true.
 * frictionModifiers – A mapping of friction modifiers.  These are used to determine the friction change when on specific surfaces.  Defaults to -0.1 (except for treads) on wet surfaces, and -0.2 on ice and snow for all ground devices.  Valid surfaces are: normal, normal_wet, dirt, dirt_wet, sand, sand_wet, snow, and ice.
-* climbHeight – If set, defines how many blocks this wheel can climb. Can be a decimal value. Defaults to 1.5 when not set.
-
 # Propellers
 This part is used on aircraft and is designed to fit on aircraft engines.  It is unique in that it must be a sub-part or additionalPart of an engine, and not a part on the vehicle JSON.  The JSON, however, is fairly standard, and contains the following parameters under the `propeller` section:
 * isRotor – If true, MTS will consider this propeller a rotor and will angle it when the aircraft control keys are pressed.  This will cause the thrust to be vectored in different directions.  Designed for helicopters, which use rotors to control their movement.
