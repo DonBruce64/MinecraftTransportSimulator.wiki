@@ -86,6 +86,7 @@ It's a device, that touches the ground.  Therefore, it's a ground device part.  
 * spacing – Used only for treads.
 * treadOrder – The object order to render for the treads.  Allows rendering of patterned tread links with multiple objects in the same model, rendering in the defined sequence.  Used only if isTread is true.
 * frictionModifiers – A mapping of friction modifiers.  These are used to determine the friction change when on specific surfaces.  Defaults to -0.1 (except for treads) on wet surfaces, and -0.2 on ice and snow for all ground devices.  Valid surfaces are: normal, normal_wet, dirt, dirt_wet, sand, sand_wet, snow, and ice.
+* climbHeight – If set, defines how many blocks this wheel can climb. Can be a decimal value. Defaults to 1.5 when not set.
 
 # Propellers
 This part is used on aircraft and is designed to fit on aircraft engines.  It is unique in that it must be a sub-part or additionalPart of an engine, and not a part on the vehicle JSON.  The JSON, however, is fairly standard, and contains the following parameters under the `propeller` section:
