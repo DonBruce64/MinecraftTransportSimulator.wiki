@@ -34,6 +34,8 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * hasStrobeLights – Set this to true if the vehicle has these lights.  This will make the respective switch apper in the panel.
 * hasTaxiLights – Set this to true if the vehicle has these lights.  This will make the respective switch apper in the panel.
 * hasLandingLights – Set this to true if the vehicle has these lights.  This will make the respective switch apper in the panel.
+* halfHUDOnly - If this is true, the HUD will be always rendered as a half HUD.  Useful if you have a smaller HUD with nothing below the half-height.
+* fullHUDOnly - If this is true, the HUD will be always rendered as a full HUD.  Useful if you have specific large instruments.
 * emptyMass – The mass of this vehicle, when empty, in kg.  Note that fuel, cargo, players, and player inventories all count as weight, so this mass will not be the mass of the vehicle during normal operation.  Not too important in cars, but in aircraft this value should be as close to the real-life value as possible to avoid physics issues.
 * fuelCapacity – The fuel capacity of this vehicle, in mb.
 * defaultFuelQty – If this is set, this vehicle will come pre-fueled with the specified fuel amount.  Note that an engine must be present for MTS to know what type of fuel is required, so make sure you set one via a defaultPart in a [[part slot|Pack Making JSON Part Slots]].
