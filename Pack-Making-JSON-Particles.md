@@ -13,6 +13,7 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 * spawnEveryTick - Forces this particle to spawn every tick it is active.  Useful for constant particle flows, like smoke.
 * isBright - If true, this particle will ignore lighting and will render bright at all times.  Useful for muzzle flashes and sparks.
 * axisAligned - Normally, particles align themselves to face the player.  Set this to true if you want them to not do this and just be aligned as spawned.
+* ignoreSpawningObjectRotation - Normally, particles will spawn with their pos relative to the object spawning them.  Setting this true ignore this, allowing for particles that will always spawn at the same position, no matter the rotation of the object they are on.
 * quantity - How many of this particle to spawn at a time. Defaults to 1.
 * duration - How long, in ticks, the particle should remain.  If not set, the age will be auto-calculated the same way it would be if spawned naturally in-game.
 * movementDuration - If set, the particle will linearly change its speed from the intialVelocity, to 0, after this many ticks.  If the particle is still present after this, it will not move.  If the particle's duration is less than this value, then the particle will only slow down according to the linear interpolation and will never stop.  Note that movementVelocity and terminalVelocity is still applied if applicable, so the velocity may not follow this exact value if those are present.
