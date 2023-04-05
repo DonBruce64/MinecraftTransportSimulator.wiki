@@ -6,10 +6,9 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 > * `bubble` – The standard bubble particle.  Slowly floats up in water.  De-spawns when in air.
 > * `break` – Block breakage particles, spawned to match the texture of the block below the particle's spawning location.
 > * `generic` – A generic particle.  Doesn't have any pre-defined movement except some of the default randomness in initial velocity and age all particles have.  Useful if you want to make particles that have specific movement that doesn't fix existing types.
-* activeAnimations - A listing of [[animations|Pack Making JSON Animations]] for determining if this particle should spawn.  Particles will only spawn when they first become active, unless spawnEveryTick is set.
+* activeAnimations - A listing of [[conditions|Pack Making JSON Conditions]] for determining if this particle should spawn.  Particles will only spawn when they first become active, unless spawnEveryTick is set.
 
 # Optional Parameters
-* spawningAnimations– This is a list of [[animations|Pack Making JSON Animations]] that can be used to move the spawn position of this particle.
 * spawnEveryTick - Forces this particle to spawn every tick it is active.  Useful for constant particle flows, like smoke.
 * isBright - If true, this particle will ignore lighting and will render bright at all times.  Useful for muzzle flashes and sparks.
 * axisAligned - Normally, particles align themselves to face the player.  Set this to true if you want them to not do this and just be aligned as spawned.
