@@ -25,4 +25,4 @@ Conditions, as the name suggests, are used to check if a variable(s) meet certai
 
 * conditions - Only if type is `conditions`. A list of [[conditions|Pack Making JSON Conditions]] to use for this condition.
 
-* invert - If `true`, inverts the logic of this condition. For example, if `type` is `greater` and `invert` is `true`, then the logic is `input < parameter1`.
+* invert - If `true`, inverts the logic of this condition.
