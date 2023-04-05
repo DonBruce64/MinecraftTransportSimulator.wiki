@@ -2,7 +2,7 @@ Value modifiers perform arithmetic or math and returns an output value. Useful f
 
 # Value Modifier Parameters
 
-* type – The type for this condition. Valid values are as below:
+* type – The type for this valueModifier. Valid values are as below:
 
   | Value        | Logic                                                                    |     |
   | ---          | ---                                                                      | --- |
