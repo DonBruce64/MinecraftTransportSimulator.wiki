@@ -17,7 +17,7 @@ Panels have those core JSON sections:
 * textureStart – The top-left coordinate of where this panel's 0-state texture is located.
 * text – Descriptive text to be rendered below this control.
 * statusVariable – The variable used to choose the texture state.  May be omitted if this component doesn't change textures.
-* visibilityVariables – A double-nested list of variables.  If this is set, then this component will not be visible unless a variable in each of the sets is true (think of variables in a set being an OR condition, and each set being AND ed together).
+* visibilityConditions – A list of [[conditions|Pack Making JSON Conditions]] that determines if this component is visible (default is visible).
 * specialComponent – The special component to make this component.  May be null.  If set, special logic will be applied that is per-component.
 * clickAction – The action to perform when this control is clicked.
 >* variable – The variable to act on.
