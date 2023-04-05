@@ -25,7 +25,7 @@ Value modifiers perform arithmetic or math and returns an output value. Useful f
 
 * parameter4 – A constant value used in these types: `parabolic`.
 
-* conditions – Only if type is `conditions`. A list of [[conditions|Pack Making JSON Conditions]] to use for this valueModifier. runs `trueCode` if all conditions are true, else `falseCode`
+* conditions – Only if type is `conditions`. A list of [[conditions|Pack Making JSON Conditions]] to use for this valueModifier. Runs `trueCode` if all conditions are true, else `falseCode`
 
 * trueCode – A list of [[value modifiers|Pack Making JSON ValueModifiers]] to run if `conditions` is true.
 
