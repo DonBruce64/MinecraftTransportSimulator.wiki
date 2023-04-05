@@ -15,6 +15,14 @@ Conditions, as the name suggests, are used to check if a variable(s) meet certai
   | `bounds_var`  | `variable1 < input < variable2`   | True if `input` is greater than `variable1 ` **AND** if `input` is less than `variable2`  |
   | `conditions`  | -                                 | True if at least one of the entries in `conditons` is True                                |
 
-* variable1 - A variable name to be used in the checks.
+* variable1 - A variable name used in these checks: `match_var`, `greater_var`, `bounds_var`.
 
-* variable2 - A variable name to be used in the checks.
+* variable2 - Like `variable1`, but only used in these checks: `bounds_var`.
+
+* parameter1 - A constant value used in these checks: `match`, `greater`, `bounds`.
+
+* variable2 - Like `parameter1`, but only used in these checks: `bounds`.
+
+* conditions - Only if type is `conditions`. A list of [[conditions|Pack Making JSON Conditions]] to use for this condition.
+
+* invert - If `true`, inverts the logic of this condition. For example, if `type` is `greater` and `invert` is `true`, then the logic is `input < parameter1`.
