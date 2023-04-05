@@ -15,6 +15,6 @@ Conditions, as the name suggests, are used to check if a variable(s) meet certai
   | `bounds_var`  | `variable1 < input < variable2`   | True if `input` is greater than `variable1 ` **AND** if `input` is less than `variable2`  |
   | `conditions`  | -                                 | True if at least one of the entries in `conditons` is True                                |
 
-* variable1 - A variable name used in the checks.
+* variable1 - A variable name to be used in the checks.
 
-* variable2 - A variable name used in the checks.
+* variable2 - A variable name to be used in the checks.
