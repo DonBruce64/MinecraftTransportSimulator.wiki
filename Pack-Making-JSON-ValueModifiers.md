@@ -1,4 +1,4 @@
-Value modifiers perform arithmetic or math and returns an output value. Useful for when you need to increase volume and pitch using variables and other values.
+Value modifiers perform arithmetic or math and returns an output value. Used for if you need to increase sound volume or pitch using variables and other values.
 
 # Value Modifier Parameters
 
