@@ -189,6 +189,8 @@ All effector parameters are contained in the `effector` sub-section as follows:
 > * plow: Turns dirt and grass into farmland, and coarse dirt into dirt.
 > * snowplow: Removes snow wherever it touches.  Does NOT create snowballs to prevent lag.
 > * drill: Removes blocks matching the parameters from the world when touched.
+> * placer: Tries to place blocks from linked inventories.  Will only place blocks into air, so combine with a drill if you want to replace blocks.
 * drillHardness – How hard a block the effector can break.  Only valid for drills.  [Link to Vanilla hardness chart.](https://minecraft.fandom.com/wiki/Module:Hardness_values)
 * drillSpeed – How fast a drill can break a block at the specified hardness.  Softer blocks will break quicker.
 * drillDurability – "How many blocks the drill can break before it itself breaks.
+* placerDelay - The delay, in ticks, between placer placing operations.  Used to cut down on placement spam for some applications.
