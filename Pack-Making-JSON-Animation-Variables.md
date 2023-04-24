@@ -1,5 +1,7 @@
 Below is a listing of all animation variables currently supported in MTS.  Note that binary variables (those with a state of either 0 or 1), may be prefixed with a `!` symbol to get the inverted state of them.  For example `!horn` would be 1 if the horn is off, and 0 if the horn is on.
 
+Properties that are marked with * can be modified using variableModifiers too, for more advanced functionality!
+
 # Global Variables
 These variables work on anything you create.
 
@@ -58,8 +60,8 @@ These variables are available only on vehicles.
 
 |Variable|0|1|Note|
 |-|-|-|-|
-|`autopilot_present`|Else|The vehicle has an autopilot or cruise control option||
-|`autopilot_active`|Else|Autopilot or cruise control is active||
+|`autopilot_present`*|Else|The vehicle has an autopilot or cruise control option||
+|`autopilot_active`*|Else|Autopilot or cruise control is active||
 |`door`|Else|Parking brake off AND vehicle unlocked||
 |`engines_on`|Else|At least one engine is switched on.|Does not mean the engine is running, just that it is switched on.|
 |`engines_starting`|Else|At least one engine has a starter engaged.||
@@ -83,14 +85,14 @@ These variables are available only on vehicles.
 |`acceleration`|Change in velocity of the vehicle|
 |`aileron`|Current aileron angle, between ±25 degrees|Positive when rolling clockwise.|
 |`altitude`|How high this vehicle is, in blocks|Affected by the config setting seaLvlOffset, which will reduce this value so 0 is at sea level.|
-|`autopilot`|Current auto-pilot (or cruise control) setting for the vehicle|For aircraft, this is the altitude set for holding.  For all other vehicles, this is the speed set for cruise control.|
+|`autopilot`*|Current auto-pilot (or cruise control) setting for the vehicle|For aircraft, this is the altitude set for holding.  For all other vehicles, this is the speed set for cruise control.|
 |`beacon_bearing_setpoint`|The bearing of the selected beacon, in degrees|
 |`beacon_bearing_delta`|The delta between the aircraft’s bearing, and the beacon’s bearing, in degrees|
 |`beacon_direction`|The angle to the selected beacon, in degrees|
 |`beacon_glideslope_setpoint`|The glideslope of the selected beacon|
 |`beacon_glideslope_actual`|The glideslope of the vehicle, to the selected beacon|
 |`beacon_glideslope_delta`|The difference between the selected beacon glideslope, and the vehicle’s actual glideslope|
-|`brake`|Current brake / Full brake||
+|`brake`*|Current brake / Full brake||
 |`electric_power`|Current level of electric power in the vehicle|Vehicles start with 12V, but can go up to 14V when running, or 0V when dead.|
 |`electric_usage`|Current Electric usage, in V per second|
 |`elevator`|Current elevator angle, between ±25 degrees|Positive when pitching up.|
@@ -98,9 +100,9 @@ These variables are available only on vehicles.
 |`flaps_setpoint`|Current command to the flaps, in degrees|
 |`fuel`|Fuel currently in the vehicle / Total fuel capacity|
 |`heading`|Yaw with a different format, between 1 and 360 degrees|Increases in the clockwise direction, like real-world headings. By default, 360 represents South to be in line with the Minecraft “0” heading you see in the F3 screen. To change to the real-world North = 360 system, set north360 to “true” in the config. Use this for text objects representing vehicle heading.|
-|`input_aileron`|Current aileron input, between ±25 degrees|Positive when rolling clockwise.|
-|`input_elevator`|Current rudder input, between ±25 degrees|Positive when pitching up.|
-|`input_rudder`|Current rudder input, between ±45 degrees|Positive when turning right.|
+|`input_aileron`*|Current aileron input, between ±25 degrees|Positive when rolling clockwise.|
+|`input_elevator`*|Current rudder input, between ±25 degrees|Positive when pitching up.|
+|`input_rudder`*|Current rudder input, between ±45 degrees|Positive when turning right.|
 |`lift_reserve`|How much lift this vehicle has, unit-less|Stall occurrs at about -17 when no flaps are deployed, 0 indicates that the plane has no lift at all. In level flight this value will be positive as the plane is generating lift.|
 |`mass`|The mass of the vehicle.  This includes all parts, cargo, players, etc.|
 |`missile_#_direction`|Direction of an incoming missile relative to the direction the vehicle's heading, in degrees|0 is straight forward, and increases counter-clockwise. The number # is ordered by how close they are to the vehicle, increasing from close to far.|
@@ -114,7 +116,7 @@ These variables are available only on vehicles.
 |`speed`|Current speed of the vehicle, in blocks/second|Will return a positive value, even if the vehicle is going backwards.|
 |`speed_scaled`|'speed' divided by the speed factor|This variable outputs speed that is scaled with the speed factor, useful for when you want consistency between different speed factors.|
 |`speed_factor`|Rather than outputting the current vehicle speed, this variable outputs the server's current _speedfactor_, useful for adjusting and rebalancing things via VMs, or whatever tickles your fancy!|Generally between 0.35 to 1.0. This is technically the Global Speedfactor multiplied by the Pack Speed Factor.|
-|`throttle`|Current throttle / Full throttle||
+|`throttle`*|Current throttle / Full throttle||
 |`trim_aileron`|Current aileron trim, between ±10 degrees|Same direction as aileron.|
 |`trim_elevator`|Current elevator trim, between ±10 degrees|Same direction as elevator.|
 |`trim_rudder`|Current rudder trim, between ±10 degrees|Same direction as rudder.|
@@ -174,9 +176,9 @@ These variables are used on parts.  The part to use them on must be specified as
 |`engine_starter_hand`|Else|Engine is crank-started by hand||
 |`engine_running`|Engine off|Engine running and consuming fuel||
 |`engine_powered`|Engine stationary|Engine spinning||
-|`engine_shift_up`|Else|Engine needs to try to up-shift this tick|Is set to 0 after the tick (and possible up-shift operation) completes.|
-|`engine_shift_down`|Else|Engine needs to try to down-shift this tick|Is set to 0 after the tick (and possible down-shift operation) completes.|
-|`engine_shift_neutral`|Else|Engine needs to try to shift into neutral this tick|Is set to 0 after the tick.|
+|`engine_shift_up`*|Else|Engine needs to try to up-shift this tick|Is set to 0 after the tick (and possible up-shift operation) completes.|
+|`engine_shift_down`*|Else|Engine needs to try to down-shift this tick|Is set to 0 after the tick (and possible down-shift operation) completes.|
+|`engine_shift_neutral`*|Else|Engine needs to try to shift into neutral this tick|Is set to 0 after the tick.|
 |`engine_jumper_cable`|Else|Engine connected to another engine via a jumper cable||
 |`engine_backfired`|Else|Engine has backfired this tick|Is set to 0 after the tick.|
 
