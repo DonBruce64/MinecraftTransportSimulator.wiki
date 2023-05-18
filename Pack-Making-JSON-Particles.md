@@ -12,8 +12,18 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 * spawnEveryTick - Forces this particle to spawn every tick it is active.  Useful for constant particle flows, like smoke.
 * isBright - If true, this particle will ignore lighting and will render bright at all times.  Useful for muzzle flashes and sparks.
 * spawningOrientation - Defines, what the particle is supposed to spawn relative to:
-> * entity - Particle spawns relative to the entity that spawned it.
-> * world - Particle spawns relative to the world and ignores entity orientation.
+> * `entity` - Particle spawns relative to the entity that spawned it.
+> * `world` - Particle spawns relative to the world and ignores entity orientation.
+
+* spawningOrientation - Defines, what the particle is supposed to face/rotate to:
+> * `fixed` - Particle does not rotate and orients as spawned.
+> * `player` - Particle rotates to always face the player.
+> * `yaxis` - Particle rotates to face the player, but only about the Y-axis.
+
+* 3D-Particles - These two parameters are required to make a particle render as a 3D object:
+> * `model` - You need to insert a path to your desired model here. Format: packID:path/to/model.obj
+> * `texture` - Like `model`, you need to provide a path to a texture for that model here. Format: packID:path/to/texture.png
+
 * randomTexture - Normally, textureList starts with the first texture.  Setting this true starts from a random spot.  If textureDelays is null, then it'll just pick a random texture and stick with it.  Otherwise, it will cycle as normal.
 * quantity - How many of this particle to spawn at a time. Defaults to 1.
 * duration - How long, in ticks, the particle should remain.  If not set, the age will be auto-calculated the same way it would be if spawned naturally in-game.
@@ -22,15 +32,21 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 * toTransparency - Like above, but tells the particle to gradually change from its initial transparency to this value.  If transparency is not set, this value is ignored.  If transparency is set, and this value is not set (or has a value of 0) then this defaults to 1.0.  Otherwise, it is used as-is.
 * scale - "How big to spawn each particle.  A value of 1.0 will result in 1 pixel of the particle texture per 1 pixel in-game.  This is the default if this is not set.
 * toScale - Like above, but tells the particle to gradually change from its initial scale to this value.  If scale is not set, this value is ignored.  If scale is set, and this value is not set (or has a value of 0) then this defaults to 1.0.  Otherwise, it is used as-is.
-* spreadFactorHorizontal - How much off-zero the particle will be when spawned, in the plane perpendicular to the initial velocity.  (e.g, if the initial velocity is up, then the XZ plane, if forwards, then the plane perpendicular to that direction).  Higher values have higher spread.  This is per-particle, so if quantity is 10 they will all have different spread.  A value of 0 will give the particle a default spread akin to Vanilla smoke particles, so if you don't want any spread whatsoever you will need to set it to a very small value like 0.0001.
-* spreadFactorVertical - Like spreadFactorHorizontal, just in the direction of the particle's initial velocity.
+* hitoxSize - The size of the particles hitbox, in blocks. The default size is 0.2.
 * texture - Normally particles use built-in textures.  However, one can specify a texture sheet to use if they wish.  Format is packID:path/to/texture.
 * textureList - If you want your particle to have multiple textures, you can specify the texture PNG files to use here.  The delay between each texture segment is goverend by the textureDelay variable, if it is set.  If you delay past the last texture, the cycle repeats.
 * textureDelay - A list of delays between cycling to the next texture.  If the end of this list is reached, the delay sequence will repeat from the start of the list.
 * color - A [[Color Value|Pack Making JSON Colors]] representing the particle's color.  Defaults to white if not set, which essentially does no color modification.
 * toColor - Like above, but tells the particle to gradually change from its initial color to this value.  Defaults to be the same as the initial color if not set.
+* colorList - If you want your particle to have multiple colors, you can specify the colors to use here.  The delay between each color is goverend by the colorDelay variable, if it is set.  If you delay past the last color, the cycle repeats.
+* colorDelays - A list of delays between cycling to the next color.  If the end of this list is reached, the delay sequence will repeat from the start of the list.
+* randomColor - Normally, colorList starts with the first color.  Setting this true starts from a random spot.  If colorDelays is null, then it'll just pick a random color and stick with it.  Otherwise, it will cycle as normal.
+* distance - distance of particles spawned in blocks. Its like spawnEveryTick but on stereoids. Useful for allowing even fast moving objects like jets and rockets to have a seamless particle trail.
 * pos - The position where this particle should be spawned relative to the spawning object.  May be left out if the particle should spawn at the same position.
-* rot - The rotation to rotate this particle to.  Has no effect if axisAligned is false, as particles normally rotate to face the player.
+* rot - The rotation to rotate this particle to.  Only has an effect for FIXED orientation particles, as do all other rotational parameters.
+* rotationRandomness - These angles [x,y,z] (in degrees) will be randomly added to rot, multipled by a random value between -1 and 1. 
+* rotationVelocity - The angles [x,y,z] in degrees to rotate this particle by every tick.
+* spreadRandomness - This velocity [x,y,z] will be randomly added to the initialVelocity, multipled by a random value between -1 and 1.
 * initialVelocity - The initial velocity of the particle, where +Z is straight ahead relative to the thing that is producing it.  May be omitted to make a particle that doesn't spawn with any initial velocity except the velocity of the object spawning it.
 * movementVelocity - The velocity to apply every tick to the particle.  This can be used to make smoke float up, oil drip down, etc.  If not set, the default particle velocity is used.
 * terminalVelocity - The max velocity this particle can have in any axis.  Used to prevent particles from going to fast if they move a long way.  If not set, velocity will be assumed to be infinite.
