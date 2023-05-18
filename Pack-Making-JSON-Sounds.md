@@ -17,3 +17,4 @@ Sounds are what they sound like.  Entries here are sounds this object will play 
 * middleDistanceVolume - The volume of the sound at the middle distance. Input any value between 1-0. 1 = Maximum Volume.
 * maxDistance – The maximum distance as to where this sound can be heard.  If minDistance is set to 0, then the sound will have its volume scaled to be 100% at the origin, and 0% at this distance.  If minDistance is included, then no scaling will be performed.  If this and minDistance are left out, 0-64 is used.
 * maxDistanceVolume - The volume of the sound at the maximum distance. Input any value between 1-0. 1 = Maximum Volume.
+![2023_05_19_00q_Kleki](https://github.com/DonBruce64/MinecraftTransportSimulator/assets/97041048/60659608-a27a-414f-8e54-a6aa2fb5e6d4)
