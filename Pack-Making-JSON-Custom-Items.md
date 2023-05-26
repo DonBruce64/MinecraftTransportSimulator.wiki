@@ -23,6 +23,7 @@ The `item` section is common to all items, and has the following parameters:
 > * fuel_hose – Creates an item that functions like a fuel hose.
 > * jumper_cables – Creates an item that functions like jumper cables.
 > * jumper_pack – Creates an item that functions like a jumper pack.
+> * repair_pack – Creates an item that functions like a repair pack.
 > * y2k_button – Creates an item that functions like a Y2K button.
 
 # Booklet
@@ -53,3 +54,8 @@ This section is only present on food items.  It has the following parameters:
 This section is only present on weapons.  It has the following parameters:
 * attackDamage – How much damage this weapon will inflict when it hits an entity.
 * attackCooldown – How long, in ticks, between each strike of this weapon.
+
+# Repair
+This section is only present on repair packs.  It has the following parameters:
+* canRepairTotaled – Normally, repair packs cannot repair totaled vehicles.  This allows them to do so.
+* attackCooldown – How much damage this repair pack removes, in % total health.  Cannot be more than 100.
