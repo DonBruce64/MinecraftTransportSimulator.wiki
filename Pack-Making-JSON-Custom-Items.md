@@ -47,7 +47,6 @@ This section is only present on food items.  It has the following parameters:
 * timeToEat – How long, in ticks, it takes to eat this food item.
 * hungerAmount – How much hunger this food item fills.  Must be a whole number.
 * saturationAmount – How much saturation this food has.  May be a decimal.
-* saturationAmount – How much saturation this food has.  May be a decimal.
 * effects – A optional list of [[effects|Pack Making JSON Potion Effects]].
 
 # Weapon
