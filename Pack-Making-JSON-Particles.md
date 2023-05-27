@@ -6,19 +6,20 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 > * `bubble` – The standard bubble particle.  Slowly floats up in water.  De-spawns when in air.
 > * `break` – Block breakage particles, spawned to match the texture of the block below the particle's spawning location.
 > * `generic` – A generic particle.  Doesn't have any pre-defined movement except some of the default randomness in initial velocity and age all particles have.  Useful if you want to make particles that have specific movement that doesn't fix existing types.
+* spawningOrientation - Defines, what the particle is supposed to spawn relative to:
+> * `entity` - Particle spawns relative to the entity that spawned it.
+> * `world` - Particle spawns relative to the world and ignores entity orientation.
+* renderingOrientation - Defines, what the particle is supposed to face/rotate to:
+> * `fixed` - Particle does not rotate and orients as spawned. Can be rotated with "rot": [x,y,z].
+> * `player` - Particle rotates to always face the player.
+> * `yaxis` - Particle rotates to face the player, but only about the Y-axis.
+
 * activeAnimations - A listing of [[conditions|Pack Making JSON Conditions]] for determining if this particle should spawn.  Particles will only spawn when they first become active, unless spawnEveryTick is set.
+
 
 # Optional Parameters
 * spawnEveryTick - Forces this particle to spawn every tick it is active.  Useful for constant particle flows, like smoke.
 * isBright - If true, this particle will ignore lighting and will render bright at all times.  Useful for muzzle flashes and sparks.
-* spawningOrientation - Defines, what the particle is supposed to spawn relative to:
-> * `entity` - Particle spawns relative to the entity that spawned it.
-> * `world` - Particle spawns relative to the world and ignores entity orientation.
-
-* spawningOrientation - Defines, what the particle is supposed to face/rotate to:
-> * `fixed` - Particle does not rotate and orients as spawned.
-> * `player` - Particle rotates to always face the player.
-> * `yaxis` - Particle rotates to face the player, but only about the Y-axis.
 
 * 3D-Particles - These two parameters are required to make a particle render as a 3D object:
 > * `model` - You need to insert a path to your desired model here. Format: packID:path/to/model.obj
