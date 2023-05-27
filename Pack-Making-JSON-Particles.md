@@ -21,6 +21,7 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 * spawnEveryTick - Forces this particle to spawn every tick it is active.  Useful for constant particle flows, like smoke.
 * isBright - If true, this particle will ignore lighting and will render bright at all times.  Useful for muzzle flashes and sparks.
 * stopsOnGround - If true, this particle will immediately freeze all movement the moment its hitbox touches any block. Useful for things that should stay on the ground a litte longer like spent casings.
+* groundSounds - A random sound from this list of sounds will play when the particle stops on the ground / when stopsOnGround is true.  Format for each entry is [packID:soundName]
 
 * 3D-Particles - These two parameters are required to make a particle render as a 3D object:
 > * `model` - You need to insert a path to your desired model here. Format: packID:path/to/model.obj
