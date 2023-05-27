@@ -20,8 +20,7 @@ While every part type has its own section, this section is common to all parts. 
 * benchTexture - This parameter is optional.  If included, then the model will be rendered with this texture in the part bench, even if it has a different one defined or uses the vehicle texture.
 * canBeRemovedByHand – If true, this part will be able to be removed by hand and without a wrench.  This also bypasses owner requirements (but not vehicle locking).  Useful for small parts like luggage that anyone should be able to remove at any time.
 * mustBeRemovedByScrewdriver - If true, this part will only be able to be removed with a screwdriver.
-* forwardsDamage - If true, this part will forward damage onto the vehicle it is on when hit by a bullet.  This will also cause the bullet to stop when it hits this part.  Engines ignore this behavior and always forward damage.
-* forwardsDamageMultiplier - The multiplier for forwarded damage.
+* forwardsDamageMultiplier - The multiplier for forwarded damage.  If set, this part will forward damage onto the vehicle it is on when hit.  This will also cause any bullets to stop when they hit this part.  Defaults to 1.0 for engines, 0.0 for other parts.
 * canBePlacedOnGround - If true, this part can be placed on the ground.  It will be placed axis-aligned when placed.
 * destroyable - If true, then when this part runs out of health it will be destroyed and removed rather than just become inoperable.
 * forceAllLinks - If true, this part will link to all parts that it could possibly link to, no matter if they are specified in their linkedParts.
