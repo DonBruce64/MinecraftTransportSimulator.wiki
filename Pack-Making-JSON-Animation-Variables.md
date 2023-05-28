@@ -443,7 +443,7 @@ These variables are used on bullets.  Mainly for spawning hit particles.
 |`bullet_hit`|Bullet flying|Bullet hits something|This can be a block, entity, vehicle, etc.|
 |`bullet_hit_block`|Else|Bullet hits a block|At this time the bullet will be considered to be at the location of the block, which puts it at the very bottom of it due to how block coordinates are structured.  Therefore, any particles spawned should have at LEAST a y-offset of 1, and likely more.|
 |`bullet_hit_entity`|Else|Bullet hits an entity|This does not include vehicles, only mobs and players and other "soft" targets.|
-|`bullet_hit_part`|Else|Bullet hits a part on a vehicle|This can be an engine, tire, wheel, etc.|
+|`bullet_hit_vehicle`|Else|Bullet hits a vehicle or a part on a vehicle||
 |`bullet_hit_armor`|Else|Bullet hits an armor box on a vehicle||
 |`bullet_hit_burst`|Else|Bullet has timed out and is performing its air-burst logic. |This is not the standard age timeout, rather, this is the JSON-defined parameter.|
 
