@@ -10,8 +10,8 @@ The `variableModifiers` section appears in any JSON that uses animation variable
   * `translation` animations with the x-axis will multiply the variable value by the current modified variable value.
   * `translation` animations with the y-axis will add the variable value to the modified variable.
   * `translation` animations with the z-axis will set the modified variable to that value, overriding any prior transform operations.
-  * `translation` animations with the x-axis AND y-axis will multiply the variable value by the current modified variable value raised to the power of y.
-  * `translation` animations with the y-axis AND z-axis will multiply the variable value by the current modified variable value raised to the power of z.
+  * `translation` animations with the x-axis AND y-axis will multiply the variable raised to the power of y value by the current modified variable value.
+  * `translation` animations with the y-axis AND z-axis will add the variable value raised to the power of z by the current modified variable value.
   * `visibility` animations will completely disable the modifier if they are false.
   * `inhibitor` and `activator` work the same as in normal animations.
   * `rotation` animations will multiply the current modified variable value by `xsin(V+X) + ycos(V+Y) + ztan(V+Z)` where `[x, y, z]` is the axis, `[X, Y, Z]` is the centerPoint, and V is the variable value.  Adding an `"inverted": true` will inverse the trig functions.
