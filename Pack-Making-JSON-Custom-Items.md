@@ -57,4 +57,4 @@ This section is only present on weapons.  It has the following parameters:
 # Repair
 This section is only present on repair packs.  It has the following parameters:
 * canRepairTotaled – Normally, repair packs cannot repair totaled vehicles.  This allows them to do so.
-* amount – How much damage this repair pack removes, in % total health.  Cannot be more than 100.
+* amount – How much health repair pack restores.
