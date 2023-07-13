@@ -89,6 +89,7 @@ These variables are available only on vehicles.
 |`beacon_bearing_setpoint`|The bearing of the selected beacon, in degrees|
 |`beacon_bearing_delta`|The delta between the aircraft’s bearing, and the beacon’s bearing, in degrees|
 |`beacon_direction`|The angle to the selected beacon, in degrees|
+|`beacon_distance`|The distance to the selected beacon, in blocks|
 |`beacon_glideslope_setpoint`|The glideslope of the selected beacon|
 |`beacon_glideslope_actual`|The glideslope of the vehicle, to the selected beacon|
 |`beacon_glideslope_delta`|The difference between the selected beacon glideslope, and the vehicle’s actual glideslope|
@@ -253,6 +254,8 @@ These variables are used on parts.  The part to use them on must be specified as
 |`gun_lockedon_angle`|The vertical angle of the locked on target, in degrees, relative to where the gun is pointed|
 |`gun_lockedon_leadpoint_direction`|The horizontal angle of the point to aim to to hit the locked on target, in degrees, relative to where the gun is pointed.|
 |`gun_lockedon_leadpoint_angle`|The vertical angle of the point to aim to to hit the locked on target, in degrees, relative to where the gun is pointed.|
+|`gun_lockedon_leadangle_x`|The angle, in degrees, in the global xz plane you need to lead to hit the target.|
+|`gun_lockedon_leadangle_y`|The angle, in degrees, in the global y-axis you need to lead to hit the target.|
 |`gun_lockedon_distance`|The straight-line distance between the gun and it's locked target.|
 |`gun_bullet_x`|The x-position of the bullet just fired, in the gun's coordinate system.|
 |`gun_active_muzzlegroup`|Current active muzzle group on this gun|Incremented as muzzle groups are cycled though. Will just stay at 1 for guns with only one muzzle group.|
