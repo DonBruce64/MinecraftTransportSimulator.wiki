@@ -18,6 +18,8 @@ Bullets inherit the following core JSON sections:
 > * passive -(unimplemented) Doesn't need a prior target lock to guide. If a valid target gets into the seeker's FOV, it will guide to the first thing it sees or closest thing it sees if multiple targets are present.
 > * semi_active - Requires a prior lock to guide. However, the shooter must retain a lock throughout the bullet's flight or guidance will cease.
 > * active - Default Method. Guides to whatever the gun was locked on to at the moment of firing.
+* seekerRange – How far away the bullet will be able to maintain a lock on a target once fired.
+* seekerMaxAngle – Angle in degrees from the bullet's orientation that it will still be able to see a target. If caught outside, lock will be broken.
 * isHeat - If true, then this bullet will be considered a HEAT bullet and will use the HEAT armor value on any [[collision boxes|Pack Making JSON CollisionGroups]] it finds.  If that value isn't defined, it will just use the normal armor value.
 * quantity – How many bullets are in the bullet item crafted at the bullet bench. Because nobody wants to have to craft 500 bullets one by one...
 * diameter – The diameter of the bullet.  This determines what guns can fire it, as well as the damage it inflicts.
