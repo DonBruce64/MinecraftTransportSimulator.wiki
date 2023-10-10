@@ -195,7 +195,9 @@ These variables are used on parts.  The part to use them on must be specified as
 |`engine_driveshaft_cos`|cos(`engine_driveshaft_rotation`°)|Useful for reciprocating parts that move back and forth. Can be suffexed with `_#` to shift the _input_ to the trig function.|
 |`engine_rpm`|Current RPM of the engine||
 |`engine_rpm_max`|The max RPM of the engine||
-|`engine_rpm_safe`|The max safe RPM of the engine||
+|`engine_rpm_idle`|The RPM at which this engine idles at||
+|`engine_rpm_start`|The RPM at which this engine starts up when its magnetos are on||
+|`engine_rpm_stall`|The RPM at which this engine is running too slow and stalls out||
 |`engine_rpm_revlimit`|The max rev limiter RPM of the engine|Reports -1 if engine does not have a rev limiter.|
 |`engine_rpm_percent`|`engine_rpm` / `engine_rpm_max`|This value should be between 0 and 1.|
 |`engine_rpm_percent_safe`|`engine_rpm` / `engine_rpm_safe`|Allows showing unsafe RPM percentages as those greater than 100%. This value should be roughly between 0 and 1.1.|
@@ -206,9 +208,11 @@ These variables are used on parts.  The part to use them on must be specified as
 |`engine_fuel_flow`|The fuel flow to the engine, in buckets/minute||
 |`engine_fuel_remaining`|The percentage of rocket fuel left in this rocket.  0 for non-rocket engines.||
 |`engine_temp`|The engine temperature, in Celsius|30C /86F is the cold start temp, under which revving an engine fast will cause damage. 115.5C/240F is the overheat temp #1 at which point engine damage starts to occur and smoke starts forming. 121.1C/250F is the point at which larger smoke appears and engine damage becomes more rapid. At 132C/270F engines experiences critical failure and blow up.|
+|`engine_temp`|The ambient temperature of the biome this engine currently resides in||
 |`engine_pressure`|The current pressure, in PSI|For combustion engines, this is the oil pressure, with values before 40PSI causing damage. For steam engines, this is the boiler pressure.|
 |`engine_gear`|The current gear of the engine|Valid only for engines that have gears (not aircraft).  Will be 0 if the vehicle is in neutral, and -1 if the vehicle is in reverse.|
 |`engine_hours`|The number of hours accumulated on the engine||
+|`engine_starter_power`|How much the engine's starter will increase the RPM every 4 ticks||
 ### Special Variables
 
 * `engine_gearshift` - Is always 0 degrees when in neutral gear.  Is -5 degrees when in reverse for manuals, -15 for automatics.  For automatics, is +15 degrees when in forwards gear.  For manuals, increments 5 degrees for every gear.  e.g., gear 4 is 20 degrees.
@@ -246,6 +250,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |`gun_windup_time`|Current gun windup time value|Goes from 0 to the gun’s set windup time as the gun winds up.|
 |`gun_windup_rotation`|Rotational value for windup|Incremented by the current gun_windup_time every tick. For example, a gun with a windupTime of 20 will have this variable increment by 20 each tick when fully wound-up. Useful for animating the rotating barrel of wound-up guns.|
 |`gun_ammo_count`|Current gun ammo count|Does NOT take ammo stored in crates in the vehicle that this gun could pull from into account. This is only the gun's internal ammo count.|
+|`gun_ammo_count_reloading`|How much ammo is being loaded into the gun|Does NOT equal to `gun_ammo_count`, and is 0 when the gun is not reloading.|
 |`gun_ammo_percent`|`gun_ammo_count` / Total ammo capacity||
 |`gun_lockedon_x`|The x coordinate of where the gun is currently locked-on to.|
 |`gun_lockedon_y`|The y coordinate of where the gun is currently locked-on to.|
