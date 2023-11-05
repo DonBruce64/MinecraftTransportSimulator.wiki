@@ -22,6 +22,8 @@ These variables work on anything you create.
 |`damage_totaled`|Else|Entity is completely out of health|
 |`config_simplethrottle`|simpleThrottle is false|simpleThrottle is true|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
 |`config_innerwindows`|innerWindows is false|innerWindows is true|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
+|`radar_detected`|Else|A radar is tracking this vehicle.|
+|`radar_X_detected`|Else|Radar X is tracking this vehicle.|This is for only the Xth radar tracking.  If X=2, and you have 1 radar tracking, it will be 0.  If you have 2+ radars tracking, it will be 1.|
 
 
 ### Analog Variables
@@ -39,6 +41,8 @@ These variables work on anything you create.
 |`damage_percent`|The percentage of damage accumulated on this entity with respect to its health.||
 |`collision_X_damage`|Damage accumulated on the Xth collision group of this entity||
 |`random`|A random number picked between 0 and 1|Updates every tick and is separate between serverside and clientside, so AVOID using this for parts animations of any kind.||
+|`radar_X_distance`|The distance between the entity this is on, and the Xth radar tracking this vehicle.|||
+|`radar_X_direction`|The angle between the entity this is on, and the Xth radar tracking this vehicle.||
 |`radar_aircraft_X_distance`|The distance between the entity this is on, and the X nearest aircraft|||
 |`radar_aircraft_X_direction`|The angle between the entity this is on, and the X nearest aircraft|||
 |`radar_aircraft_X_speed`|The speed of the X nearest aircraft|||
