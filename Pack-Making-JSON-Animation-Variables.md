@@ -212,7 +212,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |`engine_fuel_flow`|The fuel flow to the engine, in buckets/minute||
 |`engine_fuel_remaining`|The percentage of rocket fuel left in this rocket.  0 for non-rocket engines.||
 |`engine_temp`|The engine temperature, in Celsius|30C /86F is the cold start temp, under which revving an engine fast will cause damage. 115.5C/240F is the overheat temp #1 at which point engine damage starts to occur and smoke starts forming. 121.1C/250F is the point at which larger smoke appears and engine damage becomes more rapid. At 132C/270F engines experiences critical failure and blow up.|
-|`engine_temp`|The ambient temperature of the biome this engine currently resides in||
+|`engine_temp_ambient`|The ambient temperature of the biome this engine currently resides in||
 |`engine_pressure`|The current pressure, in PSI|For combustion engines, this is the oil pressure, with values before 40PSI causing damage. For steam engines, this is the boiler pressure.|
 |`engine_gear`|The current gear of the engine|Valid only for engines that have gears (not aircraft).  Will be 0 if the vehicle is in neutral, and -1 if the vehicle is in reverse.|
 |`engine_hours`|The number of hours accumulated on the engine||
