@@ -13,6 +13,7 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 > * `fixed` - Particle does not rotate and orients as spawned. Can be rotated with "rot": [x,y,z].
 > * `player` - Particle rotates to always face the player.
 > * `yaxis` - Particle rotates to face the player, but only about the Y-axis.
+> * `motion` - Particle rotates to face its motion.  Think bullets.
 
 * activeAnimations - A listing of [[conditions|Pack Making JSON Conditions]] for determining if this particle should spawn.  Particles will only spawn when they first become active, unless spawnEveryTick is set.
 
@@ -53,8 +54,10 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 * rotationRandomness - These angles [x,y,z] (in degrees) will be randomly added to rot, multipled by a random value between -1 and 1. 
 * rotationVelocity - The angles [x,y,z] in degrees to rotate this particle by every tick.
 * spreadRandomness - This velocity [x,y,z] will be randomly added to the initialVelocity, multipled by a random value between -1 and 1.
+* relativeInheritedVelocityFactor - The factor of which to inherit the spawning velocity of the thing that is producing it, where +Z is straight ahead relative to the thing that is producing it.  If left out, no inherited velocity is assumed.
 * initialVelocity - The initial velocity of the particle, where +Z is straight ahead relative to the thing that is producing it.  May be omitted to make a particle that doesn't spawn with any initial velocity except the velocity of the object spawning it.
-* movementVelocity - The velocity to apply every tick to the particle.  This can be used to make smoke float up, oil drip down, etc.  If not set, the default particle velocity is used.
+* movementVelocity - The velocity to apply every tick to the particle.  This can be used to make smoke float up, oil drip down, etc.  If this and relativeMovementVelocity is not set, the default particle velocity is used.
+* relativeMovementVelocity - The velocity to apply every tick to the particle, relative the the particle itself.  This differs from movementVelocity, which is relative to the world.
 * terminalVelocity - The max velocity this particle can have in any axis.  Used to prevent particles from going to fast if they move a long way.  If not set, velocity will be assumed to be infinite.
 * subParticles - A list of subParticle objects.  Each object consists of the following parameters:
 > * time - How many ticks after this particle has been active, should the subParticle be spawned.
