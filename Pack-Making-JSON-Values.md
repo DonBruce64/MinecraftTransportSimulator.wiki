@@ -1,0 +1,4 @@
+Sometimes you need a variable to stay at just one value, or you may find it needs to be modifiable yet starting as if it'd been activated. These allow you to define them as such, though they're not to be confused with the more versatile [variable modifiers](https://github.com/DonBruce64/MinecraftTransportSimulator/wiki/Pack-Making-JSON-Variable-Modifiers)!
+
+* `constantValues` - A listing of variable names along with the values at which they'll always report. Can be set to any value and they're also definable on [part slots](https://github.com/DonBruce64/MinecraftTransportSimulator/wiki/Pack-Making-JSON-Part-Slots), in which case their value will override any defined within its main section.
+* `initialVariables` - Variables that will be set upon this vehicle or part's initial placement. Does not run afterwards, and their default values cannot be set to anything other than 1.
