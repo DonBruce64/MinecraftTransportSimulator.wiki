@@ -86,6 +86,7 @@ It's a device, that touches the ground.  Therefore, it's a ground device part.  
 * flatHeight – If set, then this part can go “flat”, and the height of the part will be set to this.  This also reduces the friction it provides.
 * motiveFriction\* – How much friction this part has for forwards movement. Used in cars to determine how much grip wheels have with the ground and if they should spin out, and used with all vehicles when brakes are applied to determine how much force they should be able to apply.
 * lateralFriction\* – How much friction this part has for sideways movement. Used during turning operations to determine how much the vehicle will skid sideways when turning at speed.
+* wetFrictionPenalty – How much friction this part has for sideways movement. Used during turning operations to determine how much the vehicle will skid sideways when turning at speed.
 * extraCollisionBoxOffset – If set, this part will create an extra collision box offset in the +Z direction by this amount when placed on a vehicle.  This collision box will have all the same properties as this part (wheel, floating, friction, etc.).  Useful for longer parts like pontoons or helicopter landing skids.  Note that if this parameter is set in the vehicle JSON the vehicle value will override this value.
 * spacing – Used only for treads.
 * treadOrder – The object order to render for the treads.  Allows rendering of patterned tread links with multiple objects in the same model, rendering in the defined sequence.  Used only if isTread is true.
