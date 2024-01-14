@@ -19,6 +19,7 @@ These variables work on anything you create.
 |-|-|-|-|
 |`text_x_present`|No text is present in slot 'x'.|At least 1 character of text is in the slot.|Will return 0 if specified on something that doesn't have text or if the slot index is higher than the number of text slots.|
 |`inliquid`|Else|Entity is in liquid||
+|`random_flip`|A random number picked between either 0 or 1, binary instead of analog.|Updates every tick and is separate between serverside and clientside, so AVOID using this for parts animations of any kind.||
 |`damage_totaled`|Else|Entity is completely out of health|
 |`config_simplethrottle`|simpleThrottle is false|simpleThrottle is true|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
 |`config_innerwindows`|innerWindows is false|innerWindows is true|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
@@ -40,7 +41,7 @@ These variables work on anything you create.
 |`damage`|Damage accumulated on this entity||
 |`damage_percent`|The percentage of damage accumulated on this entity with respect to its health.||
 |`collision_X_damage`|Damage accumulated on the Xth collision group of this entity||
-|`random`|A random number picked between 0 and 1|Updates every tick and is separate between serverside and clientside, so AVOID using this for parts animations of any kind.||
+|`random`|A random decimal number picked between 0.0 and 1.0|Updates every tick and is separate between serverside and clientside, so AVOID using this for parts animations of any kind.||
 |`radar_X_distance`|The distance between the entity this is on, and the Xth radar tracking this vehicle.|||
 |`radar_X_direction`|The angle between the entity this is on, and the Xth radar tracking this vehicle.||
 |`radar_aircraft_X_distance`|The distance between the entity this is on, and the X nearest aircraft|||
