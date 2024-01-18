@@ -25,7 +25,7 @@ These variables work on anything you create.
 |`config_innerwindows`|innerWindows is false|innerWindows is true|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
 |`radar_detected`|Else|A radar is tracking this vehicle.|
 |`radar_X_detected`|Else|Radar X is tracking this vehicle.|This is for only the Xth radar tracking.  If X=2, and you have 1 radar tracking, it will be 0.  If you have 2+ radars tracking, it will be 1.|
-|`terrain_blockmaterial_XXXXX`|Else|1 when the specific block material is below.  Essentially a combination of the position of terrain_distance, and the blockmaterial logic of blockmaterial_XXXXX  See both below.|
+|`terrain_blockmaterial_NAME`|Else|1 when the specific block material is below.  Essentially a combination of the position of terrain_distance, and the blockmaterial logic of blockmaterial_NAME  See both below.|
 
 
 ### Analog Variables
@@ -58,7 +58,11 @@ These variables work on anything you create.
 
 ### Special Variables
 * `XXX_YYY_ZZZ_cycle` – This variable cycles between 0 and 1 at the interval specified.  It is unique, in that it has different formatting than most.  The formatting consists of three different numbers: XXX, YYY, and ZZZ.  The first number, XXX, defines how many ticks the variable should be off from the start of the cycle.  The second number, YYY, defines how many ticks the variable should be on in the cycle after the XXX time.  The third number, ZZZ, defines how long the variable should be off before repeating.  As an example, a variable named 5_10_40_cycle would result in a variable that would be off for 5 ticks, then on for 10 ticks, then off for 40 ticks, for a total of a 55-tick cycle time.
-* `blockmaterial_XXXXX` - Returns 1 if the material at this position matches the material specified.  Valid materials are: `clay`, `dirt`, `glass`, `grass`, `gravel`, `ice`, `lava`, `leaves`, `metal`, `sand`, `snow,` `stone`, `water`, `wood`, and `wool`.  If the block isn't any of these materials, then it will be `normal`.
+* `blockmaterial_NAME` - Returns 1 if the material at this position matches the material specified.  Valid materials are:
+> * `clay` `leaves` `dirt` `glass` `grass` `gravel` `ice` `lava` `leaves` `metal` `sand` `snow` `stone` `wood` `wool`
+
+
+If the block isn't any of these materials, then it will be `normal`.
 
 # Vehicle Variables
 These variables are available only on vehicles.
