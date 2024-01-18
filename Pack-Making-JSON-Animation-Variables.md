@@ -124,7 +124,7 @@ These variables are available only on vehicles.
 |`road_angle_rear`|The angle between the vehicle, and the road it is on, for the rear set of ground devices.|0 when not on a road.|
 |`roll`|Current roll of the vehicle, in degrees|0 when level and increases when rolling clockwise.|
 |`rudder`|Current rudder angle, between ±45 degrees|Positive when turning right.|
-|`slip`|The amount of slip the vehicle is experiencing, unit-less|Dependent on how much the vehicle is "slipping" from its intended yaw direction, can be anywhere between -100 and 100 depending on which way it's slipping|
+|`slip`|The amount of slip the vehicle is experiencing, unit-less|Returns between -75 and 75 relative to which direction the vehicle is slipping from.|
 |`speed`|Current speed of the vehicle, in blocks/second|Will return a positive value, even if the vehicle is going backwards.|
 |`speed_scaled`|'speed' divided by the speed factor|This variable outputs speed that is scaled with the speed factor, useful for when you want consistency between different speed factors.|
 |`speed_factor`|Rather than outputting the current vehicle speed, this variable outputs the server's current _speedfactor_, useful for adjusting and rebalancing things via VMs, or whatever tickles your fancy!|Generally between 0.35 to 1.0. This is technically the Global Speedfactor multiplied by the Pack Speed Factor.|
