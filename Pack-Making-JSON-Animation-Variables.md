@@ -78,6 +78,8 @@ These variables are available only on vehicles.
 |`engines_starting`|Else|At least one engine has a starter engaged.||
 |`engines_running`|No engine running|Any engine running||
 |`flaps_moving`|Flaps at setpoint|Flaps moving to setpoint||
+|`flaps_increasing`|Flaps at setpoint|Flaps less than and moving to setpoint||
+|`flaps_decreasing`|Flaps at setpoint|Flaps greater than and moving to setpoint||
 |`fueling`|Else|Vehicle being fueled||
 |`gear_present`|Else|Vehicle has landing gear as defined by gearSequenceDuration being non-zero||
 |`gear_setpoint`|Down|Up|Current command to the landing gear.|
