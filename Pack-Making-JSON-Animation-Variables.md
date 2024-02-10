@@ -358,6 +358,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |Variable|0|1|Note|
 |-|-|-|-|
 |`effector_active`|Effector disabled|Effector active||
+|`effector_operated`|Else|Effector did a thing this tick.  Can be removing snow, planting seeds, plowing dirt, etc.||
 ### Analog Variables
 
 |Variable|Value|Note|
