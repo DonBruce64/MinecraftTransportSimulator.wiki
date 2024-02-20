@@ -9,6 +9,7 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 * spawningOrientation - Defines, what the particle is supposed to spawn relative to:
 > * `entity` - Particle spawns relative to the entity that spawned it.
 > * `world` - Particle spawns relative to the world and ignores entity orientation.
+> * `block` - Particle spawns relative to to the block position where the bullet that spawned it hit.  If the particle is asked to spawn by anything but a bullet that hits a block, it will not be spawned.
 * renderingOrientation - Defines, what the particle is supposed to face/rotate to:
 > * `fixed` - Particle does not rotate and orients as spawned. Can be rotated with "rot": [x,y,z].
 > * `player` - Particle rotates to always face the player.
