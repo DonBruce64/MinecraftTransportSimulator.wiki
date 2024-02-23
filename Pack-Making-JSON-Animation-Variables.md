@@ -172,6 +172,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |-|-|-|-|
 |`part_present`|Specified part empty|Specified part installed||
 |`part_ismirrored`|Part not Mirrored|Part Mirrored|A part is mirrored if it is mounted on the -X axis of a vehicle. If the part's slot on the parent has `inverseMirroring` set to true, this value will be inverted.|
+|`part_isonfront`|Part z position in JSON is <= 0|Part z position in JSON > 0||
 |`part_isspare`|Part is not a Spare|Part is a Spare|A part is spare when the part slot it is in has the `isSpare` definition.|
 |`part_onvehicle`|Else|Part is on a vehicle|This checks if the part is on a vehicle at all.  So it will be 1 if the part is on a part, but that part is on a vehicle.|
 
