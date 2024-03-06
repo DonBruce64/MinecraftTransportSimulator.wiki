@@ -5,6 +5,7 @@ Before you even attempt to make a pack, you need to decide how you want your fil
 * Whenever you see a `<###>` it means that the component-specific folder name needs to be used here.  This is based on the name of the component.  For example, vehicles go in a `vehicles/` folder, decors go in a `decors/` folder, etc.
 * The main 1024x1024 instrument texture is located in `assets/<yourpackid>/textures/`. It cannot go anywhere else, even if you have sub-folders for textures.  Because of this, you may have multiple `textures/` folders in your pack, with one that's solely for the instrument texture.
 * Sounds are located in the `assets/<yourpackid>/sounds/` folder.
+* Languages are located in the `assets/<yourpackid>/language/` folder.
 
 # Default
 The default structure is the classic pack format.  Pack components are grouped into folders based on their type, and some sub-folders exist that allow for some segmentation of components.  Item textures and optional JSON models are hard-coded to the `textures/items/` and `models/item/` folders respectively.  No sub-folders are permitted anywhere except the jsondefs folder.  Therefore, the folder structure is as follows:
