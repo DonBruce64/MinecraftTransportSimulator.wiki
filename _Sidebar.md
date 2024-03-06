@@ -6,6 +6,7 @@
 * [[Pack Making General Master File]]
 * [[Pack Making General File Structure]]
 * [[Pack Making General Item Textures and JSONs]]
+* [[Pack Making General Languages]]
 * [[Pack Making General Conventions]]
 * [[Pack Making JSON Colors]]
 
