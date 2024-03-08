@@ -127,6 +127,7 @@ These variables are available only on vehicles.
 |`roll`|Current roll of the vehicle, in degrees|0 when level and increases when rolling clockwise.|
 |`rudder`|Current rudder angle, between ±45 degrees|Positive when turning right.|
 |`slip`|The amount of slip the vehicle is experiencing|Returns between -75 and 75 relative to which direction the vehicle is slipping from.|
+|`slip_understeer`|Similar to `slip`, but for understeer as the name implies.|Returns between 0.0 and 1.0 depending on how far the rudder is turned.|
 |`speed`|Current speed of the vehicle, in blocks/second|Will return a positive value, even if the vehicle is going backwards.|
 |`speed_scaled`|'speed' divided by the speed factor|This variable outputs speed that is scaled with the speed factor, useful for when you want consistency between different speed factors.|
 |`speed_factor`|Rather than outputting the current vehicle speed, this variable outputs the server's current _speedfactor_, useful for adjusting and rebalancing things via VMs, or whatever tickles your fancy!|Generally between 0.35 to 1.0. This is technically the Global Speedfactor multiplied by the Pack Speed Factor.|
