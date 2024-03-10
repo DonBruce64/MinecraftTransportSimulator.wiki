@@ -24,6 +24,7 @@ If you're a new pack creator, head on over to the [[introduction|Pack Making Gen
 * [[Items|Pack Making General Item Textures and JSONs]]
 * [[Conventions|Pack Making General Conventions]]
 * [[Mod Integration|Pack Making Mod Integration]]
+* [[Make the pack work on 1.16.5|Pack Compiling for 1.16.5]]
 
 # Models
 * [[Models|Pack Making Models Model Requirements]]
