@@ -14,7 +14,7 @@ In order to start compilation, you need to rename the folder located at the path
 # Compiling
 To compile, go to the `Gradle panel | MTSOfficialPack | Tasks | build | build`. The compiled JAR file will be in the `MTSOfficialPack\build\libs` folder.
 
-On Apple devices you can simply select your assets, META-INF, pack.mcmeta and mtsofficialpack files, compress them to a zip, and change .zip to .jar
+On Apple devices you can simply select your `assets`, `META-INF`, `pack.mcmeta` and `[packname]` files, compress them to a zip, and change .zip to .jar
 
 # Final
 Open the compiled JAR file and delete the `assets` folder from there. Next, copy the `assets` folder from your pack to the JAR file. Go to the `META-INF` folder and open the `mods.toml` file. Replace whatever you need, but it is enough to replace only the `modId` with your `pack ID`.
