@@ -54,7 +54,7 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * dragCoefficient\* – How areodynamic this vehicle is.  Defaults to 0.03 for aircraft, and 2.0 for cars, but can be adjusted to other values.  For things like cars this will make a significant difference in your high-speed performance.  So do some research before you slap some random value in here!  If you don't set this parameter, one will be automatically generated.  Planes and non-planes have a different formula, as planes are more areodynamic than most other vehicles.
 * tailDistance – The distance from the center of rotation of the model, to the center point of the tail, in the Z-axis, in meters.  This essentially tells MTS where the rudder and elevators are located so it knows where to apply the forces they create.
 * wingSpan\* – The wingspan of this vehicle, or distance between the wingtips, in meters.
-* wingArea\* – The surface area of the wings of this vehicle, in square meters.  Make sure not to include the fuselage between the wings as that doesn't generate lift!
+* wingArea\* – The surface area of the wings of this vehicle, in square meters.  Make sure not to include the fuselage between the wings as that doesn't generate lift! Note: Value is for a single wing. It is multiplied by 2 when calculating physics.
 * aileronArea\* – Similar to wingArea, but for the ailerons.  Units are square meters.
 * elevatorArea\* – Similar to wingArea, but for the elevators.  Units are square meters.
 * rudderArea\* – Similar to wingArea, but for the rudder.  Units are square meters.
