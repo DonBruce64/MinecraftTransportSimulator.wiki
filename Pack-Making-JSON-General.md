@@ -1,4 +1,5 @@
 The `general` section is core and common to all pack content and appears in every JSON.  It contains the following parameters:
+* hideOnCreativeTab - Set to true to hide this item on creative tabs.
 * name – The name of this content.  Will be displayed in item form.  Note that if the contnet is a type that has a set of [[definitions|Pack Making JSON Definitions]], then this name is ignored and the appropriate definition name is used instead.
 * description – An optional description.  Will be rendered as an item tooltip.  Unlike the name parameter, descriptions on definitions are appended to this description, and do not overwrite it.  The idea behind this is that some variants need extra text to tell why they are different from one another, but shouldn't require re-writing the main description.
 * stackSize – The optional stack size for this item.  Items with this set will stack to the size specified, up to the standard stack size of 64.  This of course won't work if the item has NBT on it, such as used engines.
