@@ -42,3 +42,5 @@ Bullets inherit the following core JSON sections:
 * pellets - Number of pellets that this shell has
 * pelletSpreadFactor - How much spread the pellets will have when fired. 0 is no spread, higher values have higher spread.
 * effects – A optional list of [[effects|Pack Making JSON Potion Effects]] that will be applied to the entity hit by this bullet.
+* casingModel - The model of the casing to use for the casing particle, or null if no model is to be used.
+* casingTexture - The texture of the casing to use for the casing particle, or null if no casing is to be rendered.
