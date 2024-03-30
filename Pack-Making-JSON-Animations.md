@@ -16,6 +16,10 @@ Animations are used throughout the MTS JSON structure for things like moving par
 > 4. Multiply these values by your rotation factor to increase the rotation, or change all their signs to make the rotation go the opposite direction.
 > 5. If worst comes to worst, you can ask the Discord team for help, and grab one of their auto-angle calculators.  But make sure your model is done and good before you get this far!
 
+
+For easier adjustment of `translation` animations (especially for sound pitch & volume anims), using the graphing website linked below can help speed up the process significantly. -> [Linear Translation Function](https://www.geogebra.org/graphing/namnphsa)
+
+
 * offset – The offset for this animation.
 * clampMin – Sets the lower bound for rotation/translation limits (variable * axis + offset).  For `Visibility`, `Inhibitor`s, and `Activator`s, this will be the lowest value these animationTypes are active.
 * clampMax – Like clampMin, but for the max value.
