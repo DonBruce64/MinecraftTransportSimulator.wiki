@@ -5,6 +5,7 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 > * `flame` – The standard flame particle.  Slowly gets bigger and floats up a bit.  Also will be rendered bright, even at night.
 > * `bubble` – The standard bubble particle.  Slowly floats up in water.  De-spawns when in air.
 > * `break` – Block breakage particles, spawned to match the texture of the block below the particle's spawning location.
+> * `casing` - A casing particle.  This renders the model/texture as defined on the bullet in the gun that spawns this.
 > * `generic` – A generic particle.  Doesn't have any pre-defined movement except some of the default randomness in initial velocity and age all particles have.  Useful if you want to make particles that have specific movement that doesn't fix existing types.
 * spawningOrientation - Defines, what the particle is supposed to spawn relative to:
 > * `entity` - Particle spawns relative to the entity that spawned it.
