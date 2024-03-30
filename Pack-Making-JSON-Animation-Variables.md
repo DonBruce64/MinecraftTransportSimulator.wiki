@@ -39,6 +39,9 @@ These variables work on anything you create.
 |`tick_cos`|cos(`tick`°)||
 |`time`|Time of day|Same as /time set.|
 |`terrain_distance`|Distance to the ground directly below this entity|Slab height is considered.|
+|`posX`|The precise X coordinate on this entity||
+|`posY`|The precise Y coordinate on this entity||
+|`posZ`|The precise Z coordinate on this entity||
 |`damage`|Damage accumulated on this entity||
 |`damage_percent`|The percentage of damage accumulated on this entity with respect to its health.||
 |`collision_X_damage`|Damage accumulated on the Xth collision group of this entity||
