@@ -100,7 +100,7 @@ These variables are available only on vehicles.
 |-|-|-|
 |`acceleration`|Change in velocity of the vehicle|
 |`aileron`|Current aileron angle, between ±25 degrees|Positive when rolling clockwise.|
-|`altitude`|How high this vehicle is, in blocks|Affected by the config setting seaLvlOffset, which will reduce this value so 0 is at sea level.|
+|`altitude`|How high this vehicle is, in blocks, above configured sea level. Can be negative|Default sea lvl is 63. Altitude can be negative if below sea level.|
 |`autopilot`*|Current auto-pilot (or cruise control) setting for the vehicle|For aircraft, this is the altitude set for holding.  For all other vehicles, this is the speed set for cruise control.|
 |`beacon_bearing_setpoint`|The bearing of the selected beacon, in degrees|
 |`beacon_bearing_delta`|The delta between the aircraft’s bearing, and the beacon’s bearing, in degrees|
