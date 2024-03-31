@@ -19,6 +19,8 @@ These variables work on anything you create.
 |-|-|-|-|
 |`text_x_present`|No text is present in slot 'x'.|At least 1 character of text is in the slot.|Will return 0 if specified on something that doesn't have text or if the slot index is higher than the number of text slots.|
 |`inliquid`|Else|Entity is in liquid||
+|`player_interacting`|Else|At least one player is interacting with this entity via a GUI.||
+|`player_crafteditem`|Else|A player has just crafted an item in the GUI for this entity.||
 |`random_flip`|A random number picked between either 0 or 1, binary instead of analog.|Updates every tick and is separate between serverside and clientside, so AVOID using this for parts animations of any kind.||
 |`damage_totaled`|Else|Entity is completely out of health|
 |`config_simplethrottle`|simpleThrottle is false|simpleThrottle is true|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
@@ -301,7 +303,6 @@ These variables are used on parts.  The part to use them on must be specified as
 
 |Variable|0|1|Note|
 |-|-|-|-|
-|`interactable_active`|A player currently has the interactable GUI open.||Multiple players can interact with an interactable for this.  The variable only goes to 0 when they all stop interacting.|
 
 
 ### Analog Variables
