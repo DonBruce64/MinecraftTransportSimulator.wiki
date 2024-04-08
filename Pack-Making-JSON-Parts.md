@@ -23,12 +23,12 @@ While every part type has its own section, this section is common to all parts. 
 * forwardsDamage - If true, this part will deal the same amount of damage it receives to its parent vehicle as well.
 * forwardsDamageMultiplier - The multiplier for forwarded damage.  If set, this part will forward damage onto the vehicle it is on when hit.  This will also cause any bullets to stop when they hit this part.  Defaults to 1.0 for engines, 0.0 for other parts.
 * canBePlacedOnGround - If true, this part can be placed on the ground.  It will be placed axis-aligned when placed.
-* fallsToGround - If true, this part will fall to the ground with MC's gravity of 0.04m/tick/tick
+* fallsToGround - If true, this part will fall to the ground with MC's gravity of 0.04m/tick/tick. Has no effect if canBePlacedOnGround is false.
 * destroyable - If true, then when this part runs out of health it will be destroyed and removed rather than just become inoperable.
 * forceAllLinks - If true, this part will link to all parts that it could possibly link to, no matter if they are specified in their linkedParts.
 * width – The width of the part.
 * height – The height of the part.
-* placedOffset - The offset, in the Y direction, as to where this part will exist when placed in the world.  Has no effect if canBePlacedOnGround is false.
+* placedOffset - The offset, in the Y direction, as to where this part will exist when placed in the world. Has no effect if canBePlacedOnGround is false.
 * mass - The mass of the part.  Is normally 0, but may be used for generic parts or engines or the like.
 * movementAnimations – This is a list of animations that can be used to move this part based on the animation values. This movement applies before the movement defined in the part slot.  This is primarily used to move the part based on properties of sub-parts, mostly for guns, but may be used for other things.
 * activeAnimations – A listing of animation objects for determining if this part is active.  Leaving this blank will make for a part that is always active.  Visibility transforms will turn the part on and off.  Inhibitor and activator transforms may be used in conjunction with these for advanced on/off logic.  The exact thing that an 'active' part does depends on the part.  Effectors only effect when they are active.  Guns can only be used when active.  Seats can only be sat in when active.  etc.
