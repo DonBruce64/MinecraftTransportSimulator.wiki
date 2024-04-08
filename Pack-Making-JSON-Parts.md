@@ -23,6 +23,7 @@ While every part type has its own section, this section is common to all parts. 
 * forwardsDamage - If true, this part will deal the same amount of damage it receives to its parent vehicle as well.
 * forwardsDamageMultiplier - The multiplier for forwarded damage.  If set, this part will forward damage onto the vehicle it is on when hit.  This will also cause any bullets to stop when they hit this part.  Defaults to 1.0 for engines, 0.0 for other parts.
 * canBePlacedOnGround - If true, this part can be placed on the ground.  It will be placed axis-aligned when placed.
+* fallsToGround - If true, this part will fall to the ground with MC's gravity of 0.04m/tick/tick
 * destroyable - If true, then when this part runs out of health it will be destroyed and removed rather than just become inoperable.
 * forceAllLinks - If true, this part will link to all parts that it could possibly link to, no matter if they are specified in their linkedParts.
 * width – The width of the part.
