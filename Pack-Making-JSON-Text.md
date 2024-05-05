@@ -6,6 +6,7 @@ Text objects are used to render text on models.  This can be used for license pl
 * variableName - If this is present, then this text field will be set to the value of this variable and will not be editable.  Mainly useful for instruments, but may be used on 3D models if desired.
 * variableFactor - The factor to apply to the variable before formatting.  Not used if the variable is text-based. If this is used, variableName and variableFormat MUST be used as well or it will have no effect.
 * variableFormat - The format to display the variable in.  This follows the Java String.format() format, with the input being a floating-point number (%f) for normal variables, and a string (%s) for text variables.  This has many different ways of formatting things.  Google will be your friend here, this documentation shall not. (But [this documentation](https://www.javatpoint.com/java-string-format) will)
+* variableOffset - The amount to offset what the text object returns. Acts like animation offsets.
 * defaultText – The default text to display.  This is what the field will have when the model is first placed down, and will persist until a player changes it.  Required, but may be blank.
 * maxLength – The max number of characters this entry can have.
 * color – A [[Color Value|Pack Making JSON Colors]].  This tells MTS what color this text should be.
