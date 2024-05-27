@@ -8,6 +8,14 @@ Each collisionGroup contains the following parameters
 * armorThickness – How much armor this collision box has.  If a [[bullet|Pack Making JSON Bullets]] hits a box with an armor thickness greater than its penetration, then the bullet will be stopped and register a collision.  Note that bullets loose penetration over distance, so this is only valid for point-blank range.
 * heatArmorThickness – Like normal armor thickness, but used only if a bullet is a HEAT bullet.
 * damageMultiplier - How much to multiply the damage for bullets that hit this hitbox by.  Is 1.0 if not specified.
+* collisionTypes - The types of collision for this group.  The valid types are:
+> * block - Allows collision with blocks.
+> * entity - Allows entities to collide with this box.
+> * vehicle - Allows vehicle wheels to ride on boxes in this group.
+> * attack - Allows attacking from damage sources.  This includes bullets.
+> * bullet - Allows bullet interaction, but not general attacks.
+> * click - Allows clicking.
+> * effector - Allows effector logic.
 * collisions - A list of [Collision Boxes](#collisions)
 * applyAfter - If this is set, then this collision group will first use the animations for this object from the rendering section instead of the animations in this one.  If the specified object has applyAfter on it itself, then the animations will be gotten recursively until an applyAfter is not found.
 * animations - An optional list of [[animations|Pack Making JSON Animations]] to modify the collision boxes. Translations and Rotations work as expected. Visibility completely disables the collisionGroup if the variable is false or 0.
