@@ -2,8 +2,6 @@ CollisionGroups is a group of collision boxes, each box with it's own parameters
 
 # CollisionGroups Parameters
 Each collisionGroup contains the following parameters
-* isInterior - Normal collision boxes will collide with blocks. If set to true, it only collides with entities. It also significantly improves performance, and as such should most preferably set for all but the essential collision boxes.
-* isForBullets - Normally, all boxes block player movement.  If you want a hitbox group to just be there to handle bullet collisions, set this to true as it will let players walk though them, but will stop bullets.
 * health - How much health this collision group has.  When the health reaches 0, this collision group will be disabled.  Useful for armor that can only take so many hits, or parts of models that you want to break off when hit.  If this value is 0, then the collision group will always be present, and damage inflicted will be charged to the entity rather than this collision group.
 * armorThickness – How much armor this collision box has.  If a [[bullet|Pack Making JSON Bullets]] hits a box with an armor thickness greater than its penetration, then the bullet will be stopped and register a collision.  Note that bullets loose penetration over distance, so this is only valid for point-blank range.
 * heatArmorThickness – Like normal armor thickness, but used only if a bullet is a HEAT bullet.
