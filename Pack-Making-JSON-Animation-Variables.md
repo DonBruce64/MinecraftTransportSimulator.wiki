@@ -115,8 +115,8 @@ These variables are available only on vehicles.
 |`electric_power`|Current level of electric power in the vehicle|Vehicles start with 12V, but can go up to 14V when running, or 0V when dead.|
 |`electric_usage`|Current Electric usage, in V per second|
 |`elevator`|Current elevator angle, between ±25 degrees|Positive when pitching up.|
-|`flaps_actual`|Actual flap angle, in degrees|
-|`flaps_setpoint`|Current command to the flaps, in degrees|
+|`flaps_actual`*|Actual flap angle, in degrees|
+|`flaps_setpoint`*|Current command to the flaps, in degrees|
 |`fuel`|Fuel currently in the vehicle / Total fuel capacity|
 |`heading`|Yaw with a different format, between 1 and 360 degrees|Increases in the clockwise direction, like real-world headings. By default, 360 represents South to be in line with the Minecraft “0” heading you see in the F3 screen. To change to the real-world North = 360 system, set north360 to “true” in the config. Use this for text objects representing vehicle heading.|
 |`input_aileron`*|Current aileron input, between ±25 degrees|Positive when rolling clockwise.|
