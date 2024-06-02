@@ -145,6 +145,7 @@ These variables are available only on vehicles.
 |`pitch_indicator`|Current change in pitch||
 |`vertical_speed`|Vertical speed of the vehicle|Can be positive or negative depending on vehicle movement on the Y axis.|
 |`yaw`|Current yaw of the vehicle|0 when facing south, increases in the counter-clockwise direction.|
+|`thrust`|Current thrust output of all engines on vehicle.|Best used for jet tuning. multiply by 0.4 to get kilonewtons.|
 
 One may also use a vehicle-based light as a variable.  These are the lights that come on when the switches in the panel are pressed.  The possible variable names are:
 * `navigation_light`
@@ -233,6 +234,8 @@ These variables are used on parts.  The part to use them on must be specified as
 |`engine_gear`|The current gear of the engine|Valid only for engines that have gears (not aircraft).  Will be 0 if the vehicle is in neutral, and -1 if the vehicle is in reverse.|
 |`engine_hours`|The number of hours accumulated on the engine||
 |`engine_starter_power`|How much the engine's starter will increase the RPM every 4 ticks||
+|`engine_jet_power_factor`|Current jetPowerFactor on this engine||
+|`engine_bypass_ratio`|Current bypassRatio on this engine||
 ### Special Variables
 
 * `engine_gearshift` - Is always 0 degrees when in neutral gear.  Is -5 degrees when in reverse for manuals, -15 for automatics.  For automatics, is +15 degrees when in forwards gear.  For manuals, increments 5 degrees for every gear.  e.g., gear 4 is 20 degrees.
