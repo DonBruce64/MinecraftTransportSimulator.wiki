@@ -39,6 +39,7 @@ Bullets inherit the following core JSON sections:
 * gravitationalVelocity – How much velocity, each tick, should be added in the -Y direction.  Used to make bullets travel in arcs.
 * despawnTime - The time between bullet firing and de-spawning.  Normally 200 ticks (10 seconds) but can be shorter or longer as needed.  e.g., water might not need to exist more than 2 seconds, but a lob shot from artillery might need 30 seconds.
 * impactDespawnTime - The time between when the bullet impacts, and it despawns.  Normally 0 since you want bullets to go away when they impact.  But can be higher if you want them to do fancy animations or sounds.
+* guidanceDelay - The time it takes for the missile to begin turning if guided.
 * turnRate – The rate of turn, in degrees per tick, that this bullet will be able to turn to track entities.  If set, then this bullet will lock-on to entities, and hot engines when fired.
 * pellets - Number of pellets that this shell has
 * pelletSpreadFactor - How much spread the pellets will have when fired. 0 is no spread, higher values have higher spread.
