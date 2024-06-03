@@ -149,6 +149,7 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 > * soft -Will lock living entities.
 * lockMaxAngle – Used in boresight lockOnType. The maximum angle, in degrees, from the gun's current orientation, that it can lock on to a target.
 * lockRange – Maximum range that the gun can lock on to a target, in blocks.
+* knockback - How much knocback this gun provides to the shooter.
 * preloadedBullet - The bullet that should be loaded into this gun on spawning.  Useful for single-use weapons, especially hand-helds.  Format is packID:bulletName.
 * handHeldNormalOffset – The offset where this gun will be when held normally by the player.  An offset of 0,0,0 will render the gun in the center of the player's right shoulder rotation point.  For reference, this is 0.3125 blocks to the right, and 1.375 blocks from the bottom-center of the player's feet.
 * handHeldAimedOffset – Like the normal offset, but this applies when the player starts sneaking/aiming.
