@@ -202,7 +202,7 @@ All effector parameters are contained in the `effector` sub-section as follows:
 > * collector: Tries to pick up items that come in contact with it and tries to place them into linked inventories.
 > * dropper: Drops items from linked inventories into the world.  Will not drop items if one already exists in the bounding box for the dropper, however.
 > * sprayer: Hydrates farmland, powdered concrete, and turns lava into cobblestone or obsidian in the block it's in.
+* operationDelay- The delay, in ticks, between operations.  Used to cut down on operation spam for some applications.
 * drillHardness – How hard a block the effector can break.  Only valid for drills.  [Link to Vanilla hardness chart.](https://minecraft.fandom.com/wiki/Module:Hardness_values)
 * drillSpeed – How fast a drill can break a block at the specified hardness.  Softer blocks will break quicker.
-* drillDurability – "How many blocks the drill can break before it itself breaks.
-* placerDelay - The delay, in ticks, between placer, and dropper, placing operations.  Used to cut down on placement spam for some applications.
+* drillDurability – How many blocks the drill can break before it itself breaks.
