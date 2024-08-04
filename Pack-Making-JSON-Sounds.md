@@ -11,6 +11,8 @@ Sounds are what they sound like.  Entries here are sounds this object will play 
 * isExterior – Like isInterior, but blocks this sound if the player is in first-person and riding this entity.
 * blockDoppler – Normally, all looping sounds have a doppler effect applied.  Setting this to true will block this.
 * pos – An entry of x, y, and z coordinates that define the center point of where this sound will be played relative to the center of the object.  May be omitted if you just want the sound to play at the center.
+* conicalVector - The conical sound vector for the direction of this sound.  Used in conjunction with soundSpan to restrict a sound to a conical area.
+* conicalAngle - How many degrees outward from soundVector the sound can be heard.
 * minDistance – The minimum distance for where this sound can be heard.
 * minDistanceVolume - The volume of the sound at the minimum distance. Input any value between 1-0. 1 = Maximum Volume.
 * middleDistance - A special distance that causes a middle calculation in the sound volume.  This allows for a triangular interpolation of sound volume.
