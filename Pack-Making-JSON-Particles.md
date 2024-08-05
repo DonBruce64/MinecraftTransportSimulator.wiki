@@ -25,6 +25,7 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 * spawnEveryTick - Forces this particle to spawn every tick it is active.  Useful for constant particle flows, like smoke.
 * isBright - If true, this particle will ignore lighting and will render bright at all times.  Useful for muzzle flashes and sparks.
 * isBlended - If true, this particle will do brightness blending.  Ignored if the user has blendedLights as false in their config.
+* daytimeReductionFactor - Reduces alpha by this factor during daytime.  A value of 1 means the particle will be invisible during full daylight, decimals (0.0->1.0) for partial brightness during daytime are supported.
 * useBlockColor - If true, the particle will use the block color of the block it is spawned from.  Valid only on break type particles.
 * getBlockPropertiesFromGround - If true, the particle will use the block properties from the ground below it, no matter how far down the ground is, vs the properties of the block at the position it is at.
 * stopsOnGround - If true, this particle will immediately freeze all movement the moment its hitbox touches any block. Useful for things that should stay on the ground a litte longer like spent casings.
