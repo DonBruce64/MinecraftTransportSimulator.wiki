@@ -172,6 +172,7 @@ Interactable is a generic bucket for parts that can be interacted with.  These p
 > * crafting_table – Works as a standard crafting table when clicked.
 > * crafting_bench – Works as a MTS crafting bench when clicked.  This requires supplemental parameters.
 > * jerrycan - Works as a jerrycan, allowing for fuel to be stored inside and then used to fuel vehicles without a fuel pump.
+> * battery - Works as a battery, allowing a charge to be stored inside and then used to charge electric vehicles without a charger.
 > * furnace – Works as a furnace when clicked.  Will take fuel internally, or externally depending on the furnace type.
 * furnaceType - What type of furnace this is.  Only required if this is a furnace component.  Valid types are:
 > * standard - Standard furnace with Vanilla burnable fuel.  Will pull from crates if those feed vehicles.
