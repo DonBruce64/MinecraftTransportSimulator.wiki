@@ -183,6 +183,10 @@ These variables are used on parts.  The part to use them on must be specified as
 |`part_isonfront`|Part z position in JSON is <= 0|Part z position in JSON > 0||
 |`part_isspare`|Part is not a Spare|Part is a Spare|A part is spare when the part slot it is in has the `isSpare` definition.|
 |`part_onvehicle`|Else|Part is on a vehicle|This checks if the part is on a vehicle at all.  So it will be 1 if the part is on a part, but that part is on a vehicle.|
+|`part_added_vehicle`|Else|Part was just added to a vehicle by a player.|
+|`part_removed_vehicle`|Else|Part was just removed from a vehicle by a player.|
+|`part_added_ground`|Else|Part was just set onto the ground by a player.|
+|`part_removed_ground`|Else|Part was just removed from the ground by a player.|
 
 ## Engines
 ### Binary Variables
