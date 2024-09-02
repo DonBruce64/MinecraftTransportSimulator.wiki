@@ -27,6 +27,8 @@ These variables work on anything you create.
 |`config_innerwindows`|innerWindows is false|innerWindows is true|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
 |`radar_detected`|Else|A radar is tracking this vehicle.|
 |`radar_X_detected`|Else|Radar X is tracking this vehicle.|This is for only the Xth radar tracking.  If X=2, and you have 1 radar tracking, it will be 0.  If you have 2+ radars tracking, it will be 1.|
+|`blockname_NAME`|Else|1 when the specific block name is at this position.|
+|`terrain_blockname_NAME`|Else|1 when the specific block name is below.  Essentially a combination of the position of terrain_distance, and the blockname logic of blockname_NAME  See both below.|
 |`terrain_blockmaterial_NAME`|Else|1 when the specific block material is below.  Essentially a combination of the position of terrain_distance, and the blockmaterial logic of blockmaterial_NAME  See both below.|
 
 
@@ -345,6 +347,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |`ground_striking`|Else|Ground device has just struck a block|More formally, this happens when the ground device changes RPM suddenly, like when an airplane lands and the wheels start turning. Only valid for ground devices flagged as isWheel.|
 |`ground_skidding`|Else|Ground device is turning, but slips on the block below it|Used for skidding animations for burnouts.|
 |`ground_slipping`|Else|Ground device is trying to steer the vehicle, but slips on the block below it|Used for slipping animations on turns.|
+|`ground_blockname_XXXXX`|Else|Ground device is on the specified block.|Like blockname_XXXXX, but for the block the ground device is on.  See blockname for details.|
 |`ground_blockmaterial_XXXXX`|Else|Ground device is on the specified material.|Like blockmaterial_XXXXX, but for the block the ground device is on.  See blockmaterial for details.|
 
 ### Analog Variables
