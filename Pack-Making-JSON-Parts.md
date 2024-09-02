@@ -209,4 +209,4 @@ All effector parameters are contained in the `effector` sub-section as follows:
 * drillSpeed – How fast a drill can break a block at the specified hardness.  Softer blocks will break quicker.
 * drillDurability – How many blocks the drill can break before it itself breaks.
 * crafterInputs - Inputs for the crafting type effector.
-* crafterOutput - Output for the crafting type effector.
+* crafterOutputs - Outputs for the crafting type effector.
