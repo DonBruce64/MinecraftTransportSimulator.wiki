@@ -443,6 +443,16 @@ The following variables are <axis>-based, and can have the following suffixes: u
 |-|-|-|
 |`fuelpump_fluid`|The name of the fluid currently stored in the fuel pump, or a blank string if no fluid is in the pump.|
 
+## Fluid Loaders/Unloaders
+### Binary Variables
+
+|Variable|0|1|Note|
+|-|-|-|-|
+|`tank_loading_active`|Not loading|Loading fluid into a tank||
+|`tank_unloading_active`|Not unloading|Unloading fluids from a tank||
+|`tank_buffer_active`|Nothing in the tank buffer|Liquid in the tank buffer|This is likely to be 0 if using as an unloader as liquid will be removed from the buffer immediately once unloaded.  If it's not, then the unloader isn't connected right.  For loaders, the buffer will be full if not loading.  If the buffer is empty on a loader, it means no liquid is going to it from connected sources.  So this works as a good status indicator for loader/unloader connections.  Hint hint...|
+
+
 ## Chargers
 ### Binary Variables
 
