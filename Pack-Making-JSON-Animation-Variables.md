@@ -504,7 +504,7 @@ These variables are used on bullets.  Mainly for spawning hit particles.
 |`bullet_hit_vehicle`|Else|Bullet hits a vehicle or a part on a vehicle||
 |`bullet_hit_armor`|Else|Bullet hits an armor box on a vehicle||
 |`bullet_hit_burst`|Else|Bullet has timed out and is performing its air-burst logic. |This is not the standard age timeout, rather, this is the JSON-defined parameter.|
-
+|`bullet_hit_penetrated`|Else|Bullet has hit armor and completely penetrated.|Does not detect how much armor, just if it made it through.|
 ### Analog Variables
 
 |Variable|Value|Note|
