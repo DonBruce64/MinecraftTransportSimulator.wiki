@@ -150,6 +150,12 @@ These variables are available only on vehicles.
 |`vertical_speed`|Vertical speed of the vehicle|Can be positive or negative depending on vehicle movement on the Y axis.|
 |`yaw`|Current yaw of the vehicle|0 when facing south, increases in the counter-clockwise direction.|
 |`thrust`|Current thrust output of all engines on vehicle.|Best used for jet tuning. multiply by 0.4 to get kilonewtons.|
+|`vertical_acceleration`|Centrifugal acceleration around pitch axis.|Unit is in M/Sec/Sec|
+|`vertical_acceleration_scaled`|Centrifugal acceleration around pitch axis, using scaled speed.|Unit is in M/Sec/Sec|
+|`lateral_acceleration`|Centrifugal acceleration around yaw axis.|Unit is in M/Sec/Sec|
+|`lateral_acceleration_scaled`|Centrifugal acceleration around yaw axis, using scaled speed|Unit is in M/Sec/Sec|
+|`load_factor`|Current amount of Gs being enacted on the vehicle|G as in 1x earth gravity|
+|`load_factor_scaled`|Current amount of Gs being enacted on the vehicle, using scaled speed|G as in 1x earth gravity|
 
 One may also use a vehicle-based light as a variable.  These are the lights that come on when the switches in the panel are pressed.  The possible variable names are:
 * `navigation_light`
