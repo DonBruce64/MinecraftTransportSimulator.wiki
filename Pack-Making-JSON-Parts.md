@@ -11,6 +11,7 @@ Parts inherit the following core JSON sections:
 * [[collision|Pack Making JSON CollisionGroups]]
 * [[connectionGroups|Pack Making JSON Connections]]
 * [[instruments|Pack Making JSON Instrument Slots]]
+* [[customKeybinds|Pack Making JSON Custom Keybinds]]
 
 # Generic
 While every part type has its own section, this section is common to all parts.  Being generic, it is used on all parts to define their generic properties.  Note that some parameters in it may not apply on some parts, such as [wheels](#ground-devices) which define properties like height based on other parameters, but it will work on the majority of parts for more fine-tuning of things like interaction box size.  All parameters go in the `generic` section.
