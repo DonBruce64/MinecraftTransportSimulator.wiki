@@ -9,6 +9,7 @@ Vehicles inherit the following core JSON sections:
 * [[collision|Pack Making JSON CollisionGroups]]
 * [[connectionGroups|Pack Making JSON Connections]]
 * [[instruments|Pack Making JSON Instrument Slots]]
+* [[customKeybinds|Pack Making JSON Custom Keybinds]]
 
 
 # Motorized
