@@ -24,12 +24,4 @@ The collisions parameter is simply a list of boxes that MTS uses to determine th
 * width – The width of this collision box, in meters.  Note that since the pos parameter is the center of the box the box will actually extend ½ the width in the X and Z direction.
 * height – Same as width, just for the Y direction.
 * collidesWithLiquids – If true, the collision box will behave like a [[ground device|Pack Making JSON Parts#Ground Devices]] set to float.  Note that if you make a boat that uses only these boxes, you'll need one for every corner like you would wheels on a car.  Failing to do so will result in your boat doing a Titanic, just without an iceberg.
-* variableName – If set, clicking this collision box will do variable operations.  The exact operation depends on the variableType and variableValue.  Useful for doors, though can be used for any toggle-able variable, not just custom doors.  Note that if the variable contains "door" in the name, then special logic will be performed to turn the variable off when the vehicle starts moving.  Essentially, an auto-close functionality for the door.
-* variableType – The type of variable this box represents, and how to act when clicked.  Can be one of the following:
-> * toggle – Clicking this box will toggle the variable from 0 to 1, or 1 to 0 depending on current value.
-> * set – Clicking this box will set the variable to the defined value.
-> * increment – Clicking this box will increment the variable by the defined value.
-> * button – Clicking this box will set the variable to the value.  When the player lets go of the mouse button, it will be set back to 0.
-* variableValue – The value to set the variable to for `set` types, or the amount to increment by for `increment` types.
-* clampMin - The min value for this box to set.  Only used when the variable type is increment.
-* clampMax - The max value for this box to set.  Only used when the variable type is increment.
+* action - The [[action|Pack Making JSON Actions]] to perform when clicking this hitbox, if any.
