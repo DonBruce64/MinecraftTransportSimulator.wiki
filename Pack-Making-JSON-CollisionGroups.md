@@ -24,4 +24,4 @@ The collisions parameter is simply a list of boxes that MTS uses to determine th
 * width – The width of this collision box, in meters.  Note that since the pos parameter is the center of the box the box will actually extend ½ the width in the X and Z direction.
 * height – Same as width, just for the Y direction.
 * collidesWithLiquids – If true, the collision box will behave like a [[ground device|Pack Making JSON Parts#Ground Devices]] set to float.  Note that if you make a boat that uses only these boxes, you'll need one for every corner like you would wheels on a car.  Failing to do so will result in your boat doing a Titanic, just without an iceberg.
-* action - The [[action|Pack Making JSON Actions]] to perform when clicking this hitbox, if any.
+* action - The [[action|Pack Making JSON Actions]] to perform when clicking this hitbox, if any.  Note that if the action-variable contains "door" in the name, then special logic will be performed to turn the variable off when the vehicle starts moving.  Essentially, an auto-close functionality for the door.
