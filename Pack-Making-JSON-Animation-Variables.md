@@ -137,8 +137,10 @@ These variables are available only on vehicles.
 |`slip`|The amount of slip the vehicle is experiencing|Returns between -75 and 75 relative to which direction the vehicle is slipping from.|
 |`slip_degrees`|The angle of slip the vehicle is experiencing in degrees.||
 |`slip_understeer`|Similar to `slip`, but for understeer as the name implies.|Returns between 0.0 and 1.0 depending on how far the rudder is turned.|
-|`speed`|Current speed of the vehicle, in blocks/second|Will return a positive value, even if the vehicle is going backwards.|
+|`speed`|Current forward axial speed of the vehicle, in blocks/second|Will return a positive value, even if the vehicle is going backwards.|
 |`speed_scaled`|'speed' divided by the speed factor|This variable outputs speed that is scaled with the speed factor, useful for when you want consistency between different speed factors.|
+|`velocity`|Current speed of the vehicle, in blocks/second, regardless of direction|Will always return a positive value|
+|`velocity_scaled`|'velocity' divided by the speed factor|This variable outputs speed that is scaled with the speed factor, useful for when you want consistency between different speed factors.|
 |`speed_factor`|Rather than outputting the current vehicle speed, this variable outputs the server's current _speedfactor_, useful for adjusting and rebalancing things via VMs, or whatever tickles your fancy!|Generally between 0.35 to 1.0. This is technically the Global Speedfactor multiplied by the Pack Speed Factor.|
 |`throttle`*|Current throttle / Full throttle||
 |`trim_aileron`|Current aileron trim, between ±10 degrees|Same direction as aileron.|
