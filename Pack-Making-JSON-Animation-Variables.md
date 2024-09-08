@@ -282,6 +282,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |`gun_reload_windup`|Else|Gun is performing the reload windup.||
 |`gun_reload_main`|Else|Gun is performing the main reload.|If the gun is reloading multiple bullets in clipless form, this variable will be 0 for 1 tick while the gun switches from reloading one bullet to the next.  Useful for triggering the same animation for every bullet.|
 |`gun_reload_winddown`|Else|Gun is performing the reload winddown.||
+|`gun_ammo_x_loaded`|Else|The ammo number x is loaded into this gun.|This is a digital variable linked to gun_ammo_count, but usable animation blocks for movement since it's 0/1 state.|
 |`gun_bullet_present`|Gun has not fired a bullet yet, or the bullet is no longer in the world|Gun has fired a bullet and it is in the world|This tracks only the most recent bullet.  So if you fire a second bullet after the first, but that second bullet de-spawns before the first, this variable will be 0, despite the first bullet still existing|
 
 ### Analog Variables
