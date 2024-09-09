@@ -5,32 +5,26 @@ Properties that are marked with * can be modified using variableModifiers too, f
 # Global Variables
 These variables work on anything you create.
 
-### Multiple Value Variables
-
-|Variable|0|1|2|Note|
-|-|-|-|-|-|
-|`rain_strength`|clear|rain|thunder|Clear includes no visible rain. Ex. Inside a cave.|
-|`rain_sin`|clear|rain|thunder|Cycles between 0 and 1 in a sine wave. Value means frequency.|
-|`rain_cos`|clear|rain|thunder|Cycles between 0 and 1 in a cosine wave. Value means frequency.|
-
 ### Binary Variables
 
-|Variable|0|1|Note|
-|-|-|-|-|
-|`text_x_present`|No text is present in slot 'x'.|At least 1 character of text is in the slot.|Will return 0 if specified on something that doesn't have text or if the slot index is higher than the number of text slots.|
-|`inliquid`|Else|Entity is in liquid||
-|`player_interacting`|Else|At least one player is interacting with this entity via a GUI.||
-|`player_crafteditem`|Else|A player has just crafted an item in the GUI for this entity.||
-|`player_cursor_hovered`|Else|The player has their cursor over this entity.||
-|`random_flip`|A random number picked between either 0 or 1, binary instead of analog.|Updates every tick and is separate between serverside and clientside, so AVOID using this for parts animations of any kind.||
-|`damage_totaled`|Else|Entity is completely out of health|
-|`config_simplethrottle`|simpleThrottle is false|simpleThrottle is true|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
-|`config_innerwindows`|innerWindows is false|innerWindows is true|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
-|`radar_detected`|Else|A radar is tracking this vehicle.|
-|`radar_X_detected`|Else|Radar X is tracking this vehicle.|This is for only the Xth radar tracking.  If X=2, and you have 1 radar tracking, it will be 0.  If you have 2+ radars tracking, it will be 1.|
-|`blockname_NAME`|Else|1 when the specific block name is at this position.|
-|`terrain_blockname_NAME`|Else|1 when the specific block name is below.  Essentially a combination of the position of terrain_distance, and the blockname logic of blockname_NAME  See both below.|
-|`terrain_blockmaterial_NAME`|Else|1 when the specific block material is below.  Essentially a combination of the position of terrain_distance, and the blockmaterial logic of blockmaterial_NAME  See both below.|
+|Variable|Value|Note|
+|-|-|-|
+|`text_X_present`|At least 1 character of text is in slot number X.|Will return 0 if specified on something that doesn't have text or if the slot index is higher than the number of text slots.|
+|`inliquid`|Entity is in liquid||
+|`player_interacting`|At least one player is interacting with this entity via a GUI.||
+|`player_crafteditem`|A player has just crafted an item in the GUI for this entity.||
+|`player_cursor_hovered`|The player has their cursor over this entity.||
+|`random_flip`|Randomly 0 or 1.|Updates every tick and is separate between servers and clients, so DO NOT use this for parts animations of any kind.  Use only for client-rendering or server-specific operations like initial spawning properties.|
+|`damage_totaled`|Entity is completely out of health|
+|`config_simplethrottle`|simpleThrottle is on|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
+|`config_innerwindows`|innerWindows is on|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
+|`radar_detected`|A radar is tracking this vehicle.|
+|`radar_X_detected`|Radar X is tracking this vehicle.|This is for only the Xth radar tracking.  If X=2, and you have 1 radar tracking, it will be 0.  If you have 2+ radars tracking, it will be 1.|
+|`blockname_NAME`|The specific block name is at this position.|
+|`blockmaterial_NAME`|The specific block material is below.|Valid materials are: `clay` `dirt` `glass` `grass` `gravel` `ice` `lava` `leaves` `metal` `sand` `snow` `stone` `water` `wood` `wool`  If the block isn't any of these materials, then it will be `normal`.|
+|`terrain_blockname_NAME`|The specific block is below.|
+|`terrain_blockmaterial_NAME`|The specific block material is below.|
+|`XXX_YYY_ZZZ_cycle`|This variable cycles between 0 and 1 at the interval specified.|XXX, YYY, ZZZ are numbers.  XXX is how many ticks the variable should be off from the start of the cycle.  YYY is how many ticks the variable should be on in the cycle after the XXX time.  ZZZ is how long the variable should be off before repeating.  As an example, a variable named 5_10_40_cycle would result in a variable that would be off for 5 ticks, then on for 10 ticks, then off for 40 ticks, for a total of a 55-tick cycle time.|
 
 
 ### Analog Variables
@@ -39,6 +33,9 @@ These variables work on anything you create.
 |-|-|-|
 |`light_sunlight`|Sunlight level / 15|Doesn't include block lights.|
 |`light_total`|Total light level / 15|Sum of block and sun lights.|
+|`rain_strength`|0(clear), 1(rain), 2(thunder)|Does not take into account if rain is at the position.  Ex. will return 1 in a cave when raining outside.|
+|`rain_sin`|Sin function for rain_strength|Cycles between 0 and 1 in a sine wave. Value means frequency.|
+|`rain_cos`|Cos function for rain_strength|Cycles between 0 and 1 in a cosine wave. Value means frequency.|
 |`tick`|Number of ticks that have elapsed in the world|Useful for things that need to spin or move at a constant rate.|
 |`tick_sin`|sin(`tick`°)||
 |`tick_cos`|cos(`tick`°)||
@@ -64,13 +61,6 @@ These variables work on anything you create.
 |`radar_ground_X_altitude`|The altitude (Y-value) of the X nearest ground vehicle|||
 |`radar_ground_X_angle`|The angle between the entity this is on, and the X nearest ground vehicle, vertically|||
 
-### Special Variables
-* `XXX_YYY_ZZZ_cycle` – This variable cycles between 0 and 1 at the interval specified.  It is unique, in that it has different formatting than most.  The formatting consists of three different numbers: XXX, YYY, and ZZZ.  The first number, XXX, defines how many ticks the variable should be off from the start of the cycle.  The second number, YYY, defines how many ticks the variable should be on in the cycle after the XXX time.  The third number, ZZZ, defines how long the variable should be off before repeating.  As an example, a variable named 5_10_40_cycle would result in a variable that would be off for 5 ticks, then on for 10 ticks, then off for 40 ticks, for a total of a 55-tick cycle time.
-* `blockmaterial_NAME` - Returns 1 if the material at this position matches the material specified.  Valid materials are:
-> * `clay` `dirt` `glass` `grass` `gravel` `ice` `lava` `leaves` `metal` `sand` `snow` `stone` `water` `wood` `wool`
-
-
-If the block isn't any of these materials, then it will be `normal`.
 
 # Vehicle Variables
 These variables are available only on vehicles.
