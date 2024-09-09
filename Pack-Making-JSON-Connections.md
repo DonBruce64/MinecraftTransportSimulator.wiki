@@ -21,5 +21,6 @@ Each entry in the `connectionGroups` contains the following:
 * pos – The position of this connection on the vehicle.
 * rot – The rotation of this connection.  Used on mounted and restricted connections.  Has no effect on other connections.
 * mounted – If true, then connecting vehicles will be mounted to this point rather than dragged.  Useful for things like flat-bed trailers, where you want the vehicle to stay in one place.
-* distance – How far away this connection can connect.  Defaults to 2 blocks if not set.
 * restricted - If true, then connecting vehicles will be restricted to only change in pitch, and won't allowed to yaw back and forth.
+* distance – How far away this connection can connect.  Defaults to 2 blocks if not set.
+* applyAfter - If this is set, then this connection will moved based on the animations for the specified object.
