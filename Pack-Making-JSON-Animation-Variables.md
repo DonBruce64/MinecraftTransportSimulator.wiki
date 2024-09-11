@@ -4,9 +4,7 @@ Properties that are marked with * can be modified using [[variableModifiers|Pack
 
 # Global Variables
 These variables work on anything you create.
-
 ### Binary Variables
-
 |Variable|Value|Note|
 |-|-|-|
 |`text_X_present`|At least 1 character of text is in slot number X.|Will return 0 if specified on something that doesn't have text or if the slot index is higher than the number of text slots.||
@@ -25,10 +23,12 @@ These variables work on anything you create.
 |`terrain_blockname_NAME`|The specific block is below.|
 |`terrain_blockmaterial_NAME`|The specific block material is below.|
 |`XXX_YYY_ZZZ_cycle`|This variable cycles between 0 and 1 at the interval specified.|XXX, YYY, ZZZ are numbers.  XXX is how many ticks the variable should be off from the start of the cycle.  YYY is how many ticks the variable should be on in the cycle after the XXX time.  ZZZ is how long the variable should be off before repeating.  As an example, a variable named 5_10_40_cycle would result in a variable that would be off for 5 ticks, then on for 10 ticks, then off for 40 ticks, for a total of a 55-tick cycle time.|
+|`radio_active`|Radio playing audio||
+|`radio_volume`|The volume of the radio|From 0 to 10. No, it does not go to 11.|
+|`radio_preset`|The currently-selected preset|-1 if no preset is selected.|
 
 
 ### Analog Variables
-
 |Variable|Value|Note|
 |-|-|-|
 |`light_sunlight`|Sunlight level / 15|Doesn't include block lights.|
@@ -64,9 +64,7 @@ These variables work on anything you create.
 
 # Vehicle Variables
 These variables are available only on vehicles.
-
 ### Binary Variables
-
 |Variable|Value|Note|
 |-|-|-|
 |`navigation_light`*|Light is on||
@@ -98,7 +96,6 @@ These variables are available only on vehicles.
 |`reverser_present`|Either a propeller can be reversed, the vehicle has a jet engine, or it is a blimp.|
 
 ### Analog Variables
-
 |Variable|Value|Note|
 |-|-|-|
 |`acceleration`|Change in velocity of the vehicle|
@@ -174,7 +171,6 @@ Connection (hitch and hookup) variables follow a slightly different format, as t
 # Part Variables
 These variables are used on parts.  The part to use them on must be specified as defined according to the [[Variable Hierarchy|Pack Making JSON Animations#Variable Hierarchy]].  Each variable is prefixed by the part type that uses it.  Parts may also use any vehicle variable.
 ## All Parts
-
 |Variable|Value|Note|
 |-|-|-|
 |`part_present`|Specified part installed||
@@ -186,6 +182,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |`part_removed_vehicle`|Part was just removed from a vehicle by a player.|
 |`part_added_ground`|Part was just set onto the ground by a player.|
 |`part_removed_ground`|Part was just removed from the ground by a player.|
+
 
 ## Engines
 ### Binary Variables
@@ -247,32 +244,30 @@ These variables are used on parts.  The part to use them on must be specified as
 
 ## Guns
 ### Binary Variables
-
-|Variable|0|1|Note|
-|-|-|-|-|
-|`gun_inhand`|Else|Gun is a hand-held variant and is currently in the hands of a user|Useful for activating cameras that should only be available in hand-held mode.|
-|`gun_controller_firstperson`|Else|The controller of the gun is the current client player, and they are in first-person.|This should never be used on something that can check for this variable on the server, as it checks for the client player.|
-|`gun_inhand_equipped`|Else|Like gun_inhand, but this variable delays tick from the time the gun is put in the hand, and turns off a tick before the gun is removed.  Designed for sounds/particles that need to play during gun equipping/holstering.||
-|`gun_inhand_sneaking`|Else|Like gun_inhand, but only active if the player holding the gun is sneaking.||
-|`gun_inhand_aiming`|Else|Like gun_inhand, but only active if the player holding the gun is aiming the gun.||
-|`gun_active`|Else|Gun is active (selected)|Guns without controllers cannot be active as there's nobody controlling them.|
-|`gun_firing`|Else|Gun is trying to fire bullets|A gun will still be marked as firing even if there are no bullets to fire.|
-|`gun_lockedon`|Else|Gun is currently locked-on to any entity|Only valid when this gun contains a bullet with lock-on functionality.|
-|`gun_pitching`|Gun stationary|Gun changing pitch||
-|`gun_yawing`|Gun stationary|Gun changing yaw||
-|`gun_fired`|Else|Gun fires a bullet in this tick|Useful for triggering sounds when a bullet is fired.|
-|`gun_muzzleflash`|Else|On when gun_fired is true, but only for 1/2 a tick.  Used mainly for rendering muzzle flashes.|
-|`gun_cooldown`|Gun ready to fire|Gun cooling down||
-|`gun_windup_complete`|Gun still winding up|Gun’s windup is complete|Does not mean the gun will fire, such as if it’s out of bullets.|
-|`gun_reload`|Gun can be fired|Gun has just started reloading||
-|`gun_reload_windup`|Else|Gun is performing the reload windup.||
-|`gun_reload_main`|Else|Gun is performing the main reload.|If the gun is reloading multiple bullets in clipless form, this variable will be 0 for 1 tick while the gun switches from reloading one bullet to the next.  Useful for triggering the same animation for every bullet.|
-|`gun_reload_winddown`|Else|Gun is performing the reload winddown.||
-|`gun_ammo_x_loaded`|Else|The ammo number x is loaded into this gun.|This is a digital variable linked to gun_ammo_count, but usable animation blocks for movement since it's 0/1 state.|
-|`gun_bullet_present`|Gun has not fired a bullet yet, or the bullet is no longer in the world|Gun has fired a bullet and it is in the world|This tracks only the most recent bullet.  So if you fire a second bullet after the first, but that second bullet de-spawns before the first, this variable will be 0, despite the first bullet still existing|
+|Variable|Value|Note|
+|-|-|-|
+|`gun_inhand`|Gun is a hand-held variant and is currently in the hands of a user|Useful for activating cameras that should only be available in hand-held mode.|
+|`gun_controller_firstperson`|The controller of the gun is the current client player, and they are in first-person.|This should never be used on something that can check for this variable on the server, as it checks for the client player.|
+|`gun_inhand_equipped`|Like gun_inhand, but this variable delays tick from the time the gun is put in the hand, and turns off a tick before the gun is removed.  Designed for sounds/particles that need to play during gun equipping/holstering.||
+|`gun_inhand_sneaking`|Like gun_inhand, but only active if the player holding the gun is sneaking.||
+|`gun_inhand_aiming`|Like gun_inhand, but only active if the player holding the gun is aiming the gun.||
+|`gun_active`|Gun is active (selected)|Guns without controllers cannot be active as there's nobody controlling them.|
+|`gun_firing`|Gun is trying to fire bullets|A gun will still be marked as firing even if there are no bullets to fire.|
+|`gun_lockedon`|Gun is currently locked-on to any entity|Only valid when this gun contains a bullet with lock-on functionality.|
+|`gun_pitching`|Gun changing pitch||
+|`gun_yawing`|Gun changing yaw||
+|`gun_fired`|Gun fired a bullet in this tick|Useful for triggering sounds when a bullet is fired.|
+|`gun_muzzleflash`|On when gun_fired is true, but only for 1/2 a tick.|Used mainly for rendering muzzle flashes since this only works with partial tick spawned particles.|
+|`gun_cooldown`|Gun cooling down||
+|`gun_windup_complete`|Gun’s windup is complete|Does not mean the gun will fire, such as if it’s out of bullets.|
+|`gun_reload`|Gun has just started reloading||
+|`gun_reload_windup`|Gun is performing the reload windup.||
+|`gun_reload_main`|Gun is performing the main reload.|If the gun is reloading multiple bullets in clipless form, this variable will be 0 for 1 tick while the gun switches from reloading one bullet to the next.  Useful for triggering the same animation for every bullet.|
+|`gun_reload_winddown`|Gun is performing the reload winddown.||
+|`gun_ammo_X_loaded`|The ammo number X is loaded into this gun.|This is a digital variable linked to gun_ammo_count, but usable animation blocks for movement since it's 0/1 state.|
+|`gun_bullet_present`|Gun has fired a bullet and it is present in the world|This tracks only the most recent bullet.  So if you fire a second bullet after the first, but that second bullet de-spawns before the first, this variable will be 0, despite the first bullet still existing|
 
 ### Analog Variables
-
 |Variable|Value|Note|
 |-|-|-|
 |`gun_pitch`|Current gun pitch, in degrees|
@@ -301,21 +296,12 @@ These variables are used on parts.  The part to use them on must be specified as
 |`gun_bullet_pitch`|The pitch difference between the gun's pitch and the bullet's pitch.|
 
 ### Text Variables
-
 |Variable|Value|Note|
 |-|-|-|
 |`gun_lockedon_name`|The name of the entity the gun is currently locked-on to, or a blank string if the gun isn't locked-on to any entity.|
 
 
 ## Interactables
-### Binary Variables
-
-|Variable|0|1|Note|
-|-|-|-|-|
-
-
-### Analog Variables
-
 |Variable|Value|Note|
 |-|-|-|
 |`interactable_count_stacks`|The amount of stacks in this interactable's inventory|If the interactable does not have an inventory, or is a tank, then 0 is returned.|
@@ -326,8 +312,6 @@ These variables are used on parts.  The part to use them on must be specified as
 |`interactable_furnace_remaining`|How long this interactable's current item has until smelted, in ticks|Only for furnaces|
 
 ## Propellers
-### Analog Variables
-
 |Variable|Value|Note|
 |-|-|-|
 |`propeller_pitch_deg`|Current propeller pitch, in degrees|
@@ -337,87 +321,73 @@ These variables are used on parts.  The part to use them on must be specified as
 |`propeller_rpm`|Current RPM of the propeller|This takes the engine gearing into account so it may not match the engine RPM.|
 
 ## Ground Devices
-### Binary Variables
-
-|Variable|0|1|Note|
-|-|-|-|-|
-|`ground_onground`|Ground device in the air|Ground device on the ground||
-|`ground_isflat`|Ground device operational|Ground device is flat||
-|`ground_striking`|Else|Ground device has just struck a block|More formally, this happens when the ground device changes RPM suddenly, like when an airplane lands and the wheels start turning. Only valid for ground devices flagged as isWheel.|
-|`ground_skidding`|Else|Ground device is turning, but slips on the block below it|Used for skidding animations for burnouts.|
-|`ground_slipping`|Else|Ground device is trying to steer the vehicle, but slips on the block below it|Used for slipping animations on turns.|
-|`ground_blockname_XXXXX`|Else|Ground device is on the specified block.|Like blockname_XXXXX, but for the block the ground device is on.  See blockname for details.|
-|`ground_blockmaterial_XXXXX`|Else|Ground device is on the specified material.|Like blockmaterial_XXXXX, but for the block the ground device is on.  See blockmaterial for details.|
-
-### Analog Variables
-
 |Variable|Value|Note|
 |-|-|-|
+|`ground_onground`|Ground device on the ground||
+|`ground_isflat`|Ground device is flat||
+|`ground_striking`|Ground device has just struck a block|More formally, this happens when the ground device changes RPM suddenly, like when an airplane lands and the wheels start turning. Only valid for ground devices flagged as isWheel.|
+|`ground_skidding`|Ground device is turning, but slips on the block below it|Used for skidding animations for burnouts.|
+|`ground_slipping`|Ground device is trying to steer the vehicle, but slips on the block below it|Used for slipping animations on turns.|
+|`ground_blockname_XXXXX`|Ground device is on the specified block.|Like blockname_XXXXX, but for the block the ground device is on.  See blockname for details.|
+|`ground_blockmaterial_XXXXX`|Ground device is on the specified material.|Like blockmaterial_XXXXX, but for the block the ground device is on.  See blockmaterial for details.|
 |`ground_rotation`|Current rotation, in degrees|0 for non-wheels, negative for mirrored wheels.|
 |`ground_position`|Current rotation, in degrees|Limited between 0 and 359, or 0 and -359 for mirrored wheels.|
 |`ground_distance`|Current distance between this wheel and the ground.  Like `terrain_distance`, but this uses the ground device's local center rather than the vehicle it is on.|
 
 ## Seats
-### Binary Variables
-
-|Variable|0|1|Note|
-|-|-|-|-|
-|`seat_occupied`|Seat is empty|Seat has a rider||
-|`seat_occupied_client`|Else|Seat is being ridden by the current client player|May NOT be used on servers, so don't put this in part-movement animations.  Rather, this may only go in animations inside [[rendering|Pack Making JSON Rendering]] sections.|
-
-### Analog Variables
-
 |Variable|Value|Note|
 |-|-|-|
+|`seat_occupied`|Seat has a rider||
+|`seat_occupied_client`|Seat is being ridden by the current client player|May NOT be used on servers, so don't put this in part-movement animations.  Rather, this may only go in animations inside [[rendering|Pack Making JSON Rendering]] sections.|
 |`seat_rider_yaw`|Current yaw of the rider of this seat relative to the seat itself, in degrees|Allows things like cameras that aren’t tied to a gun, or moving spotlights.|
 |`seat_rider_pitch`|Current pitch of the rider of this seat relative to the seat itself, in degrees|Allows things like cameras that aren’t tied to a gun, or moving spotlights.|
 
 ## Effectors
-### Binary Variables
-
-|Variable|0|1|Note|
-|-|-|-|-|
-|`effector_active`|Effector disabled|Effector active||
-|`effector_operated`|Else|Effector did a thing this tick.  Can be removing snow, planting seeds, plowing dirt, etc.||
-### Analog Variables
-
 |Variable|Value|Note|
 |-|-|-|
+|`effector_active`|Effector active||
+|`effector_operated`|Effector did a thing this tick.  Can be removing snow, planting seeds, plowing dirt, etc.||
 |`effector_drill_broken`|How many blocks this effector has broken|Only works on drills.|
 |`effector_drill_max`|How many blocks this effector can break|Only works on drills.|
 |`effector_drill_percentage`|effector_drill_broken / effector_drill_max|Only works on drills.|
 
+
 # Block Variables
 These variables are used on blocks like decor and poles.  Each variable is specific to a specific block type, as listed below.
-
 ## All Blocks
-### Binary Variables
-
-|Variable|0|1|Note|
-|-|-|-|-|
-|`redstone_active`|Unpowered|Decor receiving redstone signal||
-### Analog Variables
-
 |Variable|Value|Note|
 |-|-|-|
-|`redstone_level`|Redstone signal strength being provided to this decor|
+|`redstone_active`|Block receiving redstone signal||
+|`redstone_level`|Redstone signal strength being provided to this block|
 
 ## Decors
-### Binary Variables
+|Variable|Value|Note|
+|-|-|-|
+|`clicked`|Decor is clicked this tick||
+|`activated`|Decor is activated|Think Vanilla levers.|
+|`fuelpump_active`|Pump connected to a vehicle||
+|`fuelpump_free`|No prices set for pump||
+|`fuelpump_stored`|Amount of fuel currently stored in the fuel pump, in mb||
+|`fuelpump_dispensed`|Amount of fuel dispensed from the fuel pump, in mb||
+|`fuelpump_purchased`|Amount of fuel currently purchased from this pump|Stays at this level until all the purchased fuel is used from the pump, resets to new purchases.  Much like gas pumps in real-life where they show the last transaction until a new one is started.|
+|`fuelpump_fluid`|The name of the fluid currently stored in the fuel pump, or a blank string if no fluid is in the pump.|
+|`charger_active`|Charger connected to a vehicle||
+|`charger_free`|No prices set for charger||
+|`charger_dispensed`|Amount of energy dispensed from the charger, in mb (don't ask)||
+|`charger_purchased`|Amount of energy currently purchased from this charger|Stays at this level until all the purchased energy is transferred from the charger, resets to new purchases.  Much like gas pumps in real-life where they show the last transaction until a new one is started.|
+|`charger_vehicle_percentage`|Percentage full the battery of the connected vehicle is, up to 1 when completely full.|Is 0 when no vehicle is connected.|
+|`tank_loading_active`|Loading fluid into a tank||
+|`tank_unloading_active`|Unloading fluids from a tank||
+|`tank_buffer_active`|Liquid in the tank buffer|This is likely to be 0 if using as an unloader as liquid will be removed from the buffer immediately once unloaded.  If it's not, then the unloader isn't connected right.  For loaders, the buffer will be full if not loading.  If the buffer is empty on a loader, it means no liquid is going to it from connected sources.  So this works as a good status indicator for loader/unloader connections.  Hint hint...|
 
-|Variable|0|1|Note|
-|-|-|-|-|
-|`clicked`|Else|Decor is clicked this tick||
-|`activated`|Decor is clicked an odd number of times since it's placed|Think Vanilla levers.|
+
 
 ## Poles
-### Binary Variables
-
-|Variable|0|1|Note|
-|-|-|-|-|
-|`linked`|Signal is unconnected|Signal is linked with a signal controller|Only valid for traffic signals.|
-|`slab_present_up`|Else|A top-slab block is above this block||
-|`slab_present_down`|Else|A bottom-slab block is below this block|
+|Variable|Value|Note|
+|-|-|-|
+|`linked`|Signal is linked with a signal controller|Only valid for traffic signals.|
+|`slab_present_up`|A top-slab block is above this block||
+|`slab_present_down`|A bottom-slab block is below this block|
 
 The following variables are <axis>-based, and can have the following suffixes: up, down, north, south, east, west, northeast, northwest, southeast, southwest.
 
@@ -427,85 +397,17 @@ The following variables are <axis>-based, and can have the following suffixes: u
 |`matching_present_<axis>`|Else|The same type of pole block is present at this axis relative to the block||
 |`solid_present_<axis>`|Else|A block with a solid face is present at this axis relative to the block|Note that the entire block may not be solid; this is only for the face.  Sideways stairs are one such block that may return 1 here sometimes depending on orientation.|
 
-## Fuel Pumps
-### Binary Variables
 
-|Variable|0|1|Note|
-|-|-|-|-|
-|`fuelpump_active`|Pump idle|Pump connected to a vehicle||
-|`fuelpump_free`|Pump charges a price for fuel|No prices set for pump||
-
-### Analog Variables
-
-|Variable|Value|Note|
-|-|-|-|
-|`fuelpump_stored`|Amount of fuel currently stored in the fuel pump, in mb||
-|`fuelpump_dispensed`|Amount of fuel dispensed from the fuel pump, in mb||
-|`fuelpump_purchased`|Amount of fuel currently purchased from this pump|Stays at this level until all the purchased fuel is used from the pump, resets to new purchases.  Much like gas pumps in real-life where they show the last transaction until a new one is started.|
-
-### Text Variables
-
-|Variable|Value|Note|
-|-|-|-|
-|`fuelpump_fluid`|The name of the fluid currently stored in the fuel pump, or a blank string if no fluid is in the pump.|
-
-## Fluid Loaders/Unloaders
-### Binary Variables
-
-|Variable|0|1|Note|
-|-|-|-|-|
-|`tank_loading_active`|Not loading|Loading fluid into a tank||
-|`tank_unloading_active`|Not unloading|Unloading fluids from a tank||
-|`tank_buffer_active`|Nothing in the tank buffer|Liquid in the tank buffer|This is likely to be 0 if using as an unloader as liquid will be removed from the buffer immediately once unloaded.  If it's not, then the unloader isn't connected right.  For loaders, the buffer will be full if not loading.  If the buffer is empty on a loader, it means no liquid is going to it from connected sources.  So this works as a good status indicator for loader/unloader connections.  Hint hint...|
-
-
-## Chargers
-### Binary Variables
-
-|Variable|0|1|Note|
-|-|-|-|-|
-|`charger_active`|Charger idle|Charger connected to a vehicle||
-|`charger_free`|Charger charges a price for energy|No prices set for charger||
-
-### Analog Variables
-
-|Variable|Value|Note|
-|-|-|-|
-|`charger_dispensed`|Amount of energy dispensed from the charger, in mb (don't ask)||
-|`charger_purchased`|Amount of energy currently purchased from this charger|Stays at this level until all the purchased energy is transferred from the charger, resets to new purchases.  Much like gas pumps in real-life where they show the last transaction until a new one is started.|
-|`charger_vehicle_percentage`|Percentage full the battery of the connected vehicle is, up to 1 when completely full.|Is 0 when no vehicle is connected.|
-
-# Radio variables
-These variables are used on all radios.  Be them on vehicles or blocks.
-### Binary Variables
-
-|Variable|0|1|Note|
-|-|-|-|-|
-|`radio_active`|Radio idle|Radio playing audio||
-
-### Analog Variables
-
-|Variable|Value|Note|
-|-|-|-|
-|`radio_volume`|The volume of the radio|From 0 to 10. No, it does not go to 11.|
-|`radio_preset`|The currently-selected preset|-1 if no preset is selected.|
 
 # Bullet Variables
 These variables are used on bullets.  Mainly for spawning hit particles.
-### Binary Variables
-
-|Variable|0|1|Note|
-|-|-|-|-|
-|`bullet_hit`|Bullet flying|Bullet hits something|This can be a block, entity, vehicle, etc.|
-|`bullet_hit_block`|Else|Bullet hits a block|At this time the bullet will be considered to be at the location of the block, which puts it at the very bottom of it due to how block coordinates are structured.  Therefore, any particles spawned should have at LEAST a y-offset of 1, and likely more.|
-|`bullet_hit_entity`|Else|Bullet hits an entity|This does not include vehicles, only mobs and players and other "soft" targets.|
-|`bullet_hit_vehicle`|Else|Bullet hits a vehicle or a part on a vehicle||
-|`bullet_hit_armor`|Else|Bullet hits an armor box on a vehicle||
-|`bullet_hit_burst`|Else|Bullet has timed out and is performing its air-burst logic. |This is not the standard age timeout, rather, this is the JSON-defined parameter.|
-|`bullet_hit_penetrated`|Else|Bullet has hit armor and completely penetrated.|Does not detect how much armor, just if it made it through.|
-### Analog Variables
-
 |Variable|Value|Note|
 |-|-|-|
+|`bullet_hit`|Bullet hits something|This can be a block, entity, vehicle, etc.|
+|`bullet_hit_block`|Bullet hits a block|At this time the bullet will be considered to be at the location of the block, which puts it at the very bottom of it due to how block coordinates are structured.  Therefore, any particles spawned should have at LEAST a y-offset of 1, and likely more.|
+|`bullet_hit_entity`|Bullet hits an entity|This does not include vehicles, only mobs and players and other "soft" targets.|
+|`bullet_hit_vehicle`|Bullet hits a vehicle or a part on a vehicle||
+|`bullet_hit_armor`|Bullet hits an armor box on a vehicle||
+|`bullet_hit_burst`|Bullet has timed out and is performing its air-burst logic. |This is not the standard age timeout, rather, this is the JSON-defined parameter.|
+|`bullet_hit_penetrated`|Bullet has hit armor and completely penetrated.|Does not detect how much armor, just if it made it through.|
 |`bullet_burntime`|The amount of burn time left on the bullet||
-
