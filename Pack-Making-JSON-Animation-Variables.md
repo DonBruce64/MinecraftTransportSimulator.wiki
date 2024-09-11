@@ -388,14 +388,9 @@ These variables are used on blocks like decor and poles.  Each variable is speci
 |`linked`|Signal is linked with a signal controller|Only valid for traffic signals.|
 |`slab_present_up`|A top-slab block is above this block||
 |`slab_present_down`|A bottom-slab block is below this block|
-
-The following variables are <axis>-based, and can have the following suffixes: up, down, north, south, east, west, northeast, northwest, southeast, southwest.
-
-|Variable|0|1|Note|
-|-|-|-|-|
-|`neighbor_present_<axis>`|Else|Another pole block is present at this axis relative to the block||
-|`matching_present_<axis>`|Else|The same type of pole block is present at this axis relative to the block||
-|`solid_present_<axis>`|Else|A block with a solid face is present at this axis relative to the block|Note that the entire block may not be solid; this is only for the face.  Sideways stairs are one such block that may return 1 here sometimes depending on orientation.|
+|`neighbor_present_<AXIS>`|Another pole block is present at this axis relative to the block|Axis can be any of: `up`, `down`, `north`, `south`, `east`, `west`, `northeast`, `northwest`, `southeast`, `southwest`.|
+|`matching_present_<AXIS>`|The same type of pole block is present at this axis relative to the block||
+|`solid_present_<AXIS>`|A block with a solid face is present at this axis relative to the block|Note that the entire block may not be solid; this is only for the face.  Sideways stairs are one such block that may return 1 here sometimes depending on orientation.|
 
 
 
