@@ -189,27 +189,27 @@ These variables are used on parts.  The part to use them on must be specified as
 
 ## Engines
 ### Binary Variables
-
-|Variable|0|1|Note|
-|-|-|-|-|
-|`engine_clutch_upshift`|Else|Engine shifting up|It stays at this value for the duration of clutchTime as specified in the engine.  If clutchTime is 0, then this variable will always return 0.|
-|`engine_clutch_downshift`|Else|Engine shifting down|It stays at this value for the duration of clutchTime as specified in the engine.  If clutchTime is 0, then this variable will always return 0.|
-|`engine_isautomatic`|Else|Engine shifts automatically|If the engine has an automatic gearbox rather than a standard one, this variable will return 1. Otherwise this variable will always return 0.|
-|`engine_badshift`|Else|Engine attempted to shift in the wrong direction and was unsuccessful.|
-|`engine_reversed`|Engine in forward gears|Engine in reverse gear|A more continent way to do animations for reversing things instead of clamped gear checks.|
-|`engine_magneto`|Magneto off|Magneto on|For engines without their own magneto button, this will return 1 when the key is in the ON position.|
-|`engine_starter`|Starter off|Starter on||
-|`engine_starter_hand`|Else|Engine is crank-started by hand||
-|`engine_running`|Engine off|Engine running and consuming fuel||
-|`engine_powered`|Engine stationary|Engine spinning||
-|`engine_shift_up`*|Else|Engine needs to try to up-shift this tick|Is set to 0 after the tick (and possible up-shift operation) completes.|
-|`engine_shift_down`*|Else|Engine needs to try to down-shift this tick|Is set to 0 after the tick (and possible down-shift operation) completes.|
-|`engine_shift_neutral`*|Else|Engine needs to try to shift into neutral this tick|Is set to 0 after the tick.|
-|`engine_jumper_cable`|Else|Engine connected to another engine via a jumper cable||
-|`engine_backfired`|Else|Engine has backfired this tick|Is set to 0 after the tick.|
+|Variable|Value|Note|
+|-|-|-|
+|`engine_clutch_upshift`|Engine shifting up|It stays at this value for the duration of clutchTime as specified in the engine.  If clutchTime is 0, then this variable will always return 0.|
+|`engine_clutch_downshift`|Engine shifting down|It stays at this value for the duration of clutchTime as specified in the engine.  If clutchTime is 0, then this variable will always return 0.|
+|`engine_isautomatic`|Engine shifts automatically|If the engine has an automatic gearbox rather than a standard one, this variable will return 1. Otherwise this variable will always return 0.|
+|`engine_badshift`|Engine attempted to shift in the wrong direction and was unsuccessful.|
+|`engine_reversed`|Engine in reverse gear|A more continent way to do animations for reversing things instead of clamped gear checks.|
+|`engine_magneto`|Magneto on|For engines without their own magneto button, this will return 1 when the key is in the ON position.|
+|`engine_starter`|Starter on||
+|`engine_starter_hand`|Engine is crank-started by hand||
+|`engine_running`|Engine running and consuming fuel||
+|`engine_powered`|Engine spinning||
+|`engine_shift_up`*|Engine needs to try to up-shift this tick|Is set to 0 after the tick (and possible up-shift operation) completes.|
+|`engine_shift_down`*|Engine needs to try to down-shift this tick|Is set to 0 after the tick (and possible down-shift operation) completes.|
+|`engine_shift_neutral`*|Engine needs to try to shift into neutral this tick|Is set to 0 after the tick.|
+|`engine_jumper_cable`|Engine connected to another engine via a jumper cable||
+|`engine_backfired`|Engine has backfired this tick|Is set to 0 after the tick.|
+| `engine_piston_X_Y_Z_crank`|Divides the crankshaft rotation (`engine_rotation`) into Y sectors, and is '1' when the crank is in sector X. Z is the angle you want to offset this rotation.|Example, `engine_piston_2_4_10_crank` will return `1` when the crank shaft is between 1/4 (90) and 2/4 (180) rotation, but offset by 10 degrees, so between the angles of 100 and 190.|
+|`engine_pistion_X_Y_Z_cam`|Like engine_piston_X_Y_Z_crank, just for the camshaft (1/2 crankshaft rotation).|Example, `engine_piston_2_4_10_cam` will return `1` when the crank shaft is between 1/4/2 (45) and 2/4/2 (90) rotation, but offset by 10 degrees, so between the angles of 55 and 100.|
 
 ### Analog Variables
-
 |Variable|Value|Note|
 |-|-|-|
 |`engine_rotation`|Current engine rotation, in degrees|A constantly-increasing number that matches the engine RPM designed for things that need to rotate with the engine speed, such as fans and output shafts.|
@@ -236,16 +236,14 @@ These variables are used on parts.  The part to use them on must be specified as
 |`engine_temp_ambient`|The ambient temperature of the biome this engine currently resides in||
 |`engine_pressure`|The current pressure, in PSI|For combustion engines, this is the oil pressure, with values before 40PSI causing damage. For steam engines, this is the boiler pressure.|
 |`engine_gear`|The current gear of the engine|Valid only for engines that have gears (not aircraft).  Will be 0 if the vehicle is in neutral, and -1 if the vehicle is in reverse.|
+|`engine_gearshift`|Is always 0 degrees when in neutral gear.  Is -5 degrees when in reverse for manuals, -15 for automatics.  For automatics, is +15 degrees when in forwards gear.  For manuals, increments 5 degrees for every gear.  e.g., gear 4 is 20 degrees.||
+|`engine_gearshift_hvertical`|Ranges from -15 to 15 depending on the selected gear and number of gears in the transmission.  Is 0 degrees when in neutral gear.|Used to rotate the gearshift forwards and backwards for H-pattern shifters.|
+|`engine_gearshift_hhorizontal`|If an engine with only two gears (R, N, 1) is present, this will always be 0.  Otherwise, 5 degrees will be put between all columns, except when there's only 3 or 4 gears, in which case it will be 10.  So for a 5-speed this will range from -5 to 5, with a stop at 0 for gears 3 and 4.  Is 0 degrees when in neutral gear.|Used to rotate the gearshift left and right for H-pattern shifters.|
 |`engine_hours`|The number of hours accumulated on the engine||
 |`engine_starter_power`|How much the engine's starter will increase the RPM every 4 ticks||
 |`engine_jet_power_factor`|Current jetPowerFactor on this engine||
 |`engine_bypass_ratio`|Current bypassRatio on this engine||
-### Special Variables
 
-* `engine_gearshift` - Is always 0 degrees when in neutral gear.  Is -5 degrees when in reverse for manuals, -15 for automatics.  For automatics, is +15 degrees when in forwards gear.  For manuals, increments 5 degrees for every gear.  e.g., gear 4 is 20 degrees.
-* `engine_gearshift_hvertical` – Used to rotate the gearshift forwards and backwards for H-pattern shifters.  Ranges from -15 to 15 depending on the selected gear and number of gears in the transmission.  Is 0 degrees when in neutral gear.
-* `engine_gearshift_hhorizontal` – Used to rotate the gearshift left and right for H-pattern shifters.  If an engine with only two gears (R, N, 1) is present, this will always be 0.  Otherwise, 5 degrees will be put between all columns, except when there's only 3 or 4 gears, in which case it will be 10.  So for a 5-speed this will range from -5 to 5, with a stop at 0 for gears 3 and 4.  Is 0 degrees when in neutral gear.
-* `engine_piston_X_Y_Z_crank` – This variable divides the crankshaft rotation (`engine_rotation`) into Y sectors, and is '1' when the crank is in sector X (otherwise returns '0'). Z is the angle you want to offset this rotation. For example, `engine_piston_2_3_0_crank` will return `1` when the crank shaft is between 1/3 and 2/3 rotation. Replacing `_crank` with `_cam` will return this value for the camshaft (1/2 crankshaft rotation).
 
 ## Guns
 ### Binary Variables
