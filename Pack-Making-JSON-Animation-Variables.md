@@ -69,6 +69,14 @@ These variables are available only on vehicles.
 
 |Variable|Value|Note|
 |-|-|-|
+|`navigation_light`*|Light is on||
+|`strobe_light`*|Light is on||
+|`taxi_light`*|Light is on||
+|`landing_light`*|Light is on||
+|`running_light`*|Light is on||
+|`headlight`*|Light is on||
+|`left_turn_signal`*|Signal is on||
+|`right_turn_signal`*|Signal is on||
 |`autopilot_present`*|The vehicle has an autopilot or cruise control option||
 |`autopilot_active`*|Autopilot or cruise control is active||
 |`door`|Parking brake off AND vehicle unlocked||
@@ -149,15 +157,6 @@ These variables are available only on vehicles.
 |`load_factor`|Current amount of Gs being enacted on the vehicle|G as in 1x earth gravity|
 |`load_factor_scaled`|Current amount of Gs being enacted on the vehicle, using scaled speed|G as in 1x earth gravity|
 
-One may also use a vehicle-based light as a variable.  These are the lights that come on when the switches in the panel are pressed.  The possible variable names are:
-* `navigation_light`
-* `strobe_light`
-* `taxi_light`
-* `landing_light`
-* `running_light`
-* `headlight`
-* `left_turn_signal`
-* `right_turn_signal`
 
 ## Connection
 Connection (hitch and hookup) variables follow a slightly different format, as the connection system allows for multiple connections per vehicle.  The specific format is in the form of `connection_groupIndex_connectionIndex_animation`, or you can use `connection_groupIndex_animation` if you don't care about the specific connection in a group (in which only the first, or active one, will be chosen).  This is parsed as follows:
