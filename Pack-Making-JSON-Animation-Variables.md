@@ -1,6 +1,6 @@
-Below is a listing of all animation variables currently supported in MTS.  Note that binary variables (those with a state of either 0 or 1), may be prefixed with a `!` symbol to get the inverted state of them.  For example `!horn` would be 1 if the horn is off, and 0 if the horn is on.
+Below is a listing of all animation variables currently supported in MTS.  Note that variables may be prefixed with a `!` symbol to get the inverted state of them.  For example `!horn` would be 1 if the horn is off, and 0 if the horn is on.  And `!speed` would be 1 if the speed is 0, and 0 if the speed is anything except 0.
 
-Properties that are marked with * can be modified using variableModifiers too, for more advanced functionality!
+Properties that are marked with * can be modified using [[variableModifiers|Pack Making JSON Variable Modifiers]] for more advanced functionality.
 
 # Global Variables
 These variables work on anything you create.
@@ -9,7 +9,7 @@ These variables work on anything you create.
 
 |Variable|Value|Note|
 |-|-|-|
-|`text_X_present`|At least 1 character of text is in slot number X.|Will return 0 if specified on something that doesn't have text or if the slot index is higher than the number of text slots.|
+|`text_X_present`|At least 1 character of text is in slot number X.|Will return 0 if specified on something that doesn't have text or if the slot index is higher than the number of text slots.||
 |`inliquid`|Entity is in liquid||
 |`player_interacting`|At least one player is interacting with this entity via a GUI.||
 |`player_crafteditem`|A player has just crafted an item in the GUI for this entity.||
@@ -48,18 +48,18 @@ These variables work on anything you create.
 |`damage_percent`|The percentage of damage accumulated on this entity with respect to its health.||
 |`collision_X_damage`|Damage accumulated on the Xth collision group of this entity||
 |`random`|A random decimal number picked between 0.0 and 1.0|Updates every tick and is separate between serverside and clientside, so AVOID using this for parts animations of any kind.||
-|`radar_X_distance`|The distance between the entity this is on, and the Xth radar tracking this vehicle.|||
+|`radar_X_distance`|The distance between the entity this is on, and the Xth radar tracking this vehicle.||
 |`radar_X_direction`|The angle between the entity this is on, and the Xth radar tracking this vehicle.||
-|`radar_aircraft_X_distance`|The distance between the entity this is on, and the X nearest aircraft|||
-|`radar_aircraft_X_direction`|The angle between the entity this is on, and the X nearest aircraft|||
-|`radar_aircraft_X_speed`|The speed of the X nearest aircraft|||
-|`radar_aircraft_X_altitude`|The altitude (Y-value) of the X nearest aircraft|||
-|`radar_aircraft_X_angle`|The angle between the entity this is on, and the X nearest aircraft, vertically|||
-|`radar_ground_X_distance`|The distance between the entity this is on, and the X nearest ground vehicle|||
-|`radar_ground_X_direction`|The angle between the entity this is on, and the X nearest ground vehicle|||
-|`radar_ground_X_speed`|The speed of the X nearest ground vehicle|||
-|`radar_ground_X_altitude`|The altitude (Y-value) of the X nearest ground vehicle|||
-|`radar_ground_X_angle`|The angle between the entity this is on, and the X nearest ground vehicle, vertically|||
+|`radar_aircraft_X_distance`|The distance between the entity this is on, and the X nearest aircraft||
+|`radar_aircraft_X_direction`|The angle between the entity this is on, and the X nearest aircraft||
+|`radar_aircraft_X_speed`|The speed of the X nearest aircraft||
+|`radar_aircraft_X_altitude`|The altitude (Y-value) of the X nearest aircraft||
+|`radar_aircraft_X_angle`|The angle between the entity this is on, and the X nearest aircraft, vertically||
+|`radar_ground_X_distance`|The distance between the entity this is on, and the X nearest ground vehicle||
+|`radar_ground_X_direction`|The angle between the entity this is on, and the X nearest ground vehicle||
+|`radar_ground_X_speed`|The speed of the X nearest ground vehicle||
+|`radar_ground_X_altitude`|The altitude (Y-value) of the X nearest ground vehicle||
+|`radar_ground_X_angle`|The angle between the entity this is on, and the X nearest ground vehicle, vertically||
 
 
 # Vehicle Variables
@@ -67,27 +67,27 @@ These variables are available only on vehicles.
 
 ### Binary Variables
 
-|Variable|0|1|Note|
-|-|-|-|-|
-|`autopilot_present`*|Else|The vehicle has an autopilot or cruise control option||
-|`autopilot_active`*|Else|Autopilot or cruise control is active||
-|`door`|Else|Parking brake off AND vehicle unlocked||
-|`engines_on`|Else|At least one engine is switched on.|Does not mean the engine is running, just that it is switched on.|
-|`engines_starting`|Else|At least one engine has a starter engaged.||
-|`engines_running`|No engine running|Any engine running||
-|`flaps_moving`|Flaps at setpoint|Flaps moving to setpoint||
-|`flaps_increasing`|Flaps at setpoint|Flaps less than and moving to setpoint||
-|`flaps_decreasing`|Flaps at setpoint|Flaps greater than and moving to setpoint||
-|`fueling`|Else|Vehicle being fueled||
-|`gear_present`|Else|Vehicle has landing gear as defined by gearSequenceDuration being non-zero||
-|`gear_setpoint`|Down|Up|Current command to the landing gear.|
-|`gear_moving`|Landing gear stationary|Landing gear moving|Duration controlled by gearSequenceDuration.|
-|`horn`|Horn key released|Horn key pressed||
-|`locked`|Vehicle unlocked|Vehicle locked||
-|`missile_incoming`|Else|Any missile tracking your vehicle|Useful for making a missile warning system|
-|`p_brake`|Parking brake released|Parking brake applied|
-|`reverser`|Normal thrust|Reverse thrust activated|
-|`reverser_present`|No reverse thrust systems present on the vehicle|Either a propeller can be reversed, the vehicle has a jet engine, or it is a blimp.|
+|Variable|Value|Note|
+|-|-|-|
+|`autopilot_present`*|The vehicle has an autopilot or cruise control option||
+|`autopilot_active`*|Autopilot or cruise control is active||
+|`door`|Parking brake off AND vehicle unlocked||
+|`engines_on`|At least one engine is switched on.|Does not mean the engine is running, just that it is switched on.|
+|`engines_starting`|At least one engine has a starter engaged.||
+|`engines_running`|Any engine running||
+|`flaps_moving`|Flaps moving to setpoint||
+|`flaps_increasing`|Flaps less than and moving to setpoint||
+|`flaps_decreasing`|Flaps greater than and moving to setpoint||
+|`fueling`|Vehicle being fueled||
+|`gear_present`|Vehicle has landing gear as defined by gearSequenceDuration being non-zero||
+|`gear_setpoint`|Gear is commanded to be up|Gear does not mean gear is actually up, just that it is requested to be that way.|
+|`gear_moving`|Landing gear moving|Duration controlled by gearSequenceDuration.|
+|`horn`|Horn is on||
+|`locked`|Vehicle locked||
+|`missile_incoming`|Any missile tracking your vehicle|Useful for making a missile warning system|
+|`p_brake`|Parking brake applied|
+|`reverser`|Reverse thrust activated|
+|`reverser_present`|Either a propeller can be reversed, the vehicle has a jet engine, or it is a blimp.|
 
 ### Analog Variables
 
