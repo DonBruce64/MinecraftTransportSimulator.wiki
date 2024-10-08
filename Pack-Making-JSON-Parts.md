@@ -178,13 +178,14 @@ Interactable is a generic bucket for parts that can be interacted with.  These p
 > * crafting_bench – Works as a MTS crafting bench when clicked.  This requires supplemental parameters.
 > * jerrycan - Works as a jerrycan, allowing for fuel to be stored inside and then used to fuel vehicles without a fuel pump.
 > * battery - Works as a battery, allowing a charge to be stored inside and then used to charge electric vehicles without a charger.
-> * furnace – Works as a furnace when clicked.  Will take fuel internally, or externally depending on the furnace type.
-* furnaceType - What type of furnace this is.  Only required if this is a furnace component.  Valid types are:
-> * standard - Standard furnace with Vanilla burnable fuel.  Will pull from crates if those feed vehicles.
+> * furnace – Works as a furnace when clicked.  Will take fuel internally, or externally depending on the crafter type.
+> * brewer - Works as a brewing stand when clicked.  Will take fuel internally, or externally depending on the crafter type.
+* crafterType - What type of crafter this is.  Only required if this is a furnace or brewing stand component.  Valid types are:
+> * standard - Standard crafter with Vanilla fuel.  Will pull from crates if those feed vehicles.
 > * fuel - Runs off fuel liquid stored in barrels on the vehicle, or jerrycans if clicked on the furnace with them.
 > * electric - Runs off electric power.  Only valid for vehicles.
-* furnaceRate - The processing rate of this furnace.  This will make the furnace process items faster.  This does NOT affect the fuel used, so a 2x multiplier here will make the furnace process and use fuel twice as fast.
-* furnaceEfficiency - The efficiency of the furnace.  A value of 1.0 will make it use the standard rate of fuel for processing.  Lower values will use less fuel, higher values more fuel.  For `fuel` furnaces, a value of 1.0 makes for 20 ticks of burn time for 1mb.  For `electric` furnaces, a value of 1.0 gives 500 ticks burn time for 1 electric unit.
+* crafterRate - The processing rate of this crafter.  This will make the crafter process items faster.  This does NOT affect the fuel used, so a 2x multiplier here will make the crafter process and use fuel twice as fast.
+* crafterEfficiency - The efficiency of the crafter.  A value of 1.0 will make it use the standard rate of fuel for processing.  Lower values will use less fuel, higher values more fuel.  For FUEL crafters, a value of 1.0 makes for 20 ticks of run time for 1mb.  For ELECTRIC furnaces, a value of 1.0 gives 500 ticks run time for 1 electric unit.
 * feedsVehicles – If set, this part's inventory can be used by the vehicle and its parts.  This does not affect loader/unloader operations.
 * hasBlowoutPanels - If this part is a crate with ammo, or barrel with fuel, and it is hit, then when it is destroyed it will not make a massive explosion like normal.  Used for specialty ammo crates that shouldn't nuke the vehicle they are on if compromised.
 * canBeOpenedInHand – If set, this inventory will be able to be opened while in the player's hand.  Only valid for chests.
