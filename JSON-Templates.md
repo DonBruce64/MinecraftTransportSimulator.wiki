@@ -1,6 +1,6 @@
 test n stuff
 
 General Parts
-* [[Wheels]]
-* [[Guns]]
+* [[Wheel JSON Template]]
+* [[Gun JSON Template]]
 * [[aaaah]]
