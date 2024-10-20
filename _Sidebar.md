@@ -10,6 +10,7 @@
 * [[Pack Making General Conventions]]
 * [[Pack Making JSON Colors]]
 * [[Pack Compiling for 1.16.5]]
+* [[JSON Templates]]
 
 
 ### Models:
@@ -52,6 +53,3 @@
     * [[Particles|Pack Making JSON Particles]]
     * [[Cameras|Pack Making JSON Cameras]]
   * [[Constant Values|Pack Making JSON Constant Values]]
-
-### JSON Templates:
-  * [[Test]]
