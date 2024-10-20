@@ -140,7 +140,7 @@ test n stuff
         "maxDistanceVolume": 0.0
       },
       
-		//SKID - OUT
+		//SKID
 		{
         "name": "mts:wheel_skidding",
         "activeAnimations": [
@@ -189,58 +189,7 @@ test n stuff
         ],
         "looping": true,
         "isExterior": true
-      },
-		//SKID - IN
-		{
-        "name": "mtsofficialpack:wheel_skidding_inside",
-        "activeAnimations": [
-        {
-            "animationType": "visibility",
-            "variable": "ground_onground",
-            "clampMin": 1,
-            "clampMax": 1
-          },
-          {
-            "animationType": "visibility",
-            "variable": "slip",
-			"absolute": true,
-            "clampMin": 2,
-            "clampMax": 1000
-          }
-        ],
-		"volumeAnimations": [
-		  {
-            "animationType": "translation",
-            "variable": "slip",
-			"absolute": true,
-            "axis": [0,0.03,0],
-			"clampMax": 0.9
-          }
-        ],
-		"pitchAnimations": [
-		  {
-            "animationType": "translation",
-            "variable": "slip",
-			"absolute": true,
-            "axis": [0,0.002,0],
-			"offset": 0.8,
-			"clampMin": 0.8,
-            "clampMax": 1001.0
-          },
-		  {
-            "animationType": "translation",
-            "variable": "slip",
-			"absolute": true,
-            "axis": [0,0.003,0],
-			"offset": -0.05,
-			"clampMin": 0.01,
-			"clampMax": 1001.0
-          }
-        ],
-        "looping": true,
-        "isInterior": true
       }
-
 	],
     "particles": [
       //driftsmoke
