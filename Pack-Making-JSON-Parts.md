@@ -118,6 +118,7 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 * forceHandheldCameras - If true, then this gun will force the custom camera when hand-held.  Useful for custom HUDs.  Does not affect third-person mode.
 * isSemiAuto – If set, the gun will only be able to be fired once per button press.
 * fireSolo – If true, this makes it so that only one of this type of gun can be selected and fired at a time. This is useful for missiles and bombs that have different types of ammunition, as you can load different guns with different types of ammunition, and switch between the individual guns. If not used or set to false, cycling through weapons will select all weapons of the same type.
+* windsDownInstantly - If true, then when this gun has windup it will wind down instantly.  This allows for essentially charged-shot guns.
 * resetPosition – If true, this gun will return to its default yaw and pitch if it not active. This is useful for anyone who likes to keep their large assortment of weapons nice and tidy.
 * disableMuzzleOrientation - If true, then this gun will fire bullets to align with itself only, and not with the muzzle rot parameter.  However, the initial velocity will still align with the rot parameter.  This allows the muzzle to be rotated to adjust the firing direction without modifying the orientation of the spawned bullet.  Think bomb bays and rocket launchers with a jettison before burn.
 * capacity – The capacity of the gun, in number of bullets.
