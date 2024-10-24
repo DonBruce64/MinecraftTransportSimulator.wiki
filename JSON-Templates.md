@@ -337,6 +337,14 @@ test n stuff
 </details>
 
 <details>
+  <summary>Missile Rack Template</summary>
+  
+  ```
+
+```
+</details>
+
+<details>
   <summary>Crate Template</summary>
   
   ```
@@ -360,5 +368,37 @@ test n stuff
 ```
 </details>
 
-## More Bullshit
+## Bullets
+
+<details>
+  <summary>Bullet Template</summary>
+  
+  ```
+
+```
+</details>
+
+<details>
+  <summary>Bomb Template</summary>
+  
+  ```
+
+```
+</details>
+
+<details>
+  <summary>Rocket Template</summary>
+  
+  ```
+
+```
+</details>
+
+<details>
+  <summary>Missile Template</summary>
+  
+  ```
+
+```
+</details>
 ඞඞඞඞඞඞඞ
