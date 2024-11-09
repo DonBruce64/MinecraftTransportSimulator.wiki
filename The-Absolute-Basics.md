@@ -47,6 +47,7 @@ The subcategories are:
 - `poles` - code, textures and models for anything related to traffic lights, signs and poles itself. They follow their own logic, that's why they're not in `decor`
 - `vehicles` - code, textures and models for vehicles, the stars of the show and the thing that makes MTS MTS.
 
+For more advanced info on file structure, head to [Pack Making General File Structure](https://github.com/DonBruce64/MinecraftTransportSimulator/wiki/Pack-Making-General-File-Structure)
 ## STEP 2 - First Tweaks
 It is advised to, before jumping straight to making your own pack, practice a little within OCP in order to get used to how one generally develops content for MTS.
 
@@ -67,6 +68,10 @@ The file structure is the same like in the exported .jar.
 
 Any coding should be done with the .json from the `mts_dev` folder because that allows us to immediately import any changes to the code _without closing or restarting minecraft_. 
 This saves us a ton of time and pain!
+
+Head back to Minecraft, go to settings>controls and look for "mts dev hotkey". Assign a key of your choice, this will be used later to import code with the press of a button.
+
+IMPORTANT! Devmode allows us to import changed codes without any issues, but we can't import assets like new or changed textures / models the same way. Thats why for changes that require new assets to take place, you need to recompile your extracted assets. More on that later.
 
 ### Changing Textures
 
@@ -92,5 +97,46 @@ Make sure the texture is in the right place.
 Open `fordmustang69.json` from the `mts_dev` folder and look for `"definitions":`-block.
 
 Add another entry that references your new texture.
+When you're done, check the solution below. It should look something like this:
+<details>
+  <summary>Spoiler!</summary>
+  
+  ```json
+{
+      "subName": "_ugly",
+      "name": "Ugly Ford Mustang",
+      "extraMaterialLists": [
+        [
+          "minecraft:diamond:1",
+        ]
+      ]
+    }
+```
+</details>
+
+Make sure your commas are right! The last block of a section is never allowed to have a comma or else the code won't parse!
+```json
+"Section": [
+   {...},
+   {...},
+   {...},
+   {...}   <- last block must be comma free!
+]
+```
+
+Copy the modified `fordmustang69.json` file from `mts_dev` and head back to your extracted OCP assets.
+Paste it into the correct folder and replace the old file.
+
+### Recompilation
+
+- For Windows:
+- For Apple: For apple devices, recompiling a pack back into a .jar is pretty straight forward. Go back in the extracted OCP until you see the following files: `vingette.png`, `assets`, `data`(1.16 only), `mtsofficialpack`, `pack.mcmeta` and `META-INF`.
+
+Select all of the files at once, right click and press `compress`.
+You will now have a .zip file.
+Chance .zip to .jar, hit enter and confirm new suffix. Change your .jars name back to its original or pick a new name.
+
+Run Minecraft again and if everything went right, you should now have successfully added your own paint job to OCP!
+
 
 
