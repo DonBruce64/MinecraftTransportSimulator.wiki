@@ -94,7 +94,7 @@ Save the texture but change the suffix to something else so the vehicle name sta
 
 Make sure the texture is in the right place.
 
-Open `fordmustang69.json` from the `mts_dev` folder and look for `"definitions":`-block.
+Open `fordmustang69.json` from the `mts_dev` folder and look for `"definitions":`-component.
 
 Add another entry that references your new texture.
 When you're done, check the solution below. It should look something like this:
@@ -114,6 +114,8 @@ When you're done, check the solution below. It should look something like this:
 ```
 </details>
 
+For more in-depth info on the "definitions" component, head to [JSON Definitions](https://github.com/DonBruce64/MinecraftTransportSimulator/wiki/Pack-Making-JSON-Definitions)
+
 Make sure your commas are right! The last block of a section is never allowed to have a comma or else the code won't parse!
 ```json
 "Section": [
@@ -129,8 +131,9 @@ Paste it into the correct folder and replace the old file.
 
 ### Recompilation
 
-- For Windows:
-- For Apple: For apple devices, recompiling a pack back into a .jar is pretty straight forward. Go back in the extracted OCP until you see the following files: `vingette.png`, `assets`, `data`(1.16 only), `mtsofficialpack`, `pack.mcmeta` and `META-INF`.
+- For Windows: If you used `WinRar` to assess the jar, all you need to do to save the changes made and hit "yes i want to update the file in the archive".
+
+- For Apple: For apple devices, recompiling a pack back into a .jar is a bit more complex but still pretty straight forward. Go back in the extracted OCP until you see the following files: `vingette.png`, `assets`, `data`(1.16 only), `mtsofficialpack`, `pack.mcmeta` and `META-INF`.
 Select all of the files at once, right click and press `compress`.
 You will now have a .zip file.
 Chance .zip to .jar, hit enter and confirm new suffix. Change your .jars name back to its original or pick a new name.
