@@ -136,7 +136,7 @@ Select all of the files at once, right click and press `compress`.
 You will now have a .zip file.
 Chance .zip to .jar, hit enter and confirm new suffix. Change your .jars name back to its original or pick a new name.
 
-Run Minecraft again and if everything went right, you should now have successfully added your own paint job to OCP!
+Run Minecraft again and if everything went right, you should now have successfully changed the crates appearance and added your own custom paint job to the game!
 
 
 
