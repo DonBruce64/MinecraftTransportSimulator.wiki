@@ -65,6 +65,7 @@ The file structure is the same like in the exported .jar.
 
 Any coding should be done with the .json from the `mts_dev` folder because that allows us to immediately import any changes to the code _without closing or restarting minecraft_. 
 This saves us a ton of time and pain!
+We want to work with just OCP now, so leave the folder name unchanged and keep it in mts_dev!
 
 Head back to Minecraft, go to settings>controls and look for "mts dev hotkey". Assign a key of your choice, this will be used later to import code with the press of a button.
 
@@ -74,9 +75,10 @@ IMPORTANT! Devmode allows us to import changed codes without any issues, but we 
 It is advised to, before jumping straight to making your own pack, practice a little within OCP in order to get used to how one generally develops content for MTS.
 
 ### Changing a Texture
-Lets start simple and change the wooden crate texture.
+Lets start simple and change the the texture of OCPs wooden crate.
 
-Find the `crate.png` texture and modify it in the image editor of your choice. You could draw a big X on it for example.
+First, you need to locate the crate textures. A crate is a part and since we're looking for a texture, you need to go to assets/mtsofficialpack/textures/parts`.
+Pick the `crate.png` texture and modify it in the image editor of your choice. You could draw a big X on it for example.
 
 Save the texture and replace the original with it. Thats it! 
 
