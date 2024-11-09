@@ -8,6 +8,8 @@ You do **NOT** need to know Java in order to make a Pack for MTS!
 What do DO need is the following:
 - any **text editing program**, recommended are `Notepad++` for Windows & [BBedit](https://www.barebones.com/products/bbedit) for Apple devices
 - a **3D modelling program** such as [Blender](https://www.blender.org/download/) or [Blockbench](https://www.blockbench.net)
+  - `Blender` is a powerful software but the learning curve is very steep. Better for less blocky cars and more realistic shapes.
+  - `Blockbench` is very user friendly and perfect for minecrafty vehicles. Also great for texturing your model. Recommended for beginners.
 - an **Image editor** such as [Kleki](https://kleki.com), `Paint.net`, `Photoshop`, `Gimp`, or directly in the modelling program, if supported
 
 Optional:
