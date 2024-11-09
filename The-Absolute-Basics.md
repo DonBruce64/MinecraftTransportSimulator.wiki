@@ -19,11 +19,11 @@ Optional:
 ## STEP 1 - Understanding File Structure
 Great, you have all your tools ready? Let's dive in!
 
-What is important is that you do not start from scratch! Thats called Masochism and we don't want even more masochists among us.
+What is important is that you do not start from scratch! Thats called Masochism!
 
-You are going to download the [Official Content Pack](https://www.curseforge.com/minecraft/mc-mods/transport-simulator-official-vehicle-set) first. The file comes in a .jar format, all the interesting stuff is inside! If you're on Windows, use `WinRar` to extract its contents, if you're on Apple, you need to use [The Unarchiver](https://theunarchiver.com).
+You are going to download the [Official Content Pack](https://www.curseforge.com/minecraft/mc-mods/transport-simulator-official-vehicle-set) first. The file comes in a .jar format, all the interesting stuff is inside! If you're on Windows, use `WinRar` to simply access its contents, if you're on Apple, you need to extract the assets using [The Unarchiver](https://theunarchiver.com).
 
-After extracting, you're gonna see a lot of folders filed away in even more folders. Don't worry if it feels overwhelming at first, that's normal for weak individuals like you ;)
+After opening / extracting, you're gonna see a lot of folders filed away in even more folders. Don't worry if it feels overwhelming at first, that's normal for aspiring pack authors like you ;)
 
 The folder that we are going to focus on is the `assets/mtsofficialpack` folder.
 Inside it there are:
