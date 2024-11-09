@@ -2,6 +2,7 @@
 
 
 ### Getting Started:
+* [[The Absolute Basics]]
 * [[Pack Making General Introduction]]
 * [[Pack Making General Master File]]
 * [[Pack Making General File Structure]]
