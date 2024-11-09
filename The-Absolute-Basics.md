@@ -48,11 +48,8 @@ The subcategories are:
 - `vehicles` - code, textures and models for vehicles, the stars of the show and the thing that makes MTS MTS.
 
 For more advanced info on file structure, head to [Pack Making General File Structure](https://github.com/DonBruce64/MinecraftTransportSimulator/wiki/Pack-Making-General-File-Structure)
-## STEP 2 - First Tweaks
-It is advised to, before jumping straight to making your own pack, practice a little within OCP in order to get used to how one generally develops content for MTS.
 
-### Setting up Dev-Mode
-
+## STEP 2 - Setting up Devmode
 Before we get to code, we must set up the proper environment.
 
 Head to `mtsconfig.json` in your Minecraft config folder and look for an entry called `"devMode"`.
@@ -73,8 +70,10 @@ Head back to Minecraft, go to settings>controls and look for "mts dev hotkey". A
 
 IMPORTANT! Devmode allows us to import changed codes without any issues, but we can't import assets like new or changed textures / models the same way. Thats why for changes that require new assets to take place, you need to recompile your extracted assets. More on that later.
 
-### Changing Textures
+## STEP 3 - First Tweaks
+It is advised to, before jumping straight to making your own pack, practice a little within OCP in order to get used to how one generally develops content for MTS.
 
+### Changing a Texture
 Lets start simple and change the wooden crate texture.
 
 Find the `crate.png` texture and modify it in the image editor of your choice. You could draw a big X on it for example.
@@ -82,7 +81,7 @@ Find the `crate.png` texture and modify it in the image editor of your choice. Y
 Save the texture and replace the original with it. Thats it! 
 
 
-### Adding a custom vehicle texture - Part 1
+### Adding a custom vehicle texture
 
 In order to add a NEW vehicle texture, we're going to have to mess with both code and textures. To make it easier, you could import a vehicle model, `fordmustang69.obj` and one of its textures, `fordmustang69_red` into Blockbench for example.
 Select all model objects, right click, texture > fordmustang69_red.png.
@@ -141,5 +140,5 @@ Chance .zip to .jar, hit enter and confirm new suffix. Change your .jars name ba
 
 Run Minecraft again and if everything went right, you should now have successfully changed the crates appearance and added your own custom paint job to the game!
 
-
+## STEP 4 - IN PROGRESS 👹 
 
