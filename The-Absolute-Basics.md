@@ -6,11 +6,13 @@ said the unsuspecting user, full of glee and optimism, not yet aware of the horr
 
 You do **NOT** need to know Java in order to make a Pack for MTS!
 What do DO need is the following:
-- any **text editing program**, recommended are `Notepad++` for Windows & `BBedit` for Apple devices
+- any **text editing program**, recommended are `Notepad++` for Windows & [BBedit](https://www.barebones.com/products/bbedit) for Apple devices
 - a **3D modelling program** such as [Blender](https://www.blender.org/download/) or [Blockbench](https://www.blockbench.net)
 - an **Image editor** such as [Kleki](https://kleki.com), `Paint.net`, `Photoshop`, `Gimp`, or directly in the modelling program, if supported
+
+Optional:
 - a sound editing program such as [Audacity](https://www.audacityteam.org/)
-- a sound recording program like `fesfsf` for windows or [Audio Hijack](svsrvs) for Apple devices.
+- a sound recording program like `[placeholder]` for windows or [Audio Hijack](svsrvs) for Apple devices.
 
 ## STEP 1 - Understanding File Structure
 Great, you have all your tools ready? Let's dive in!
@@ -19,7 +21,7 @@ What is important is that you do not start from scratch! Thats called Masochism 
 
 You are going to download the [Official Content Pack](https://www.curseforge.com/minecraft/mc-mods/transport-simulator-official-vehicle-set) first. The file comes in a .jar format, all the interesting stuff is inside! If you're on Windows, use `WinRar` to extract its contents, if you're on Apple, you need to use [The Unarchiver](https://theunarchiver.com).
 
-After extracting, you're gonna see a lot of files filed away in even more files. Don't worry if it feels overwhelming at first, that's normal for weak individuals like you ;)
+After extracting, you're gonna see a lot of folders filed away in even more folders. Don't worry if it feels overwhelming at first, that's normal for weak individuals like you ;)
 
 The folder that we are going to focus on is the `assets/mtsofficialpack` folder.
 Inside it there are:
@@ -42,3 +44,51 @@ The subcategories are:
 - `parts` - Code, textures and models for any separate part such as wheels, engines, guns, crate, seat etc.
 - `poles` - code, textures and models for anything related to traffic lights, signs and poles itself. They follow their own logic, that's why they're not in `decor`
 - `vehicles` - code, textures and models for vehicles, the stars of the show and the thing that makes MTS MTS.
+
+## STEP 2 - First Tweaks
+It is advised to, before jumping straight to making your own pack, practice a little within OCP in order to get used to how one generally develops content for MTS.
+
+### Setting up Dev-Mode
+
+Before we get to code, we must set up the proper environment.
+
+Head to `mtsconfig.json` in your Minecraft config folder and look for an entry called `"devMode"`.
+Delete `"false"` and write `"true"` and save the document.
+
+Start Minecraft, place a vehicle, sit in it, right click with a wrench. A new GUI will pop up.
+You will press `"Export Pack"`. 
+
+In your Minecraft folder, a new folder called `"mts_dev"` will appear. If not, create a folder, name it `"mts_dev"` and hit `"Export Pack"` again.
+
+You will now find all the .json files (the code) of OCP in a folder titled `mtsofficialpack`.
+The file structure is the same like in the exported .jar.
+
+Any coding should be done with the .json from the `mts_dev` folder because that allows us to immediately import any changes to the code _without closing or restarting minecraft_. 
+This saves us a ton of time and pain!
+
+### Changing Textures
+
+Lets start simple and change the wooden crate texture.
+
+Find the `crate.png` texture and modify it in the image editor of your choice. You could draw a big X on it for example.
+
+Save the texture and replace the original with it. Thats it! 
+
+
+### Adding a custom vehicle texture - Part 1
+
+In order to add a NEW vehicle texture, we're going to have to mess with both code and textures. To make it easier, you could import a vehicle model, `fordmustang69.obj` and one of its textures, `fordmustang69_red` into Blockbench for example.
+Select all model objects, right click, texture > fordmustang69_red.png.
+
+You may now mess around by painting on the model or squiggling around in the texture sheet itself. 
+For now, vandalising it with random lines and shapes will do.
+
+Save the texture but change the suffix to something else so the vehicle name stays the same. You could call the new texture `fordmustang69_ugly`.
+
+Make sure the texture is in the right place.
+
+Open `fordmustang69.json` from the `mts_dev` folder and look for `"definitions":`-block.
+
+Add another entry that references your new texture.
+
+
