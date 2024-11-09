@@ -131,10 +131,10 @@ Paste it into the correct folder and replace the old file.
 
 - For Windows:
 - For Apple: For apple devices, recompiling a pack back into a .jar is pretty straight forward. Go back in the extracted OCP until you see the following files: `vingette.png`, `assets`, `data`(1.16 only), `mtsofficialpack`, `pack.mcmeta` and `META-INF`.
-
 Select all of the files at once, right click and press `compress`.
 You will now have a .zip file.
 Chance .zip to .jar, hit enter and confirm new suffix. Change your .jars name back to its original or pick a new name.
+
 
 Run Minecraft again and if everything went right, you should now have successfully changed the crates appearance and added your own custom paint job to the game!
 
