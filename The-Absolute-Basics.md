@@ -150,13 +150,15 @@ As you may have noticed, while your new fancy Mustang paintjob made it into the 
 
 This is because we didn't make an item icon yet. The game is trying to find an icon with the same name as your new texture, but is unsuccessful, therefore it returns the purple-black checker box, aka. the missing-texture icon.
 
-Let's fix this issue. In the OCP assets, we are going to go to where all item icons are located. The path is `assets/mtsofficialpack/textures/items/vehicles` 
+Let's fix this issue. In the OCP assets, we are going to go to where all item icons for vehicles are located. The path is `assets/mtsofficialpack/textures/items/vehicles` 
 
 Once you're there, you will see that all the vehicle icons are downscaled images of the respective vehicle itself. There are no rules of how one wants to approach item icons, as they are simple .png images. In theory you could draw your own icon, have text on it or even use a pixelated image of former US President Barack Obama!
 
-In OCPs case and for most other packs however, displaying the vehicle itself is the most common method. The item icons are not allowed to have a non 2-squared resolution, meaning you will have to stick to 16x16, 32x32, 64x64, 128x128 etc. 32x32 and 64x64 are the most commonly used resolutions.
+In OCPs case and for most other packs however, displaying the vehicle itself is the most common method. The item icons must have a 1:1 ratio 2-squared resolution, meaning you will have to stick to 16x16, 32x32, 64x64, 128x128 etc. 
+32x32 and 64x64 are the most commonly used resolutions for item icons.
 
 ### Taking the screenshot
+In order to make a downscaled icon of your vehicle, we have to screenshot it first.
 The best way to get a clean screenshot is by taking it within your 3D modelling program.
 Import the vehicles model, in this case `fordmustang69.obj` and its new texture `fordmustang69_ugly.png`.
 
@@ -164,7 +166,7 @@ Apply the texture to the model, then orient the model in a way that roughly rese
 As this is for educational purposes, it doesn't have to be perfect.
 
 Take a screenshot of the model (In Blockbench its ctrl+p) and save it in downloads.
-Converting the screenshot into a proper icon is possible with any image editing program, this guide will use [Kleki](https://kleki.com) to demonstrate the process. The screenshot should have a transparent background as that makes our job easier.
+Converting the screenshot into a proper icon is possible with any image editing program, though this guide will use [Kleki](https://kleki.com) to demonstrate the process. The screenshot should have a transparent background as that makes our job easier.
 
 ### Resizing the screenshot
 Open Kleki and drag the screenshot into the site. Let it drop onto the "import as new image" section. 
@@ -173,7 +175,7 @@ On the right side click the "Edit" tab, then select the "Resize" button.
 An interface will appear in which you can edit resolution sizes. Look for the higher pixel count and change that value to `16, 32, 64, 128, 256 [...]` or any desired resolution. Before pressing `OK`, change `Smooth` to `Pixelated` in the dropdown menu as to prevent blurriness.
 Hit "OK" to confirm.
 
-The image has been resized, but its height and width are still not identical.
+The image has been resized, but its height and width are still not 1:1, aka. of identical resolution.
 Press ctrl+c and press `To Clipboard` in the appearing interface.
 
 After copying the downsized screenshot, look to the top right. Right next to the Kleki logo, there's a button with a blank white square.
@@ -181,14 +183,169 @@ Pressing it will result in the "New Image" interface.
 In this interface you want to change the resolution to be the same on both width and height. Input your previously chosen resolution into both boxes. Then change the background to be transparent, you do this by pressing the small rounded button with the grey checker marks.
 
 Press ctrl+v to paste your screenshot, import it "As Layer", then hit "OK".
-All that's left to do is to download the finished product. You can do that by either pressing ctrl+s OR pressing the blue download button at the top right, also next to the Kleki logo.
+All that's left to do is to download the finished product. You can do that by either pressing ctrl+s OR pressing the blue download button at the top right, also positioned next to the Kleki logo.
 
 ### Adding the Icon
 
-Rename your item icon to have the vehicle name, just like you named your new vehicle texture.
+Rename your item icon to have the vehicle name, just like you previously named your new vehicle texture.
 If you went with the given example, you'd have to name it `fordmustang69_ugly.png`.
 Add it to the other vehicle item icons. 
 
 Save the changes to the jar (Windows) / recompile the assets (Apple), reboot Minecraft and if everything went well, you will now have a proper item icon for your new vehicle texture!
 
-## STEP 5 - how to feel like mincecraft duolingo
+## STEP 5 - Adding a new part
+Lets step it up by adding our own part!
+For this, we will be doing some modelling, texturing and coding.
+
+Lets start simple and add a new crate/storage type part.
+
+### Modelling the crate
+Any new vehicle, part or decor you want to add starts with a model.
+
+Making a crate is pretty straight forward since it lacks any complex shapes.
+In this lesson we are going to make a crate that looks like a Minecraft chest.
+If you feel a little adventurous, feel free to model whatever you like! A suitcase, a grocery bag, a tin can, a trash bag, anything goes!
+
+We are going to model in Blockbench:
+Open Blockbench and select "Generic Model" at the top of the list.
+
+Once you are in the modelling space, add a new cube. 
+
+Resize (press S) it so its dimensions are: `X:10 Y:7 Z:10`. This is our main chest body.
+
+Add a new cube, resize it to `X:10 Y:3 Z:10` and move it (press V) onto of the bigger cube. This is out chest lid.
+
+Add another cube, resize it to `X:2 Y:3 Z:1` and place it onto the front of the chest so it overlaps both the lid and the chest body.
+The result should look like this:
+# <img width="600" alt="BBchest1" src="https://github.com/user-attachments/assets/132f4c38-a8c6-45e7-9182-150ed32ec075">
+
+### Texturing the chest
+
+Select all cubes on the list on the right, then look at the left side of Blockbench where it says "Textures".
+Press the second icon from the left (Create Texture).
+
+In the new window, leave pixel density at 16x and Enable padding. Leave everything else as it is.
+Press "OK".
+
+Your chest will now have colours, though those are far from what a MC chest looks like. On the top right of BB, head to the Paint tab.
+Experiment around with the tools and paint your chest however you like.
+To paint faces obstructed by other cubes, you can simply hide them with the little eye icon next to the cube in the model object list.
+
+If you're done, the result could be something like this. Because I'm a a very funny comedian, I've added an Amogus too.
+<img width="600" alt="BBchest2" src="https://github.com/user-attachments/assets/81a91a90-33bf-4ab1-9344-16e481139926">
+
+### Finishing touches
+
+Now we have a model and a texture, though we are not quite done yet. Select all the cubes, right click and press "Convert to mesh".
+All the cube icons should be diamonds now.
+
+Select the lid and the hinge thing, right click and press "Merge Meshes". Both model objects are now merged.
+Rename the lid cube to `"lid"` and the main chest to `"chest"`.
+
+### Saving the model
+
+Right-click the texture and press "Save As". Save it to any desired place and give it a name, `testchest.png` for example.
+Move `testchest.png` to OCPs part textures, path is: `assets/mtsofficialpack/textures/parts`
+
+On the top of BB, next to the BB logo, there is a section called "File". Press it and select `"Export" > "Export OBJ Model"`.
+Give your chest model the same name you gave your texture. This is important, names have to match across models, code and textures!
+If you went with the example name, name your model `testchest.obj`
+Move the exported OBJ model to OCPs part objmodels, path is: `assets/mtsofficialpack/objmodels/parts`
+
+### Making the item icon
+If you want to make an item icon for your chest is up to you, as its not required for the part to be functional.
+
+### Coding the Chest
+
+Now we bring the chest to life with the power of json!
+Go to OCPs part jsons, path is: `assets/mtsofficialpack/jsondefs/parts`
+
+Find the `crate.json`file, duplicate it and name it `testchest.json`.
+Open the json file.
+
+Lets look at what we've got:
+
+The first JSON component is `"generic": {...}`.
+- It defines what type the part is. This is so it can fit to corresponding part slots on a vehicle that accept the inputted type. Think of a lock & key principle. (`"type": "interactable_crate",`)
+- It also defines the width and height of the crates hitbox. Clicking the hitbox ingame is what will later open the chest. 0.7 is a good value for now.
+
+The second JSON component is `"interactable": {...}`.
+- it defines what logic this part should run. In this case its a storage container, so "crate" is inputted.
+- `"ÌnventoryUnits"` define how many item slots the crate has. One unit (1.0) = 9 item slots. Default MC chests have 27 slots, so increase this number to 3.0. (3*9=27)
+
+Third Component is `"definitions": [...]`
+You may delete every entry here as we didn't add any variants to this part. The component should look like this now: `"definitions": [],`
+
+Fourth JSON Component is the most interesting one.
+It has several sub-components we will evaluate now. 
+
+` "animatedObjects"` & ` "sounds"` are of interest to us.
+
+Take a look at `"animatedObjects"`. There is only one entry there. These entry blocks reference one model object of the corresponding model the json is linked to, in this case `testchest.obj`.
+Conveniently, the targeted model object is already named `lid` for us, so we don't have to change nothing there.
+
+Now come the animations. We want to make the lid flip up. Our current `animationType` is `visibility`, which determines if the model object is visible or not.
+Flipping the lid up is a rotation type animation,  so replace `visibility` with `rotation`.
+
+The variable used to trigger the animation is already correct. `"player_interacting"` returns a 1 if the chest is opened, and a 0 of its closed. 
+The variable value needs to be fed into `"axis": [0.0,0.0,0.0],` to rotate the model object.
+Add `"axis": [0.0,0.0,0.0],` below `"variable"` and delete "clampMin" & "clampMax".
+
+The variable value gets multiplied by the X, Y and Z axis defined by "axis".
+Since we want our lid to rotate towards the back, that means it pivots back on the X axis.
+Input the amount of degrees the lid should rotate into the X axis section. The result should look like this: `"axis": [-90.0,0.0,0.0],`
+
+But there is a problem. Without any defined pivot point, how does the lid know where its hinges are? Our pivot point is defined by `"centerPoint": [0.0, 0.0, 0.0],`. Paste it below `"axis"`.
+
+To figure out our pivot point, we go back to Blockbench and press the Edit tab next to the Paint tab. Press P and move the small pivot point indicator to the back of the chest where the hinges would be. You can test if the lid opens correctly by pressing R and rotating around the red slider.
+
+This should look like this:
+<img width="600" alt="BBchest3" src="https://github.com/user-attachments/assets/824dbae8-3d46-43d9-88a5-a39f3b5cc844">
+
+Below "Size", there are the coordinates of the "Pivot Point".
+
+WARNING! Blockbench calculates coordinates with Pixels but MTS calculates them with Blender-Metres! One blender meter = 16 pixels!
+That means we're gonna have to do some quick maths!
+Divide the Pivot Point coordinates by 16 ([x,y,z]/16) and input the results into `"centerPoint":`.
+
+On the image above, the BB pivot point coords are `0.0, 7.0, -5.0`. Divided by 16, this equals `0.0, 0.4375, -0.3125`.
+
+Great! Now MTS knows when the lid has to open, where the lid has to pivot from, on which axis it has to rotate and by how many degrees!
+
+Replace `"reverseDelay": 10,` with `"duration": 20,`. Duration defines how many ticks it takes the lid to go from its initial position to its defined rotated position. Without duration, the lid would instantly snap open!
+20 tick = one second, so with a value of 20, the lid will take one second to open/close fully.
+
+Make sure the commas are right! If you're done, the animation code should look like this:
+```json
+"animatedObjects": [
+      {
+        "objectName": "lid",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "player_interacting",
+            "axis": [-90.0,0.0,0.0],
+            "centerPoint": [0,0.375,-0.3125],
+            "duration": 20
+          }
+        ]
+      }
+    ],
+```
+
+Moving on to sounds, delete everything from the sounds component so that it looks like this: `"sounds": [],`.
+Paste the provided snippet below into the brackets:
+```json
+      {
+        "name": "mtsofficialpack:crateopen",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "player_interacting",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+```
+So, what does what?
+- `name` - defines which sound should be played by inputting its name. 
+- `"activeAnimations": [...]` holds one or multiple animations that all have to be true in order 
