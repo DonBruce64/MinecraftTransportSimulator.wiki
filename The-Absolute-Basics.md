@@ -164,10 +164,31 @@ Apply the texture to the model, then orient the model in a way that roughly rese
 As this is for educational purposes, it doesn't have to be perfect.
 
 Take a screenshot of the model (In Blockbench its ctrl+p) and save it in downloads.
-Converting the screenshot into a proper icon is possible with any image editing program, this guide will use [Kleki](https://kleki.com) to demonstrate the process.
+Converting the screenshot into a proper icon is possible with any image editing program, this guide will use [Kleki](https://kleki.com) to demonstrate the process. The screenshot should have a transparent background as that makes our job easier.
 
 ### Resizing the screenshot
-Open Kleki and drag the screenshot into the site. Let it drop onto the "import as new image" section.
+Open Kleki and drag the screenshot into the site. Let it drop onto the "import as new image" section. 
 
-# BIG BALLS OSKAR COCK
+On the right side click the "Edit" tab, then select the "Resize" button.
+An interface will appear in which you can edit resolution sizes. Look for the higher pixel count and change that value to `16, 32, 64, 128, 256 [...]` or any desired resolution. Before pressing `OK`, change `Smooth` to `Pixelated` in the dropdown menu as to prevent blurriness.
+Hit "OK" to confirm.
 
+The image has been resized, but its height and width are still not identical.
+Press ctrl+c and press `To Clipboard` in the appearing interface.
+
+After copying the downsized screenshot, look to the top right. Right next to the Kleki logo, there's a button with a blank white square.
+Pressing it will result in the "New Image" interface.
+In this interface you want to change the resolution to be the same on both width and height. Input your previously chosen resolution into both boxes. Then change the background to be transparent, you do this by pressing the small rounded button with the grey checker marks.
+
+Press ctrl+v to paste your screenshot, import it "As Layer", then hit "OK".
+All that's left to do is to download the finished product. You can do that by either pressing ctrl+s OR pressing the blue download button at the top right, also next to the Kleki logo.
+
+### Adding the Icon
+
+Rename your item icon to have the vehicle name, just like you named your new vehicle texture.
+If you went with the given example, you'd have to name it `fordmustang69_ugly.png`.
+Add it to the other vehicle item icons. 
+
+Save the changes to the jar (Windows) / recompile the assets (Apple), reboot Minecraft and if everything went well, you will now have a proper item icon for your new vehicle texture!
+
+## STEP 5 - how to feel like mincecraft duolingo
