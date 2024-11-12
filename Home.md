@@ -1,7 +1,7 @@
 # Welcome to the MTS (IV) wiki!
 If you're here for mod information, that's in the in-game manual.  This wiki currently only contains information on how to make packs.  (Though if you want to contribute to one for the mod, it wouldn't be opposed!)
 
-If you're a new pack creator, head on over to the [[introduction|Pack Making General Introduction]] section first.  If you're an old hand, see the menus below or the sidebar to the right.
+If you're a new pack creator, get to know the [[Absolute Basics|The Absolute Basics]] by completing a step by step educational course and read the [[introduction|Pack Making General Introduction]] section first.  If you're an old hand, see the menus below or the sidebar to the right.
 
 # Useful Links
 * [Conventions](https://discord.gg/SkzqcRfNEZ): Current community pack conventions.
@@ -18,12 +18,14 @@ If you're a new pack creator, head on over to the [[introduction|Pack Making Gen
 
 # Starting Info:
 * [[Introduction|Pack Making General Introduction]]
+* [[Basic Pack Making Course|The Absolute Basics]]
 * [[Master File|Pack Making General Master File]]
 * [[File Structure|Pack Making General File Structure]]
 * [[Items|Pack Making General Item Textures and JSONs]]
 * [[Conventions|Pack Making General Conventions]]
 * [[Mod Integration|Pack Making Mod Integration]]
 * [[Make the pack work on 1.16.5|Pack Compiling for 1.16.5]]
+* [[JSON Templates|JSON Templates]]
 
 # Models
 * [[Models|Pack Making Models Model Requirements]]
