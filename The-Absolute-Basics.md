@@ -277,7 +277,7 @@ Open the json file and delete everything so you're left with a blank document. P
   },
   "definitions": [],
   "rendering": {
-  "animatedObjects": [],
+    "animatedObjects": [],
     "lightObjects": [],
     "particles": [],
     "sounds": [],
@@ -327,7 +327,7 @@ Right now, clicking the chest opens it, but neither does the lid move nor does i
 Open the `testchest.json` from the devmode folder you pasted in earlier. To make sure your devmode works properly, change the `"inventoryUnits":` to 3.0, save the document, go back to the game and hit your choose import key. The game will freeze for a second and then confirm the successful import. Your chest should now have 27 slots instead of just 9!
 
 If all is good, lets get to adding our first animation!
-Head to `"animatedObjects"` and paste the following code:
+Head to `"animatedObjects":[],` and paste the following code in-between the brackets:
 ```json
       {
         "objectName": "",
@@ -366,7 +366,7 @@ We do that by having clamps in the code.
 - `clampMin` defines the minimum value a variable has to have in order for the animation to play
 - `clampMax` defines the maximum value a variable has to have in order for the animation to play
 
-In our animation, both clamps are set to 0. This is so the animation (having the lid be visible), only makes the lid invisible when `"player_interacting"` flips to 1, aka. a player opening the chest. Since the variables value is then outside of the clamps, their output is false, meaning the animation that keeps the lid visible is deactivated, finally making the lid disappear.
+In our animation, both clamps are set to 0. This is so the animation is only allowed to play (having the lid be visible) as long as `"player_interacting"` is 0. If a player opens the chest `"player_interacting"` flips to 1 and since the variables value is then outside of the clamps, their output is false, meaning the animation that keeps the lid visible is deactivated, finally making the lid disappear.
 
 
 There are many variables that can be used to make complex animations and behaviour happen, but we don't want to go ahead of ourselves here. If you're interested nontheless, all animation variables can be found in [JSON Animation Variables](https://github.com/DonBruce64/MinecraftTransportSimulator/wiki/Pack-Making-JSON-Animation-Variables)
@@ -374,7 +374,7 @@ There are many variables that can be used to make complex animations and behavio
 ### The Translation Animation
 Usually, the lids of containers we open don't vanish into thin air... because that's boring! Let's make the lid float up instead!
 
-This is where the `translation` animation comes in. No, it unfortunately doesn't translate any language, instead it translates the targeted object along an axis, aka makes it move from point A to point B.
+This is where the `translation` animation comes in. No, it unfortunately doesn't translate any languages, instead it translates the targeted object along a chosen axis, aka makes it move from point A to point B.
 
 Go back to your json file and to our animated object. In `"animationType":`, replace `visibility` with `translation`.
 
@@ -383,7 +383,7 @@ But how does MTS know to what position to move the lid? Thats right, it doesn't!
 Axis has three numbers separated by commas. These numbers always stand for the X, Y and Z axis. The variable value gets fed into Axis and multiplies the numbers inputted.
 This means that if our `"variable": "player_interacting",` returns 1, and our `"axis": [0.0,2.0,0.0]`s Y number is 2, the model object will translate two blocks on the Y axis, aka move two blocks upwards.
 
-Lets try it out! Paste `"axis": [0.0,2.0,0.0]` under "variable". You also have to change the clamps to 1, since we now only want the lid to move when the player looks into out chest.
+Lets try it out! Paste `"axis": [0.0,2.0,0.0]` under "variable". You also have to change the clamps to 1, since we now only want the lid to move when the player looks into our chest.
 
 Additionally, add `"duration": 15,` under `"reverseDelay": 20,`. Duration defines how many ticks it takes the lid to go from its initial position to its defined position. Without duration, the lid would instantly snap to the destination!
 20 tick = one second, so with a value of 15, the lid will take 0.75 seconds to open/close fully.
@@ -391,13 +391,15 @@ Additionally, add `"duration": 15,` under `"reverseDelay": 20,`. Duration define
 Watch out for any missing commas and then import ;)
 
 
-Works? Awesome! `"axis": [0.0,0.0,0.0]` can accept any number you want, so `"axis": [-2.0,5.0,-10.0]` for example will make the lid move two blocks to the right, five blocks upwards and ten blocks backwards.
+Works? Awesome! `"axis": [0.0,0.0,0.0]` can accept any number you want, so `"axis": [-2.0,5.0,-10.0]` for example will make the lid move two blocks to the right, five blocks upwards and ten blocks backwards. Think vectors!
 
 
 ### The Rotation Animation
-Welcome to the fanciest of all animations, the rotation animation. Fittingly, this is the animation we need to make our lid actually behave like a perfectly normal chest lid and not like a possessed creature of the dark!
+Welcome to the fanciest of all animations, the rotation animation. Fittingly, this is the one animation we need to make our lid actually behave like a perfectly normal chest lid and not like a possessed creature of the dark!
 
-"axis" no longer represents blocks moved per unit, but rather degrees rotated on the respective axis.
+In `"animationType":`, replace `translation ` with `rotation`.
+
+"axis" now no longer represents blocks moved per unit, but rather degrees rotated on the respective axis.
 Since we want our lid to rotate towards the back, that means it pivots back on the X axis.
 Input the amount of degrees the lid should rotate into the X axis section. The result should look like this: `"axis": [-90.0,0.0,0.0],`.
 
@@ -412,7 +414,7 @@ Below "Size", there are the coordinates of the "Pivot Point".
 
 WARNING! Blockbench calculates coordinates with Pixels but MTS calculates them with Blender-Metres! One blender meter = 16 pixels!
 That means we're gonna have to do some quick maths!
-Divide the Pivot Point coordinates by 16 ([x,y,z]/16) and input the results into `"centerPoint":`.
+Divide the Pivot Point coordinates by 16 ([x,y,z]/16) and input the results into `"centerPoint": [0.0,0.0,0.0],`.
 
 On the image above, the BB pivot point coords are `0.0, 7.0, -5.0`. Divided by 16, this equals `0.0, 0.4375, -0.3125`.
 
