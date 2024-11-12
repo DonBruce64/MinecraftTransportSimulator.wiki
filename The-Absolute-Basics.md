@@ -255,47 +255,153 @@ Move the exported OBJ model to OCPs part objmodels, path is: `assets/mtsofficial
 ### Making the item icon
 If you want to make an item icon for your chest is up to you, as its not required for the part to be functional.
 
+
 ### Coding the Chest
 
 Now we bring the chest to life with the power of json!
 Go to OCPs part jsons, path is: `assets/mtsofficialpack/jsondefs/parts`
 
-Find the `crate.json`file, duplicate it and name it `testchest.json`.
-Open the json file.
+Take any .json file there, duplicate it and name it `testchest.json`.
+Open the json file and delete everything so you're left with a blank document. Paste in the code provided below:
+```json
+{
+  "generic": {
+    "type": "interactable_crate",
+    "width": 1.0,
+    "height": 1.0
+  },
+  "interactable": {
+    "interactionType": "crate",
+    "feedsVehicles": true,
+    "inventoryUnits": 1.0
+  },
+  "definitions": [],
+  "rendering": {
+  "animatedObjects": [],
+    "lightObjects": [],
+    "particles": [],
+    "sounds": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "Testchest",
+    "description": "This is a Testchest! A chest! For Testing!",
+    "materialLists": [
+      [
+        "minecraft:chest:1"
+      ]
+    ]
+  }
+}
+```
 
 Lets look at what we've got:
 
 The first JSON component is `"generic": {...}`.
 - It defines what type the part is. This is so it can fit to corresponding part slots on a vehicle that accept the inputted type. Think of a lock & key principle. (`"type": "interactable_crate",`)
-- It also defines the width and height of the crates hitbox. Clicking the hitbox ingame is what will later open the chest. 0.7 is a good value for now.
+- It also defines the width and height of the crates hitbox. Clicking the hitbox ingame is what will later open the chest. 1.0 is about a Minecraft block in size, which is a bit large for now, but we will tweak it later using DevMode.
 
 The second JSON component is `"interactable": {...}`.
-- it defines what logic this part should run. In this case its a storage container, so "crate" is inputted.
-- `"ÌnventoryUnits"` define how many item slots the crate has. One unit (1.0) = 9 item slots. Default MC chests have 27 slots, so increase this number to 3.0. (3*9=27)
+- it defines what logic this part should run. In this case we want our part to be a storage container, so "crate" is inputted.
+- `"ÌnventoryUnits"` define how many item slots the crate has. One unit (1.0) = 9 item slots.
 
 Third Component is `"definitions": [...]`
-You may delete every entry here as we didn't add any variants to this part. The component should look like this now: `"definitions": [],`
+As we didn't add any color variants to this part, we can leave it empty.
 
-Fourth JSON Component is the most interesting one.
-It has several sub-components we will evaluate now. 
+Fourth JSON Component is called `"rendering"` and is the most interesting one.
+It governs what particles the part should spawn, which sounds it plays, what model objects are supposed to be animated, which parts should act as lights, what text objects it should display and many more. For now, we focus on getting our part in game first.
 
-` "animatedObjects"` & ` "sounds"` are of interest to us.
+Lastly, there's the JSON component called `"general"`.
+Its role is it to give the part a name, a description, a crafting recipe, health points and several additional parameters that aren't part of this particular example but can all be found in this wiki or other OCP Json files.
 
-Take a look at `"animatedObjects"`. There is only one entry there. These entry blocks reference one model object of the corresponding model the json is linked to, in this case `testchest.obj`.
-Conveniently, the targeted model object is already named `lid` for us, so we don't have to change nothing there.
+Save the new code. Copy the JSON file and head to `mts_dev/mtsofficialpack/parts` and paste it there too. This is so we can further add code based features via DevMode without having to reboot the game later.
 
-Now come the animations. We want to make the lid flip up. Our current `animationType` is `visibility`, which determines if the model object is visible or not.
-Flipping the lid up is a rotation type animation,  so replace `visibility` with `rotation`.
+We now have made a model, a texture and have the necessary code to make it functional. Lets test it out! Save / Recompile your changes to OCP and reboot Minecraft.
 
-The variable used to trigger the animation is already correct. `"player_interacting"` returns a 1 if the chest is opened, and a 0 of its closed. 
-The variable value needs to be fed into `"axis": [0.0,0.0,0.0],` to rotate the model object.
-Add `"axis": [0.0,0.0,0.0],` below `"variable"` and delete "clampMin" & "clampMax".
+You should now have a chest that can be placed on vehicles that accept crates, the Scouts back for example. 
 
-The variable value gets multiplied by the X, Y and Z axis defined by "axis".
+
+# STEP 6 - Animations
+Right now, clicking the chest opens it, but neither does the lid move nor does it make any sound... Lets fix this!
+
+Open the `testchest.json` from the devmode folder you pasted in earlier. To make sure your devmode works properly, change the `"inventoryUnits":` to 3.0, save the document, go back to the game and hit your choose import key. The game will freeze for a second and then confirm the successful import. Your chest should now have 27 slots instead of just 9!
+
+If all is good, lets get to adding our first animation!
+Head to `"animatedObjects"` and paste the following code:
+```json
+      {
+        "objectName": "",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "player_interacting",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+      }
+```
+
+These entry blocks reference one model object of the corresponding model the json is linked to, in this case to `testchest.obj`.
+`"objectName":` currently has no name inputted into it. Head to Blockbench and check the name you gave the lid. Write that name inbetween the quotation marks. It should look something like this: `"objectName": "lid",`.
+
+Save the file, head to Minecraft and import the saved code with the devmode hotkey.
+If you attempt to open the chest now, the lid should disappear.
+
+You will notice that its difficult to check that if there's a GUI in our face!
+Go back to the code and copy-paste `"reverseDelay": 20,` under `"variable": "player_interacting",`.
+Reverse delay adds a delay that keeps the animation going, even after its variable has changed. It is measured in ticks, 20 ticks = one second, meaning we added one second of delay to the animation.
+
+Reimport and check. The lid should stay hidden for a second after opening and closing the chest.
+
+Great, you came in contact with the first and simplest type of animation. The visibility animation!
+The visibility animation determines wether the targeted model object is visible or not. The animation ONLY plays out if its variable is true.
+
+What the heck does that even mean? Lets look closer at our animation code:
+
+The variable used to trigger the animation is called `"player_interacting"`. It returns a 1 if the chest is opened, and a 0 of its closed.
+Since we want the lid to only disappear when the chest is open, we need to set the value conditions/clamps. In simpler terms, we need to tell the animation which numbers the variable has to return before it is allowed to play.
+
+We do that by having clamps in the code.
+- `clampMin` defines the minimum value a variable has to have in order for the animation to play
+- `clampMax` defines the maximum value a variable has to have in order for the animation to play
+
+In our animation, both clamps are set to 0. This is so the animation (having the lid be visible), only makes the lid invisible when `"player_interacting"` flips to 1, aka. a player opening the chest. Since the variables value is then outside of the clamps, their output is false, meaning the animation that keeps the lid visible is deactivated, finally making the lid disappear.
+
+
+There are many variables that can be used to make complex animations and behaviour happen, but we don't want to go ahead of ourselves here. If you're interested nontheless, all animation variables can be found in [JSON Animation Variables](https://github.com/DonBruce64/MinecraftTransportSimulator/wiki/Pack-Making-JSON-Animation-Variables)
+
+### The Translation Animation
+Usually, the lids of containers we open don't vanish into thin air... because that's boring! Let's make the lid float up instead!
+
+This is where the `translation` animation comes in. No, it unfortunately doesn't translate any language, instead it translates the targeted object along an axis, aka makes it move from point A to point B.
+
+Go back to your json file and to our animated object. In `"animationType":`, replace `visibility` with `translation`.
+
+But how does MTS know to what position to move the lid? Thats right, it doesn't! We need to tell it! We do that by using `"axis": [0.0,0.0,0.0]`
+
+Axis has three numbers separated by commas. These numbers always stand for the X, Y and Z axis. The variable value gets fed into Axis and multiplies the numbers inputted.
+This means that if our `"variable": "player_interacting",` returns 1, and our `"axis": [0.0,2.0,0.0]`s Y number is 2, the model object will translate two blocks on the Y axis, aka move two blocks upwards.
+
+Lets try it out! Paste `"axis": [0.0,2.0,0.0]` under "variable". You also have to change the clamps to 1, since we now only want the lid to move when the player looks into out chest.
+
+Additionally, add `"duration": 15,` under `"reverseDelay": 20,`. Duration defines how many ticks it takes the lid to go from its initial position to its defined position. Without duration, the lid would instantly snap to the destination!
+20 tick = one second, so with a value of 15, the lid will take 0.75 seconds to open/close fully.
+
+Watch out for any missing commas and then import ;)
+
+
+Works? Awesome! `"axis": [0.0,0.0,0.0]` can accept any number you want, so `"axis": [-2.0,5.0,-10.0]` for example will make the lid move two blocks to the right, five blocks upwards and ten blocks backwards.
+
+
+### The Rotation Animation
+Welcome to the fanciest of all animations, the rotation animation. Fittingly, this is the animation we need to make our lid actually behave like a perfectly normal chest lid and not like a possessed creature of the dark!
+
+"axis" no longer represents blocks moved per unit, but rather degrees rotated on the respective axis.
 Since we want our lid to rotate towards the back, that means it pivots back on the X axis.
-Input the amount of degrees the lid should rotate into the X axis section. The result should look like this: `"axis": [-90.0,0.0,0.0],`
+Input the amount of degrees the lid should rotate into the X axis section. The result should look like this: `"axis": [-90.0,0.0,0.0],`.
 
-But there is a problem. Without any defined pivot point, how does the lid know where its hinges are? Our pivot point is defined by `"centerPoint": [0.0, 0.0, 0.0],`. Paste it below `"axis"`.
+But there is another problem. Without any defined pivot point, how does the lid know where its hinges are? Our pivot point is defined by `"centerPoint": [0.0,0.0,0.0],`. Paste it below `"axis"`.
 
 To figure out our pivot point, we go back to Blockbench and press the Edit tab next to the Paint tab. Press P and move the small pivot point indicator to the back of the chest where the hinges would be. You can test if the lid opens correctly by pressing R and rotating around the red slider.
 
@@ -310,10 +416,7 @@ Divide the Pivot Point coordinates by 16 ([x,y,z]/16) and input the results into
 
 On the image above, the BB pivot point coords are `0.0, 7.0, -5.0`. Divided by 16, this equals `0.0, 0.4375, -0.3125`.
 
-Great! Now MTS knows when the lid has to open, where the lid has to pivot from, on which axis it has to rotate and by how many degrees!
-
-Replace `"reverseDelay": 10,` with `"duration": 20,`. Duration defines how many ticks it takes the lid to go from its initial position to its defined rotated position. Without duration, the lid would instantly snap open!
-20 tick = one second, so with a value of 20, the lid will take one second to open/close fully.
+Great! Now MTS knows where the lid has to pivot from, on which axis it has to rotate and by how many degrees!
 
 Make sure the commas are right! If you're done, the animation code should look like this:
 ```json
@@ -325,15 +428,20 @@ Make sure the commas are right! If you're done, the animation code should look l
             "animationType": "rotation",
             "variable": "player_interacting",
             "axis": [-90.0,0.0,0.0],
-            "centerPoint": [0,0.375,-0.3125],
-            "duration": 20
+            "centerPoint": [0.0,0.375,-0.3125],
+            "reverseDelay": 20,
+            "duration": 15,
+            "clampMin": 1.0,
+            "clampMax": 1.0
           }
         ]
       }
     ],
 ```
 
-Moving on to sounds, delete everything from the sounds component so that it looks like this: `"sounds": [],`.
+### Adding Sounds
+Moving on to sounds... And to bed because I'm writing this guide for way to long now aaah its late
+
 Paste the provided snippet below into the brackets:
 ```json
       {
@@ -349,3 +457,5 @@ Paste the provided snippet below into the brackets:
 So, what does what?
 - `name` - defines which sound should be played by inputting its name. 
 - `"activeAnimations": [...]` holds one or multiple animations that all have to be true in order 
+
+# wip blah blah
