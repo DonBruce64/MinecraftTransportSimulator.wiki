@@ -332,7 +332,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |`ground_blockname_XXXXX`|Ground device is on the specified block.|Like blockname_XXXXX, but for the block the ground device is on.  See blockname for details.|
 |`ground_blockmaterial_XXXXX`|Ground device is on the specified material.|Like blockmaterial_XXXXX, but for the block the ground device is on.  See blockmaterial for details.|
 |`ground_rotation`|Current rotation, in degrees|0 for non-wheels, negative for mirrored wheels.|
-|`ground_position`|Current rotation, in degrees|Limited between 0 and 359, or 0 and -359 for mirrored wheels.|
+|`ground_rotation_normalized`|Current rotation, in degrees|Limited between 0 and 359, or 0 and -359 for mirrored wheels.|
 |`ground_distance`|Current distance between this wheel and the ground.  Like `terrain_distance`, but this uses the ground device's local center rather than the vehicle it is on.|
 
 ## Seats
