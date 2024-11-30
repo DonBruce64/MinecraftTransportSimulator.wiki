@@ -121,6 +121,7 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 * windsDownInstantly - If true, then when this gun has windup it will wind down instantly.  This allows for essentially charged-shot guns.
 * resetPosition – If true, this gun will return to its default yaw and pitch if it not active. This is useful for anyone who likes to keep their large assortment of weapons nice and tidy.
 * disableMuzzleOrientation - If true, then this gun will fire bullets to align with itself only, and not with the muzzle rot parameter.  However, the initial velocity will still align with the rot parameter.  This allows the muzzle to be rotated to adjust the firing direction without modifying the orientation of the spawned bullet.  Think bomb bays and rocket launchers with a jettison before burn.
+* disableInheritedMotion - If true, then the bullets fired from this gun will not inherit the motion of the gun upon firing. Useful for handheld guns where merely walking can throw the projectile off.
 * capacity – The capacity of the gun, in number of bullets.
 * reloadTime – How long, in ticks, this gun takes to reload.  This is applied for hand-held reloading as well as automatic reloading.  This value should be similar to the duration of your gun _reloading sound to ensure players don't get confused about why they can't fire their guns.
 * reloadStartTime - Like reloadTime, but this is applied only at the start of a reload. Used for opening breaches on multiple bullet guns where there's a start/end animation.
