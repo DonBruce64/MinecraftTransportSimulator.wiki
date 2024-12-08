@@ -275,7 +275,15 @@ Open the json file and delete everything so you're left with a blank document. P
     "feedsVehicles": true,
     "inventoryUnits": 1.0
   },
-  "definitions": [],
+  "definitions": [
+    {
+      "subName": "",
+      "name": "Test Chest",
+      "extraMaterialLists": [
+        []
+      ]
+    }
+  ],
   "rendering": {
     "animatedObjects": [],
     "lightObjects": [],
@@ -306,7 +314,10 @@ The second JSON component is `"interactable": {...}`.
 - `"ÌnventoryUnits"` define how many item slots the crate has. One unit (1.0) = 9 item slots.
 
 Third Component is `"definitions": [...]`
-As we didn't add any color variants to this part, we can leave it empty.
+As we learned, definition govern the color / texture variants of this part. In our case, there's only one variation, and that one's your lovely texture. `"subName": ""` can be left empty, as we don't have a texture variant such as "testchest_blue".
+If you do have multiple color variants, make sure to make a new definition for each one and name them accordingly!
+Important, Definition is one of the few JSON elements that have to be pasted into the assets directly, as they do not apply via devmode.
+New textures & definition entries mean remapping the texture atlas, or in simpler terms, require a game restart.
 
 Fourth JSON Component is called `"rendering"` and is the most interesting one.
 It governs what particles the part should spawn, which sounds it plays, what model objects are supposed to be animated, which parts should act as lights, what text objects it should display and many more. For now, we focus on getting our part in game first.
