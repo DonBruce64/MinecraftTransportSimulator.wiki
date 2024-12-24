@@ -190,7 +190,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |-|-|-|
 |`engine_clutch_upshift`|Engine shifting up|It stays at this value for the duration of clutchTime as specified in the engine.  If clutchTime is 0, then this variable will always return 0.|
 |`engine_clutch_downshift`|Engine shifting down|It stays at this value for the duration of clutchTime as specified in the engine.  If clutchTime is 0, then this variable will always return 0.|
-|`engine_isautomatic`|Engine shifts automatically|If the engine has an automatic gearbox rather than a standard one, this variable will return 1. Otherwise this variable will always return 0.|
+|`isAutomatic`|Engine shifts automatically|If the engine has an automatic gearbox rather than a standard one, this variable will return 1. Otherwise this variable will always return 0.|
 |`engine_badshift`|Engine attempted to shift in the wrong direction and was unsuccessful.|
 |`engine_reversed`|Engine in reverse gear|A more continent way to do animations for reversing things instead of clamped gear checks.|
 |`engine_magneto`|Magneto on|For engines without their own magneto button, this will return 1 when the key is in the ON position.|
@@ -216,32 +216,26 @@ These variables are used on parts.  The part to use them on must be specified as
 |`engine_driveshaft_sin`|sin(`engine_driveshaft_rotation`°)|Useful for reciprocating parts that move back and forth. Can be suffexed with `_#` to shift the _input_ to the trig function.|
 |`engine_driveshaft_cos`|cos(`engine_driveshaft_rotation`°)|Useful for reciprocating parts that move back and forth. Can be suffexed with `_#` to shift the _input_ to the trig function.|
 |`engine_rpm`|Current RPM of the engine||
-|`engine_rpm_max`|The max RPM of the engine||
-|`engine_rpm_idle`|The RPM at which this engine idles at||
-|`engine_rpm_start`|The RPM at which this engine starts up when its magnetos are on||
-|`engine_rpm_stall`|The RPM at which this engine is running too slow and stalls out||
-|`engine_rpm_revlimit`|The max rev limiter RPM of the engine|Reports -1 if engine does not have a rev limiter.|
+|`maxRPM`|The max RPM of the engine||
+|`idleRPM`|The RPM at which this engine idles at||
+|`startRPM`|The RPM at which this engine starts up when its magnetos are on||
+|`stallRPM`|The RPM at which this engine is running too slow and stalls out||
+|`revlimitRPM`|The max rev limiter RPM of the engine|Reports -1 if engine does not have a rev limiter.|
 |`engine_rpm_percent`|`engine_rpm` / `engine_rpm_max`|This value should be between 0 and 1.|
 |`engine_rpm_percent_safe`|`engine_rpm` / `engine_rpm_safe`|Allows showing unsafe RPM percentages as those greater than 100%. This value should be roughly between 0 and 1.1.|
 |`engine_rpm_percent_revlimit`|`engine_rpm` / `engine_rpm_revlimit`|If this engine does not have a rev limiter, it will report the value of `engine_rpm_percent_safe` instead.|
-|`engine_fuel_consumption`|The amount of fuel this engine consumes, in millibuckets/tick||
-|`engine_supercharger_fuel_consumption`|The amount of fuel this engine's supercharger consumes, in millibuckets/tick||
-|`engine_supercharger_efficiency`|The efficiency of this engine's supercharger||
+|`fuelConsumption`|The amount of fuel this engine consumes, in millibuckets/tick||
 |`engine_fuel_flow`|The fuel flow to the engine, in buckets/minute||
 |`engine_fuel_remaining`|The percentage of rocket fuel left in this rocket.  0 for non-rocket engines.||
 |`engine_temp`|The engine temperature, in Celsius|30C /86F is the cold start temp, under which revving an engine fast will cause damage. 115.5C/240F is the overheat temp #1 at which point engine damage starts to occur and smoke starts forming. 121.1C/250F is the point at which larger smoke appears and engine damage becomes more rapid. At 132C/270F engines experiences critical failure and blow up.|
 |`engine_temp_ambient`|The ambient temperature of the biome this engine currently resides in||
 |`engine_pressure`|The current pressure, in PSI|For combustion engines, this is the oil pressure, with values before 40PSI causing damage. For steam engines, this is the boiler pressure.|
 |`engine_gear`|The current gear of the engine|Valid only for engines that have gears (not aircraft).  Will be 0 if the vehicle is in neutral, and -1 if the vehicle is in reverse.|
-|`engine_gear_ratio`|The current gear ratio of the engine|Valid only for engines that have gears (not aircraft).|
+|`gearRatio`|The current gear ratio of the engine|Valid only for engines that have gears (not aircraft).|
 |`engine_gearshift`|Is always 0 degrees when in neutral gear.  Is -5 degrees when in reverse for manuals, -15 for automatics.  For automatics, is +15 degrees when in forwards gear.  For manuals, increments 5 degrees for every gear.  e.g., gear 4 is 20 degrees.||
 |`engine_gearshift_hvertical`|Ranges from -15 to 15 depending on the selected gear and number of gears in the transmission.  Is 0 degrees when in neutral gear.|Used to rotate the gearshift forwards and backwards for H-pattern shifters.|
 |`engine_gearshift_hhorizontal`|If an engine with only two gears (R, N, 1) is present, this will always be 0.  Otherwise, 5 degrees will be put between all columns, except when there's only 3 or 4 gears, in which case it will be 10.  So for a 5-speed this will range from -5 to 5, with a stop at 0 for gears 3 and 4.  Is 0 degrees when in neutral gear.|Used to rotate the gearshift left and right for H-pattern shifters.|
 |`engine_hours`|The number of hours accumulated on the engine||
-|`engine_starter_power`|How much the engine's starter will increase the RPM every 4 ticks||
-|`engine_jet_power_factor`|Current jetPowerFactor on this engine||
-|`engine_bypass_ratio`|Current bypassRatio on this engine||
-
 
 ## Guns
 ### Binary Variables
