@@ -90,6 +90,7 @@ These variables are available only on vehicles.
 |`gear_moving`|Landing gear moving|Duration controlled by gearSequenceDuration.|
 |`horn`|Horn is on||
 |`locked`|Vehicle locked||
+|`beacon_connected`|This vehicle is connected to a valid beacon||
 |`missile_incoming`|Any missile tracking your vehicle|Useful for making a missile warning system|
 |`p_brake`|Parking brake applied|
 |`reverser`|Reverse thrust activated|
