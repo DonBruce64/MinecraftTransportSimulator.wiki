@@ -109,7 +109,7 @@ When you're done, check the solution below. It should look something like this:
       "name": "Ugly Ford Mustang",
       "extraMaterialLists": [
         [
-          "minecraft:diamond:1",
+          "minecraft:diamond:1"
         ]
       ]
     }
@@ -331,11 +331,13 @@ We now have made a model, a texture and have the necessary code to make it funct
 
 You should now have a chest that can be placed on vehicles that accept crates, the Scouts back for example. 
 
+If you open it, you will see that it only has one row of storage space. Let's change that!
+Open the `testchest.json` from the devmode folder you pasted in earlier. To make sure your devmode works properly, change the `"inventoryUnits":` to 3.0, save the document, go back to the game and hit your choose import key. The game will freeze for a second and then confirm the successful import. Your chest should now have 27 slots instead of just 9!
+
+
 
 # STEP 6 - Animations
 Right now, clicking the chest opens it, but neither does the lid move nor does it make any sound... Lets fix this!
-
-Open the `testchest.json` from the devmode folder you pasted in earlier. To make sure your devmode works properly, change the `"inventoryUnits":` to 3.0, save the document, go back to the game and hit your choose import key. The game will freeze for a second and then confirm the successful import. Your chest should now have 27 slots instead of just 9!
 
 If all is good, lets get to adding our first animation!
 Head to `"animatedObjects":[],` and paste the following code in-between the brackets:
@@ -365,8 +367,8 @@ Reverse delay adds a delay that keeps the animation going, even after its variab
 
 Reimport and check. The lid should stay hidden for a second after opening and closing the chest.
 
-Great, you came in contact with the first and simplest type of animation. The visibility animation!
-The visibility animation determines wether the targeted model object is visible or not. The animation ONLY plays out if its variable is true.
+Great, you came in contact with the first and simplest type of animation. **The visibility animation!**
+The visibility animation determines whether the targeted model object is visible or not. The animation ONLY plays out if its variable is true.
 
 What the heck does that even mean? Lets look closer at our animation code:
 
@@ -451,14 +453,19 @@ Make sure the commas are right! If you're done, the animation code should look l
       }
     ],
 ```
+# Step 7 - Adding Sounds
 
-### Adding Sounds
-Moving on to sounds... And to bed because I'm writing this guide for way to long now aaah its late
+Moving on to sounds. In principle, sounds are structured similar to animations in `animatedObjects:[...]`. 
+In the sounds case, the animations in `"activeAnimations": [...]` determines what conditions have to apply in order to play the sound.
 
-Paste the provided snippet below into the brackets:
+Typically, only visibility animations are used in the `"activeAnimations": [...]`.
+
+
+Go to `"sounds": [],` and paste the provided snippet below into the brackets:
 ```json
       {
         "name": "mtsofficialpack:crateopen",
+        "pos": [0.0,0.0,0.0],
         "activeAnimations": [
           {
             "animationType": "visibility",
@@ -466,9 +473,163 @@ Paste the provided snippet below into the brackets:
             "clampMin": 1.0,
             "clampMax": 1.0
           }
+        ]
+      }
 ```
 So, what does what?
-- `name` - defines which sound should be played by inputting its name. 
-- `"activeAnimations": [...]` holds one or multiple animations that all have to be true in order 
+- `name` - defines which sound should be played by inputting its name. Structure is: "PACK-ID:SOUND-NAME".
+- `pos` - defines where the sound plays, relative to the object spawning it.
+- `"activeAnimations": [...]` - holds one or multiple animations that all have to be true in order to play the sound
+- `"animationType": "visibility"` - is the animation type typically used for sounds.
+- `"variable":` - Is the variable that has to be true (or false, depending on your clamps) so the sound can play
+- `"clampMin/Max"` - As previously described, clamps define what value the variable must have in order for it to return "true"
 
-# wip blah blah
+What we define is: Sound "crateopen" must play when player_interacting is true / 1, aka the player interacts with this part, aka the player opens the chest.
+
+Save, import and check. The sound should now play when opening the chest.
+
+This is pretty much it for basic sounds.
+You can of course, add more visibility animations to create more complex conditions, for example a wind sound should only play if the vehicle is moving faster than X blocks per second, and is higher than Y blocks in the air. 
+
+### Additional Functions
+Lets look at additional functions of a fully decked out sound entry:
+```json
+      {
+        "name": "mtsofficialpack:crateopen",
+        "pos": [0.0,0.0,0.0],
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "player_interacting",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "volumeAnimations": [],
+        "pitchAnimations": [],
+        "looping": true,
+        "isExterior": true,
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 32.0,
+        "maxDistanceVolume": 0.0
+      }
+```
+Quick basics:
+- volume & pitch animations are covered below
+- `"looping"` - defines wether the sound should loop as long as the activeAnimations return "true"
+- `"isExterior" / "isInterior"` - defines wether a sound is only heard from the outside or the inside of the vehicle.
+
+### Min-Max Distance & Volume
+The big fat block of distance values may look intimidating, but is relatively simple.
+
+You have three distance values, defining what the minimum range, the middle range and the maximum range from the source one has to be to hear the sound. In meters / blocks.
+For example, `"minDistance": 0.0,` means the sound played directly from the center of the source, `"minDistance": 5.0,` means the sound will only start playing as soon as the player is more than 5 blocks away from the source.
+
+`"maxDistance": 0.0,` is self explanatory, this defines the maximum range of the sound. If you're outside of this range, it will no longer play. 
+
+`"middleDistance": 0.0,` is not important for simple sound behaviour, but can be very useful when you need a sound to fade in and fade out again based on distance or if you want a sound to fall off / gain non linearly.
+
+The Volume defines how loud the sound is at the defined distances. 
+0 = Silent
+1 = Maximum volume
+
+Here is a small visualisation of how these values work in conjunction:
+# <img width="600" alt="ggsggs" src="https://github.com/user-attachments/assets/22d0bdec-e537-4682-845f-3412226a78cf">
+
+If all values are left at 0, the default is minDistance 0 blocks, maxDistance 32 blocks, with volume at minD = 1 and maxD = 0
+
+### Volume & Pitch Animations
+There are more advanced functions that involve dynamically adjusting volume and pitch with translation or even rotation animations.
+These are `"volumeAnimations": [],` and `"pitchAnimations": [],` respectively.
+For more in-depth info on the "sounds" component, head to [Sounds](https://github.com/DonBruce64/MinecraftTransportSimulator/wiki/Pack-Making-JSON-Sounds)
+
+Bla bla bla snussy snildo 
+
+# Step 8 - Particles
+Aaah Particles... I love particles. You can do so much with them! They are addictive. Be careful with particles. 
+
+For our crate, lets make some dust pop up when you close it!
+
+Go to  "particles": [] and paste in the following:
+```json
+      {
+        "type": "generic",
+        "spawningOrientation": "entity",
+        "renderingOrientation": "player",
+        "quantity": 5,
+        "duration": 100,
+        "movementDuration": 6,
+        "transparency": 0.3,
+        "toTransparency": -0.001,
+        "scale": 1.9,
+        "toScale": 3.5,
+        "hitboxSize": 0.2,
+        "ignoreCollision": false,
+        "textureList": [
+          "mts:textures/particles/big_smoke_0.png",
+          "mts:textures/particles/big_smoke_1.png",
+          "mts:textures/particles/big_smoke_2.png",
+          "mts:textures/particles/big_smoke_3.png",
+          "mts:textures/particles/big_smoke_4.png",
+          "mts:textures/particles/big_smoke_5.png",
+          "mts:textures/particles/big_smoke_6.png",
+          "mts:textures/particles/big_smoke_7.png",
+          "mts:textures/particles/big_smoke_8.png"
+        ],
+        "randomTexture": true,
+        "colorList": [
+          "8D867D",
+          "BAB0A7",
+          "B9B4AD",
+          "E8E6E3"
+        ],
+        "randomColor": true,
+        "pos": [0.0,0.5,0.0],
+        "spreadRandomness": [1.0,1.0,1.0],
+        "initialVelocity": [0.0,0.0,0.0],
+        "movementVelocity": [0.0,0.0,0.0],
+        "terminalVelocity": [0.0,0.0,0.0],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "player_interacting",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ]
+      }
+```
+
+"WHOA ITS HUGE", is what she said and what you probably thought. Yes, particles can become quite large, especially if you want to give it complex behaviour. But since I am a particle fetishist, I see it as my responsibility to explain particles in a more detailed manner.
+So, what are we working with in this case?
+
+- `"type"` - Most of the time you are going to use generic. There are also default presets for flame, smoke or bubble types, but those are for very very lazy people with a deficient taste for aesthetics and I will judge you if you use anything else than generic
+- `"spawningOrientation"` - Relative to what the particle spawns. May be the entities coordinates spawning it or the worlds coordinates. More details on the particle wiki page.
+- `"renderingOrientation"` - determines where the particle is orientated towards. Player means it always faces the player, fixed means it does not rotate at all etc. 
+- `"quantity"` - Defines how many particles is spawned per operation.
+- `"duration"`- how long the particle lives, in ticks.
+- `"movementDuration"` - After how many ticks the particle should stop moving.
+- `"transparency"` - Transparency at the beginning of the particles lifetime. 1 is solid, 0 is fully transparent.
+- `"toTransparency"` - Transparency at the end of the particles lifetime.
+- `"scale"/"toScale"` - Scale of the particle at its birth / death. In blocks.
+- `"hitboxSize"` - Its collision box size. Collides with blocks.
+- `"ignoreCollision"` - if true, particles no longer collide with any bocks.
+- `"textureList"` - A list of textures this particle chooses from. Is used to either randomise textures or create animations for the particle.
+- `"randomTexture"` - if true, makes the particle choose a random texture from `"textureList"`
+- `"colorList"` - same like textureList, but for colours
+- `"randomColor"` - if true, makes the particle choose a color from colorList
+- `"pos"` - position of where the particle should spawn
+- `"initialVelocity"` - Velocity the particle should have on spawning, xyz
+- `"spreadRandomness"` - amount of Velocity randomly added or subtracted to/from "initialVelocity", xyz
+- `"movementVelocity"` - How much velocity should be added to the particle per tick. Used to make particles float up / fall down etc.
+- `"terminalVelocity"` - Maximum velocity on all defined axis. Particle cannot go faster than the given values, no matter the circumstances. If 0, it's ignored. 
+
+Now all of this is giga fancy, but what odes it actually do.
+It basically spawns five smoke particles with a random velocity on all axis with random textures and colours as soon as the player is no longer interacting with the crate. You can do a lot with particles, more info can be found on the [Particles](https://github.com/DonBruce64/MinecraftTransportSimulator/wiki/Pack-Making-JSON-Particles) wiki page.
+
+# Step 9 - Light Objects
+# Step 10 - Text Objects
+
