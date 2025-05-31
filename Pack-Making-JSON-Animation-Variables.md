@@ -305,8 +305,8 @@ These variables are used on parts.  The part to use them on must be specified as
 |`interactable_count_items`|The amount of stacks items in this interactable's inventory|If the interactable does not have an inventory, or is a tank, then 0 is returned.|
 |`interactable_percent`|Slots occupied / Total inventory slots **OR** Fluid count / Tank capacity|Does not check how full the stacks are in the inventory, only if they are present. Therefore, a value of 1 is returned for an inventory that contains 7 stacks of dirt with only one dirt per stack.|
 |`interactable_capacity`|The inventory units for this inventory||
-|`interactable_furnace_fuel`|How long this interactable has left to keep burning, in ticks|Only for furnaces|
-|`interactable_furnace_remaining`|How long this interactable's current item has until smelted, in ticks|Only for furnaces|
+|`interactable_fuel`|How long this interactable has left to keep burning, in ticks|Only for furnaces and brewers|
+|`interactable_remaining`|How long this interactable's current item has until smelted, in ticks|Only for furnaces and brewers|
 
 ## Propellers
 |Variable|Value|Note|
