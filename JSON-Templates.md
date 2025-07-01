@@ -20,7 +20,8 @@ test n stuff
       }
     ]
   },
-  "ground": {
+  //We now should tell the mod we're describing a ground entity: something that guides vehicles on ground
+  "ground": { 
     "isWheel": true,
     "width": 0.5,
     "height": 1.0,
@@ -44,7 +45,8 @@ test n stuff
     }
   },
   "variableModifiers":[],
-  "definitions": [
+  // Tells the game there is only 1 coloring of this item and it has no postfixes
+  "definitions": [ 
     {
       "subName": "",
       "name": "Sample Wheel",
@@ -68,7 +70,7 @@ test n stuff
     ],
     "lightObjects": [],
     "sounds": [
-		//wheel impact 
+	//wheel impact 
     	{
         "name": "mtsofficialpack:wheelimpact_low0",
         "soundVariations": [
@@ -123,8 +125,8 @@ test n stuff
         
       },
     
-		//whelpop
-		{
+      //whelpop
+      {
         "name": "mts:wheel_blowout",
         "activeAnimations": [
           {
@@ -141,7 +143,7 @@ test n stuff
       },
       
 		//SKID
-		{
+      {
         "name": "mts:wheel_skidding",
         "activeAnimations": [
         {
@@ -158,8 +160,8 @@ test n stuff
             "clampMax": 1000
           }
         ],
-		"volumeAnimations": [
-		  {
+        "volumeAnimations": [
+          {
             "animationType": "translation",
             "variable": "slip",
 			"absolute": true,
@@ -323,8 +325,138 @@ test n stuff
 <details>
   <summary>Seat Template</summary>
   
-  ```
-
+  ```json
+{
+  "generic": {
+    "type": "seat",
+    "forwardsDamageMultiplier": 1.0,
+    "mass": 10,
+    "movementAnimations": []
+  },
+  "seat": {},
+  "definitions": [
+    {
+      "subName": "",
+      "name": "Sample Seat",
+      "extraMaterialLists": [
+        [
+        ]
+      ]
+    }
+  ],
+  "rendering": {
+    "lightObjects": [],
+    "animatedObjects": [
+      // Aircraft seats have a cube around player's head that simulates blackout during high Gs
+      {
+        "objectName": "translucent_blackout",
+        "blendedAnimations": true,
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "vertical_acceleration",
+            "clampMin": 0.0,
+            "clampMax": 0.5
+          }
+        ]
+      }
+      
+    ],
+    "sounds": [
+      //place-remove
+      //Place
+      {
+        "name": "mtsofficialpack:placesound/seat_place0",
+        "soundVariations": [
+        	"mtsofficialpack:placesound/seat_place0",
+        	"mtsofficialpack:placesound/seat_place1",
+        	"mtsofficialpack:placesound/seat_place2"
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "part_added_vehicle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "maxDistance": 24.0,
+        "maxDistanceVolume": 0.0
+      },
+      //Remove
+      {
+        "name": "mtsofficialpack:placesound/engine_remove0",
+        "soundVariations": [
+        	"mtsofficialpack:placesound/engine_remove0",
+        	"mtsofficialpack:placesound/engine_remove1",
+        	"mtsofficialpack:placesound/engine_remove2"
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "part_removed_vehicle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+      // Sitting down
+      {
+        "name": "mtsofficialpack:bucklein",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "seat_occupied",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 10.0,
+        "maxDistanceVolume": 0.0
+      },
+      // Getting up
+      {
+        "name": "mtsofficialpack:buckleout",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "seat_occupied"
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 10.0,
+        "maxDistanceVolume": 0.0
+      }
+    ],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "Sample Seat",
+    "description": "Lorem ipsum dollar seat amethyst",
+    "materialLists": [
+      [
+        "mts:mtsofficialpack.plating:2",
+	"mts:mtsofficialpack.metaltube:2"
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}
 ```
 </details>
 
