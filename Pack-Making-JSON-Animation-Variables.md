@@ -19,7 +19,7 @@ These variables work on anything you create.
 |`radar_detected`|A radar is tracking this vehicle.|
 |`radar_X_detected`|Radar X is tracking this vehicle.|This is for only the Xth radar tracking.  If X=2, and you have 1 radar tracking, it will be 0.  If you have 2+ radars tracking, it will be 1.|
 |`blockname_NAME`|The specific block name is at this position.|
-|`blockmaterial_NAME`|The specific block material is below.|Valid materials are: `clay` `dirt` `glass` `grass` `gravel` `ice` `lava` `leaves` `metal` `sand` `snow` `stone` `water` `wood` `wool`  If the block isn't any of these materials, then it will be `normal`.|
+|`blockmaterial_NAME`|The specific block material is below.|Valid materials are: `dirt` `glass` `grass` `gravel` `ice` `lava` `leaves` `metal` `sand` `snow` `stone` `water` `wood` `wool`  If the block isn't any of these materials, then it will be `normal`.|
 |`terrain_blockname_NAME`|The specific block is below.|
 |`terrain_blockmaterial_NAME`|The specific block material is below.|
 |`XXX_YYY_ZZZ_cycle`|This variable cycles between 0 and 1 at the interval specified.|XXX, YYY, ZZZ are numbers.  XXX is how many ticks the variable should be off from the start of the cycle.  YYY is how many ticks the variable should be on in the cycle after the XXX time.  ZZZ is how long the variable should be off before repeating.  As an example, a variable named 5_10_40_cycle would result in a variable that would be off for 5 ticks, then on for 10 ticks, then off for 40 ticks, for a total of a 55-tick cycle time.|
