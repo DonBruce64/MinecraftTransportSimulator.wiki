@@ -307,6 +307,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |`interactable_capacity`|The inventory units for this inventory||
 |`interactable_fuel`|How long this interactable has left to keep burning, in ticks|Only for furnaces and brewers|
 |`interactable_remaining`|How long this interactable's current item has until smelted, in ticks|Only for furnaces and brewers|
+|`interactable_fluid_x`|True if the fluid x is in this interactable's tank|This is the ID of the fluid itself, not the name, nor the fuel type for the engine|
 
 ## Propellers
 |Variable|Value|Note|
@@ -368,6 +369,7 @@ These variables are used on blocks like decor and poles.  Each variable is speci
 |`fuelpump_dispensed`|Amount of fuel dispensed from the fuel pump, in mb||
 |`fuelpump_purchased`|Amount of fuel currently purchased from this pump|Stays at this level until all the purchased fuel is used from the pump, resets to new purchases.  Much like gas pumps in real-life where they show the last transaction until a new one is started.|
 |`fuelpump_fluid`|The name of the fluid currently stored in the fuel pump, or a blank string if no fluid is in the pump.|
+|`fuelpump_fluid_x`|True if the fluid x is in this fuel pump|This is the ID of the fluid itself, not the name, nor the fuel type for the engine|
 |`charger_active`|Charger connected to a vehicle||
 |`charger_free`|No prices set for charger||
 |`charger_dispensed`|Amount of energy dispensed from the charger, in mb (don't ask)||
