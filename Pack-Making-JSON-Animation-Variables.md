@@ -12,6 +12,7 @@ These variables work on anything you create.
 |`player_interacting`|At least one player is interacting with this entity via a GUI.||
 |`player_crafteditem`|A player has just crafted an item in the GUI for this entity.||
 |`player_cursor_hovered`|The player has their cursor over this entity.||
+|`distance_client`|The distance from this thing to the client player.|ONLY use this on clients: servers don't know anything about client players and will crash if you use this.|
 |`random_flip`|Randomly 0 or 1.|Updates every tick and is separate between servers and clients, so DO NOT use this for parts animations of any kind.  Use only for client-rendering or server-specific operations like initial spawning properties.|
 |`damage_totaled`|Entity is completely out of health|
 |`config_simplethrottle`|simpleThrottle is on|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
