@@ -15,6 +15,7 @@ These variables work on anything you create.
 |`distance_client`|The distance from this thing to the client player.|ONLY use this on clients: servers don't know anything about client players and will crash if you use this.|
 |`random_flip`|Randomly 0 or 1.|Updates every tick and is separate between servers and clients, so DO NOT use this for parts animations of any kind.  Use only for client-rendering or server-specific operations like initial spawning properties.|
 |`damage_totaled`|Entity is completely out of health|
+|`collision_X_totaled`|Collision group number X is out of health|
 |`config_simplethrottle`|simpleThrottle is on|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
 |`config_innerwindows`|innerWindows is on|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
 |`radar_detected`|A radar is tracking this vehicle.|
