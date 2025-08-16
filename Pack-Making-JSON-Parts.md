@@ -111,13 +111,13 @@ Seats allow users to ride vehicles and have a prefix and JSON section of `seat`.
 What's a vehicle without guns?  That's right: it's a target!  If weaponized vehicles is your goal, you'll want to pay special attention to this and [[bullets|Pack Making JSON Bullets]], as they in tandem define the abilities and effects of the gun.
 
 Note that if a gun is placed as a part on a seat or an additionalPart on a vehicle where a seat is required to place it, then the gun will be controlled by the player in the seat.  The player may then rotate the gun to the direction they are facing.  The limits of how far the gun rotates and the speed at which it rotates is dictated by the gun's parameters, and the parameters of the [[part slot|Pack Making JSON Part Slots]].  Should a gun be placed on a vehicle normally it will be controlled by players in seats marked as controllers.  These guns can also rotate, though, so be mindful of this when designing tanks and other such vehicles.  All gun parameters are as follows:
-* autoReload – If set in vehicles, this causes the gun to automatically reload from the vehicle's inventory.  For hand-held guns, it will cause the gun to try and load ammo before the gun hits 0 bullets (hand-helds will always reload when they hit 0).  Guns will prefer to reload the same ammo that was previously in the gun, and will only reload different (yet compatible) ammo if the old ammo is not found.
+* autoReload\* – If set in vehicles, this causes the gun to automatically reload from the vehicle's inventory.  For hand-held guns, it will cause the gun to try and load ammo before the gun hits 0 bullets (hand-helds will always reload when they hit 0).  Guns will prefer to reload the same ammo that was previously in the gun, and will only reload different (yet compatible) ammo if the old ammo is not found.
 * isClipless - Normally, reloading in the hand swaps clips.  If set, this won't happen, and rather the gun will load bullets with other bullets.
-* blockReloading - If set, then this gun will never be able to be reloaded.  Useful for single-use weapons.
+* blockReloading\* - If set, then this gun will never be able to be reloaded.  Useful for single-use weapons.
 * handHeld – If set and true, then this gun part will be able to be held and fired from the player's hand.  All animations, and lighting applies here, so keep this in mind. If this is set, then handHeldNormalOffset and handHeldAimedOffset MUST be included!  Note that custom cameras will work when hand-held, but they will not be activated via the standard F5 cycling.  Instead, they will be activated when the player sneaks.  This is intended to allow for scopes and the like.
 * isTwoHanded\* – If set and true, then this gun will always be held with two hands.  Normally, guns are only held with two hands when aiming, but one hand normally.
 * forceHandheldCameras - If true, then this gun will force the custom camera when hand-held.  Useful for custom HUDs.  Does not affect third-person mode.
-* isSemiAuto – If set, the gun will only be able to be fired once per button press.
+* isSemiAuto\* – If set, the gun will only be able to be fired once per button press.
 * fireSolo – If true, this makes it so that only one of this type of gun can be selected and fired at a time. This is useful for missiles and bombs that have different types of ammunition, as you can load different guns with different types of ammunition, and switch between the individual guns. If not used or set to false, cycling through weapons will select all weapons of the same type.
 * windsDownInstantly - If true, then when this gun has windup it will wind down instantly.  This allows for essentially charged-shot guns.
 * resetPosition – If true, this gun will return to its default yaw and pitch if it not active. This is useful for anyone who likes to keep their large assortment of weapons nice and tidy.
@@ -130,7 +130,8 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 * reloadDelay - How long, in ticks, this gun has to wait after firing a shot to reload.  This differs from reloadTime, as it blocks the reload sequence from starting, rather than changes how long it takes.
 * windupTime – How long, in ticks, this gun takes to start firing after pulling the trigger.  This is designed for chain-gun type guns that need a short period of wind-up before they can start firing.  When the trigger is released, the gun will wind-down for the same amount of time it took to wind up.  If the gun doesn’t wind all the way down before pulling the trigger again, it will start to wind back up from that point rather than 0.
 > Note for anyone going for realism: while it may seem counterintuitive, real chain-guns do not need any wind up time at all.
-* muzzleVelocity – How fast, in m/s, the bullet will exit the barrel of this gun.  Should be 0 in cases where bombers are concerned, as setting the value to 0 will make the bullet use the velocity of the vehicle that fired it rather than the muzzle.  Critical for proper bomber functionality. Multiply by 10 for 1:1 speeds (800 = 80 blk/s).
+* muzzleVelocity\* – How fast, in m/s, the bullet will exit the barrel of this gun.  Should be 0 in cases where bombers are concerned, as setting the value to 0 will make the bullet use the velocity of the vehicle that fired it rather than the muzzle.  Critical for proper bomber functionality. Multiply by 10 for 1:1 speeds (800 = 80 blk/s).
+* knockback\* – How much this gun knocks players backwards every time this gun is fired. This does not work like recoil and instead physically pushes the player back.
 * fireDelay\* – The delay, in ticks, between the firing of bullets.
 * bulletSpreadFactor\* – How much spread the bullet will have when fired.  0 is no spread, higher values have higher spread.
 * minYaw – The minimum yaw this gun can angle left and right when controlled.  Note that if this is 0, and it is specified in the part JSON section on the vehicle, the vehicle's parameter will override this parameter. Otherwise, the more conservative of the two values will be used.  Note that if this is -180 and maxYaw is 180, then the gun will be allowed full 360 rotation.
@@ -144,7 +145,7 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 * pitchSpeed – Like yawSpeed, but for pitch.
 * defaultYaw – Used when resetPosition is true. Defaults to 0 if not set.
 * defaultPitch – Used when resetPosition is true. Defaults to 0 if not set.
-* canLockTargets - Whether this gun can lock on to targets, regardless of if the loaded bullet is guided."True" required for semi-active bullets.
+* canLockTargets\* - Whether this gun can lock on to targets, regardless of if the loaded bullet is guided."True" required for semi-active bullets.
 * lockOnType – How this gun obtains a lock.
 > * default -Same as before, like a laser designator, locks the entity you are looking at. 
 > * boresight -Gets the closest target within a cone around the gun's barrel vector. Requires lockRange & lockMaxAngle to be used.
