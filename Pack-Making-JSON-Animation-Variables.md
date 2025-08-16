@@ -12,7 +12,6 @@ These variables work on anything you create.
 |`player_interacting`|At least one player is interacting with this entity via a GUI.||
 |`player_crafteditem`|A player has just crafted an item in the GUI for this entity.||
 |`player_cursor_hovered`|The player has their cursor over this entity.||
-|`distance_client`|The distance from this thing to the client player.|ONLY use this on clients: servers don't know anything about client players and will crash if you use this.|
 |`random_flip`|Randomly 0 or 1.|Updates every tick and is separate between servers and clients, so DO NOT use this for parts animations of any kind.  Use only for client-rendering or server-specific operations like initial spawning properties.|
 |`damage_totaled`|Entity is completely out of health|
 |`collision_X_totaled`|Collision group number X is out of health|
@@ -49,6 +48,10 @@ These variables work on anything you create.
 |`damage`|Damage accumulated on this entity||
 |`damage_percent`|The percentage of damage accumulated on this entity with respect to its health.||
 |`collision_X_damage`|Damage accumulated on the Xth collision group of this entity||
+|`distance_client`|The distance from this thing to the client player.|ONLY use this on clients: servers don't know anything about client players and will crash if you use this.|
+|`orientation_client_x`|The angle from this point to the client player, in the x-axis|Recommended order to apply angles is y, x, z|
+|`orientation_client_y`|The angle from this point to the client player, in the y-axis|Recommended order to apply angles is y, x, z|
+|`orientation_client_z`|The angle from this point to the client player, in the z-axis|Recommended order to apply angles is y, x, z|
 |`random`|A random decimal number picked between 0.0 and 1.0|Updates every tick and is separate between serverside and clientside, so AVOID using this for parts animations of any kind.||
 |`radar_X_distance`|The distance between the entity this is on, and the Xth radar tracking this vehicle.||
 |`radar_X_direction`|The angle between the entity this is on, and the Xth radar tracking this vehicle.||
