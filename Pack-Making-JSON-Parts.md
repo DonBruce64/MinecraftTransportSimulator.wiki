@@ -197,6 +197,7 @@ Interactable is a generic bucket for parts that can be interacted with.  These p
 * inventoryUnits – If this part is a crate or barrel, this defines the size of its inventory. This is also what is used for min/max value calculations on vehicles.  For crates, this is how many rows (of 9 slots) the inventory has.  For barrels, this is how many buckets the barrel can store x10.  The idea being that 1 unit for crates holds a bit less than 1 unit of barrels, as with barrels you're storing the raw material, and not the container.
 * inventoryStackSize - An optional max stack size for each inventory slot.  Defaults to 64 if not set.
 * inventoryTexture – The texture for the GUI for this interactable part.  Only used if this part has a GUI (such as crates).  If not set, the default is used.
+* defaultInventory - A optional list of items that will be in this inventory when first spawned.
 * crafting - A optional [[crafting definition|Pack Making JSON Crafting Definition]] for this interactable.  Requires an interactable type of crafting_bench to do anything.
 
 # Effector
