@@ -201,7 +201,7 @@ Interactable is a generic bucket for parts that can be interacted with.  These p
 * crafting - A optional [[crafting definition|Pack Making JSON Crafting Definition]] for this interactable.  Requires an interactable type of crafting_bench to do anything.
 
 # Effector
-Effectors are parts that effect the world they are in.  Different effectors do different things, but the one thing they have in common is they do something with blocks in the world.  Unlike interactable parts, they do not have any inventories or GUIs.  To have such functionality, they should be combined with an interactable part.  For example, a planter combined with a crate to hold seeds for the planter.  The area of effect of an effector is defined by the collision boxes of the effector.  Keep this in mind, as an effector with lots of collision will effect lots of blocks and may cause lag.
+Effectors are parts that effect the world they are in.  Different effectors do different things, but the one thing they have in common is they do something with blocks in the world.  Unlike interactable parts, they do not have any inventories or GUIs.  To have such functionality, they should be combined with an interactable part.  For example, a planter combined with a crate to hold seeds for the planter.  The area of effect of an effector is defined by the collision boxes of the effector.  Keep this in mind, as an effector with lots of collision will effect lots of blocks and may cause lag.  Also, effectors will operate until they run out of health, so if you want a limited-use effector, use health to define this.
 
 All effector parameters are contained in the `effector` sub-section as follows:
 * type – The type of the effector.  This defines what this effector does.  Valid types are:
@@ -219,6 +219,5 @@ All effector parameters are contained in the `effector` sub-section as follows:
 * operationDelay- The delay, in ticks, between operations.  Used to cut down on operation spam for some applications.
 * drillHardness – How hard a block the effector can break.  Only valid for drills.  [Link to Vanilla hardness chart.](https://minecraft.fandom.com/wiki/Module:Hardness_values)
 * drillSpeed – How fast a drill can break a block at the specified hardness.  Softer blocks will break quicker.
-* drillDurability – How many blocks the drill can break before it itself breaks.
 * crafterInputs - Inputs for the crafting type effector.
 * crafterOutputs - Outputs for the crafting type effector.
