@@ -118,7 +118,7 @@ These variables are available only on vehicles.
 |`beacon_glideslope_delta`|The difference between the selected beacon glideslope, and the vehicle’s actual glideslope|
 |`brake`*|Current brake / Full brake||
 |`electric_power`|Current level of electric power in the vehicle|Vehicles start with 12V, but can go up to 14V when running, or 0V when dead.|
-|`electric_usage`|Current Electric usage, in V per second|
+|`electric_usage`*|Current Electric usage, in V per second|
 |`elevator`|Current elevator angle, between ±25 degrees|Positive when pitching up.|
 |`flaps_actual`*|Actual flap angle, in degrees|
 |`flaps_setpoint`*|Current command to the flaps, in degrees|
@@ -255,6 +255,8 @@ These variables are used on parts.  The part to use them on must be specified as
 |`gun_inhand_aiming`|Like gun_inhand, but only active if the player holding the gun is aiming the gun.||
 |`gun_active`|Gun is active (selected)|Guns without controllers cannot be active as there's nobody controlling them.|
 |`gun_firing`|Gun is trying to fire bullets|A gun will still be marked as firing even if there are no bullets to fire.|
+|`firingRequested`*|Used for modifying `gun_firing` without making things too icky|Useful for automatic turrets, launchers attached to guns, and the like.|
+|`ableToFire`*|Used to control whether a gun can actually fire, like a safety switch|Useful for locking guns when they shouldn't be able to fire, regardless of loaded ammo or active state.|
 |`gun_lockedon`|Gun is currently locked-on to any entity|Only valid when this gun contains a bullet with lock-on functionality.|
 |`gun_pitching`|Gun changing pitch||
 |`gun_yawing`|Gun changing yaw||
