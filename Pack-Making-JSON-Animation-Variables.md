@@ -338,6 +338,8 @@ These variables are used on parts.  The part to use them on must be specified as
 |`ground_rotation`|Current rotation, in degrees|0 for non-wheels, negative for mirrored wheels.|
 |`ground_rotation_normalized`|Current rotation, in degrees|Limited between 0 and 359, or 0 and -359 for mirrored wheels.|
 |`ground_distance`|Current distance between this wheel and the ground.  Like `terrain_distance`, but this uses the ground device's local center rather than the vehicle it is on.|
+|`ground_angular_velocity`|The rate of rotation for this ground device, in degrees per tick.|Don't use for actual rotation as `_rotation` variables are needed.  This variable is better used for things where you need to know how fast the ground device is going.  Think `speed`, but for the ground device.|
+|`ground_angular_velocity_scaled`|Like `ground_angular_velocity`, just this variable is the same no matter what speed factor is being used.|Useful for cases where you want a velocity based on some internal need vs the actual speed of the vehicle.|
 
 ## Seats
 |Variable|Value|Note|
