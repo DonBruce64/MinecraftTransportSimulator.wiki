@@ -20,6 +20,7 @@ Bullets inherit the following core JSON sections:
 > * active - Default Method. Guides to whatever the gun was locked on to at the moment of firing.
 * seekerRange – How far away the bullet will be able to maintain a lock on a target once fired.
 * seekerMaxAngle – Angle in degrees from the bullet's orientation that it will still be able to see a target. If caught outside, lock will be broken.
+* isBlank - Set this to true to make this bullet not spawn, but consume ammo.
 * isHeat - If true, then this bullet will be considered a HEAT bullet and will use the HEAT armor value on any [[collision boxes|Pack Making JSON CollisionGroups]] it finds.  If that value isn't defined, it will just use the normal armor value.
 * isLongRange – Normally, bullet checks are handled only on the client that spawned them.  This client then sends the info to the server when it sees a hit.  This works best for most bullets, since it prevents the firing player from 'missing' something they hit due to lag.  However, this prevents bullets from hitting things that aren't loaded.  Setting this to true will make the bullet do checks on the server, which will let them hit anything loaded on the server, but will result in de-syncs between hit position seen and actual hit position if the gun is moving at any significant speed when fired.
 * quantity – How many bullets are in the bullet item crafted at the bullet bench. Because nobody wants to have to craft 500 bullets one by one...
