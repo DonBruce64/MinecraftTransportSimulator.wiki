@@ -48,6 +48,7 @@ These variables work on anything you create.
 |`damage`|Damage accumulated on this entity||
 |`damage_percent`|The percentage of damage accumulated on this entity with respect to its health.||
 |`collision_X_damage`|Damage accumulated on the Xth collision group of this entity||
+|`textureIndex`|The texture index to be used for the texture, as specified in definitions||
 |`distance_client`|The distance from this thing to the client player.|ONLY use this on clients: servers don't know anything about client players and will crash if you use this.|
 |`orientation_client_x`|The angle from this point to the client player, in the x-axis|Recommended order to apply angles is y, x, z|
 |`orientation_client_y`|The angle from this point to the client player, in the y-axis|Recommended order to apply angles is y, x, z|
