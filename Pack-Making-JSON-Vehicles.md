@@ -40,6 +40,7 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * halfHUDOnly - If this is true, the HUD will be always rendered as a half HUD.  Useful if you have a smaller HUD with nothing below the half-height.
 * fullHUDOnly - If this is true, the HUD will be always rendered as a full HUD.  Useful if you have specific large instruments.
 * overrideAutoStart - If this is true, and auto engine start is true, this vehicle will behave as if auto engine start is false.
+* ignoreExplosiveDamage - If this is true, the vehicle and its parts will not take damage from explosions.  Useful for vehicles like tanks that shouldn't be affected by this.
 * steeringForceIgnoresSpeed - Set this to true if you want vehicles to ignore speed, and instead call from steeringForceFactor for their current steering force. Otherwise by default, vehicles will gradually lose their ability to steer as they gain speed.
 * emptyMass – The mass of this vehicle, when empty, in kg.  Note that fuel, cargo, players, and player inventories all count as weight, so this mass will not be the mass of the vehicle during normal operation.  Not too important in cars, but in aircraft this value should be as close to the real-life value as possible to avoid physics issues.
 * fuelCapacity – The fuel capacity of this vehicle, in mb.
