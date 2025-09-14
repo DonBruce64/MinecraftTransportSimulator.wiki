@@ -6,6 +6,7 @@ Each collisionGroup contains the following parameters
 * armorThickness – How much armor this collision box has.  If a [[bullet|Pack Making JSON Bullets]] hits a box with an armor thickness greater than its penetration, then the bullet will be stopped and register a collision.  Note that bullets loose penetration over distance, so this is only valid for point-blank range.
 * heatArmorThickness – Like normal armor thickness, but used only if a bullet is a HEAT bullet.
 * damageMultiplier - How much to multiply the damage for bullets that hit this hitbox by.  Is 1.0 if not specified.
+* forwardsDamageMultiplier - The multiplier for forwarded damage.  If set, this collision group will forward damage onto the thing they are a part of when hit.  This will also cause any bullets to stop when they hit this collision box.
 * collisionTypes - The types of collision for this group.  The valid types are:
 > * block - Allows collision with blocks.
 > * entity - Allows entities to collide with this box.
