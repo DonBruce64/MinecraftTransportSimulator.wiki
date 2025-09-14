@@ -58,3 +58,4 @@ This section is only present on weapons.  It has the following parameters:
 This section is only present on repair packs.  It has the following parameters:
 * canRepairTotaled – Normally, repair packs cannot repair totaled vehicles.  This allows them to do so.
 * amount – How much health repair pack restores.
+* repairableParts - A list of part names this pack can repair.  This will make this repair item not repair vehicles, and instead any part types that start with these names will be repairable.
