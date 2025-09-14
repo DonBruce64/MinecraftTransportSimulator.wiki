@@ -16,6 +16,7 @@ These variables work on anything you create.
 |`damage_totaled`|Entity is completely out of health|
 |`collision_X_totaled`|Collision group number X is out of health|
 |`repainted`|Entity was re-painted by a paint gun this tick.|Set on anything that could have changed color, like parts with tones, even a vehicle was painted.|
+|`repaired`|Entity was repaired by a repair item.|Only set on the vehicle or part that received the repair.  Not set on any sub-parts.|
 |`config_simplethrottle`|simpleThrottle is on|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
 |`config_innerwindows`|innerWindows is on|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
 |`radar_detected`|A radar is tracking this vehicle.|
