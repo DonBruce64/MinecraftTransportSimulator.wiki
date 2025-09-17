@@ -7,6 +7,8 @@ Each collisionGroup contains the following parameters
 * heatArmorThickness – Like normal armor thickness, but used only if a bullet is a HEAT bullet.
 * damageMultiplier - How much to multiply the damage for bullets that hit this hitbox by.  Is 1.0 if not specified.
 * forwardsDamageMultiplier - The multiplier for forwarded damage.  If set, this collision group will forward damage onto the thing they are a part of when hit.  This will also cause any bullets to stop when they hit this collision box.
+* externalEntityDamage - How much damage to apply to MC entities that fall into this hitboxes area.  Damage will be applied constantly to the entity, though the internal damage cooldown will ensure the entity is not damaged every tick.
+* internalEntityDamage - How much damage to apply to MTS entities that fall into this hitboxes area.  Damage will be applied constantly to the entity, so ensure that this hitbox does not remain active once damaging conditions have been satisfied or health will rapidly deplete.
 * collisionTypes - The types of collision for this group.  The valid types are:
 > * block - Allows collision with blocks.
 > * entity - Allows entities to collide with this box.
