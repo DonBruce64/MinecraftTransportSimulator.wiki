@@ -132,6 +132,10 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 > Note for anyone going for realism: while it may seem counterintuitive, real chain-guns do not need any wind up time at all.
 * muzzleVelocity\* – How fast, in m/s, the bullet will exit the barrel of this gun.  Should be 0 in cases where bombers are concerned, as setting the value to 0 will make the bullet use the velocity of the vehicle that fired it rather than the muzzle.  Critical for proper bomber functionality. Multiply by 10 for 1:1 speeds (800 = 80 blk/s).
 * knockback\* – How much this gun knocks players backwards every time this gun is fired. This does not work like recoil and instead physically pushes the player back.
+* pitchRecoil\* - How much pitch recoil this gun provides to the shooter.  This will apply this value every shot.  Only for hand-held mode.
+* pitchRecovery\* - How much pitch recoil should be recovered, over pitchRecoveryTime period.  Only for hand-held mode.
+* pitchRecoveryTime\* - How long to recover the pitch in pitchRecovery.  Only for hand-held mode.
+* yawRecoil\* - How much yaw movement this gun provides to the shooter.  This will apply this value, multiplied by a random value from -1 to 1, every shot.  Only for hand-held mode.
 * fireDelay\* – The delay, in ticks, between the firing of bullets.
 * bulletSpreadFactor\* – How much spread the bullet will have when fired.  0 is no spread, higher values have higher spread.
 * minYaw – The minimum yaw this gun can angle left and right when controlled.  Note that if this is 0, and it is specified in the part JSON section on the vehicle, the vehicle's parameter will override this parameter. Otherwise, the more conservative of the two values will be used.  Note that if this is -180 and maxYaw is 180, then the gun will be allowed full 360 rotation.
