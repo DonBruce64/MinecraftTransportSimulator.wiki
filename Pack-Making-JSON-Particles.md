@@ -12,6 +12,7 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 > * `streak` - Particle spawns relative to the particle before it, creating a continuous streak of particles.
 > * `attached` - Particle spawns attached to the entity that spawned it, and moves with that entity.
 > * `world` - Particle spawns relative to the world and ignores entity orientation.
+> * `world_attached` - Particle spawns relative to the world and ignores entity orientation, but moves with the entity that spawned it.
 > * `facing` - Particle spawns relative to to the face orientation where the bullet that spawned it hit.  If this is an air burst that didn't hit anything, or isn't on a bullet, it will not be spawned.
 * renderingOrientation - Defines, what the particle is supposed to face/rotate to:
 > * `fixed` - Particle does not rotate and orients as spawned. Can be rotated with "rot": [x,y,z].
