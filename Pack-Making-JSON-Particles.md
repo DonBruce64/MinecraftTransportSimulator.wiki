@@ -9,6 +9,7 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 > * `generic` – A generic particle.  Doesn't have any pre-defined movement except some of the default randomness in initial velocity and age all particles have.  Useful if you want to make particles that have specific movement that doesn't fix existing types.
 * spawningOrientation - Defines, what the particle is supposed to spawn relative to:
 > * `entity` - Particle spawns relative to the entity that spawned it.
+> * `streak` - Particle spawns relative to the particle before it, creating a continuous streak of particles.
 > * `attached` - Particle spawns attached to the entity that spawned it, and moves with that entity.
 > * `world` - Particle spawns relative to the world and ignores entity orientation.
 > * `facing` - Particle spawns relative to to the face orientation where the bullet that spawned it hit.  If this is an air burst that didn't hit anything, or isn't on a bullet, it will not be spawned.
