@@ -26,6 +26,7 @@ Properties that are marked with * can be modified using variableModifiers, for m
 * hasAutopilot – What this does depends on the vehicle.  If the vehicle is a car, this enables cruise control.  If this is on an aircraft, it will hold 
 altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it to auto-hover and stay in place.
 * hasRadioNav – If set, this vehicle will be able to select and connect to beacons for directional wayfinding.
+* hasNoRadio - If set, this vehicle will not have a radio.  Defaults to all vehicles having a radio since most vehicles should.
 * hasSkidSteer – Set this to true if you want the vehicle to have skidSteer functionality. This allows the vehicle to turn in-place when stopped in neutral.  This will also automatically invert the rotation of the wheels and treads to match the steering orientation, so no need to mess with JSON bits.  Do keep in mind, however, that variables tied to the driveshaft won't work, as these use the engine's current gear, which will be 0!
 * hasPermanentSkidSteer - Like hasSkidSteer, but in this case it's always active.  Used for things that don't have a wheelbase, like mechs and hovercraft.
 * hasIncrementalThrottle - Set this to true if you want the vehicle to have incremental throttle.  This is only active for vehicles that are not aircraft, and will give the vehicle an aircraft-like throttle that increments in 1/100 units when the gas is pressed, and decrements in 1/100 units when the brake is pressed.  Mainly for boats and other constant-throttle vehicles.
@@ -70,6 +71,7 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * crashSpeedMin - The speed at which 0% damage will be applied during crashes.  Crash damage values are optional and a default will be used if these are missing.
 * crashSpeedMax - The speed at which 100% damage will be applied.  Leave at 0 to disable crash damage.
 * crashSpeedDestroyed - The speed at which the vehicle will blow up and be destroyed.  Needs to be higher than crashSpeedMax.
+* radioPosition - The position where the radio will play music. Required for most things to get the radio to be in the front of the vehicle.
 * gearSequenceDuration – This parameter is optional.  If included, and set to anything besides 0, the vehicle will be considered to have landing gear, with the transition between up and down having the passed-in duration.
 * litVariable - When this variable is 1, the vehicle will be considered to be 'lit'.  This makes text and instruments light up, provided there's enough battery power to do so.
 * hudTexture – If this is present, MTS will render this texture for the HUD rather than the default texture.  Make sure to include a _lit variant otherwise things will look weird!
