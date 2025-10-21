@@ -563,7 +563,7 @@ Go to  "particles": [] and paste in the following:
         "duration": 100,
         "movementDuration": 6,
         "transparency": 0.3,
-        "toTransparency": -0.001,
+        "toTransparency": 0.001,
         "scale": 1.9,
         "toScale": 3.5,
         "hitboxSize": 0.2,
@@ -630,6 +630,11 @@ So, what are we working with in this case?
 Now all of this is giga fancy, but what odes it actually do.
 It basically spawns five smoke particles with a random velocity on all axis with random textures and colours as soon as the player is no longer interacting with the crate. You can do a lot with particles, more info can be found on the [Particles](https://github.com/DonBruce64/MinecraftTransportSimulator/wiki/Pack-Making-JSON-Particles) wiki page.
 
+But you don't learn much from copy pasting now, do you!
+So I have a task for you: Mess around with the smoke particle by adding more color variants, make the smoke particle move upwards, make it become bigger and last longer while also increasing the quantity spawned. And you must make it move primarily to the left. Go at it!
+
 # Step 9 - Light Objects
+
+
 # Step 10 - Text Objects
 
