@@ -346,25 +346,9 @@ test n stuff
   ],
   "rendering": {
     "lightObjects": [],
-    "animatedObjects": [
-      // Aircraft seats have a cube around player's head that simulates blackout during high Gs
-      {
-        "objectName": "translucent_blackout",
-        "blendedAnimations": true,
-        "animations": [
-          {
-            "animationType": "visibility",
-            "variable": "vertical_acceleration",
-            "clampMin": 0.0,
-            "clampMax": 0.5
-          }
-        ]
-      }
-      
-    ],
+    "animatedObjects": [],
     "sounds": [
-      //place-remove
-      //Place
+      //Plays a Place sound when placing the seat / part
       {
         "name": "mtsofficialpack:placesound/seat_place0",
         "soundVariations": [
@@ -385,7 +369,7 @@ test n stuff
         "maxDistance": 24.0,
         "maxDistanceVolume": 0.0
       },
-      //Remove
+      //Plays a Remove sound when removing the seat / part
       {
         "name": "mtsofficialpack:placesound/engine_remove0",
         "soundVariations": [
@@ -406,7 +390,7 @@ test n stuff
         "maxDistance": 16.0,
         "maxDistanceVolume": 0.0
       },
-      // Sitting down
+      // Sitting down plays a seatbelt sound
       {
         "name": "mtsofficialpack:bucklein",
         "activeAnimations": [
@@ -424,7 +408,7 @@ test n stuff
         "maxDistance": 10.0,
         "maxDistanceVolume": 0.0
       },
-      // Getting up
+      // Getting up plays a seatbelt opening sound
       {
         "name": "mtsofficialpack:buckleout",
         "activeAnimations": [
@@ -461,7 +445,7 @@ test n stuff
 </details>
 
 <details>
-  <summary>Gun Template</summary>
+  <summary>Gun Template 🚧</summary>
   
   ```
 
@@ -469,7 +453,7 @@ test n stuff
 </details>
 
 <details>
-  <summary>Missile Rack Template</summary>
+  <summary>Missile Rack Template 🚧</summary>
   
   ```
 
@@ -479,7 +463,94 @@ test n stuff
 <details>
   <summary>Crate Template</summary>
   
-  ```
+  ```json
+{
+  "generic": {
+    "type": "interactable_crate",
+    "forwardsDamageMultiplier": 1.0,
+    "destroyable": true,
+    "mass": 10,
+    "width": 0.8,
+    "height": 0.8
+  },
+  "interactable": {
+    "interactionType": "crate",
+    "feedsVehicles": true, //this means that things like tank turrets can pull ammunition from this crate
+    "inventoryUnits": 2.0 //one unit corresponds to 9 slots. This value can be decimal, so 0.11 would be one slot only.
+  },
+  "definitions": [ // Tells the game there are 2 color variants of this item
+    {
+      "subName": "",
+      "name": "Blank Crate",
+      "inventoryTexture": "mtsofficialpack:textures/guis/inventory_crateblank.png",
+      "extraMaterialLists": [
+        []
+      ]
+    },
+    {
+      "subName": "_white",
+      "name": "White Crate",
+      "inventoryTexture": "mtsofficialpack:textures/guis/inventory_cratewhite.png",
+      "extraMaterialLists": [
+        [
+          "tags:dyes/white:1"
+        ]
+      ]
+    }
+  ],
+  "rendering": {
+  "animatedObjects": [],
+    "lightObjects": [],
+    "particles": [],
+    "sounds": [
+        //this sound plays when closing the crate (plays once variable player_interacting is false again)
+    	{
+        "name": "mtsofficialpack:crateclose",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "player_interacting",
+            "clampMin": 0.0,
+            "clampMax": 0.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "maxDistance": 15.0,
+        "maxDistanceVolume": 0.0
+      },
+        //this sound plays when opening the crate (plays once player_interacting tunes true)
+      	{
+        "name": "mtsofficialpack:crateopen",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "player_interacting",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "maxDistance": 15.0,
+        "maxDistanceVolume": 0.0
+      }
+    ],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "Sample Crate",
+    "description": "A boring ass sample crate.",
+    "health": 50,
+    "materialLists": [
+      [
+        "minecraft:chest:1"
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}
 
 ```
 </details>
@@ -487,15 +558,120 @@ test n stuff
 <details>
   <summary>Barrel Template</summary>
   
-  ```
-
+  ```json
+{
+  "generic": {
+    "type": "interactable_barrel",
+    "forwardsDamageMultiplier": 1.0,
+    "destroyable": true,
+    "mass": 20,
+    "width": 0.8,
+    "height": 1.0
+  },
+  "interactable": {
+    "interactionType": "barrel",
+    "inventoryUnits": 1.0 //1 inventory unit means 10 buckets of fuel. 2.0 would be 20 buckets of fuel, and so on
+  },
+  "definitions": [ // Tells the game there are 2 color variants of this item
+    {
+      "subName": "", //The texture for the red barrel would be simply called by the barrel-jsons name, barrel.png in this case
+      "name": "Barrel",
+      "extraMaterialLists": [
+        [
+          "tags:dyes/red:1"
+        ]
+      ]
+    },
+    {
+      "subName": "_yellow", //for the yellow variant, the suffix _yellow is added to barrel.png, making it barrel_yellow.png
+      "name": "Yellow Barrel",
+      "description": "Its warm to the touch.", //This bit adds a description to this specific color variation
+      "extraMaterialLists": [
+        [
+          "tags:dyes/yellow:1"
+        ]
+      ]
+    }
+  ],
+   "collisionGroups": [
+    {
+      "isInterior": true,
+      "collisions": [
+        {
+          "pos": [0.0,0.65,0.0],
+          "width": 0.8,
+          "height": 1.2
+        }
+      ]
+    }
+  ],
+  "rendering": {
+    "sounds": [
+        //Plays a Place sound when placing the part
+      	{
+        "name": "mtsofficialpack:placesound/barrel_place0",
+        "soundVariations": [
+        	"mtsofficialpack:placesound/barrel_place0",
+        	"mtsofficialpack:placesound/barrel_place1"
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "part_added_vehicle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "maxDistance": 24.0,
+        "maxDistanceVolume": 0.0
+      },
+      //Plays a remove sound when removing the part
+      	{
+        "name": "mtsofficialpack:placesound/barrel_remove0",
+        "soundVariations": [
+        	"mtsofficialpack:placesound/barrel_remove0",
+        	"mtsofficialpack:placesound/barrel_remove1"
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "part_removed_vehicle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      }
+    ],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "Barrel",
+    "description": "A simple sample barrel part. Filled with tears of aspiring PAs.",
+    "health": 50,
+    "materialLists": [
+      [
+        "mts:mtsofficialpack.plating:6",
+        "minecraft:cauldron:1"
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}
 ```
 </details>
 
 <details>
-  <summary>Big fuggin Template</summary>
+  <summary>Big fuggin Template 🚧</summary>
   
-  ```
+  ```json
 
 ```
 </details>
@@ -503,33 +679,33 @@ test n stuff
 ## Bullets
 
 <details>
-  <summary>Bullet Template</summary>
+  <summary>Bullet Template 🚧</summary>
   
-  ```
+  ```json
 
 ```
 </details>
 
 <details>
-  <summary>Bomb Template</summary>
+  <summary>Bomb Template 🚧</summary>
   
-  ```
+  ```json
 
 ```
 </details>
 
 <details>
-  <summary>Rocket Template</summary>
+  <summary>Rocket Template 🚧</summary>
   
-  ```
+  ```json
 
 ```
 </details>
 
 <details>
-  <summary>Missile Template</summary>
+  <summary>Missile Template 🚧</summary>
   
-  ```
+  ```json
 
 ```
 </details>
