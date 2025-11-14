@@ -375,6 +375,9 @@ These variables are used on blocks like decor and poles.  Each variable is speci
 |-|-|-|
 |`clicked`|Decor is clicked this tick||
 |`activated`|Decor is activated|Think Vanilla levers.|
+|`inventory_count`|The amount of stacks in this decor's inventory|If the decor does not have an inventory, then 0 is returned.|
+|`inventory_percent`|Slots occupied / Total inventory slots|Does not check how full the stacks are in the inventory, only if they are present. Therefore, a value of 1 is returned for an inventory that contains 7 stacks of dirt with only one dirt per stack.|
+|`inventory_capacity`|The inventory units for this inventory||
 |`fuelpump_active`|Pump connected to a vehicle||
 |`fuelpump_free`|No prices set for pump||
 |`fuelpump_stored`|Amount of fuel currently stored in the fuel pump, in mb||
