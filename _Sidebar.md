@@ -12,6 +12,7 @@
 * [[Pack Making JSON Colors]]
 * [[Pack Compiling for 1.16.5]]
 * [[JSON Templates]]
+* [[Hitbox Tool|Using the Python Hitbox Generator Tool]]
 
 
 ### Models:
@@ -45,6 +46,7 @@
   * [[Instruments|Pack Making JSON Instrument Slots]]
   * [[Parts|Pack Making JSON Part Slots]]
   * [[Collision Groups|Pack Making JSON CollisionGroups]]
+    * [[Hitbox Tool|Using the Python Hitbox Generator Tool]]
   * [[Connection Groups|Pack Making JSON Connections]]
   * [[Rendering|Pack Making JSON Rendering]]
     * [[Light Objects|Pack Making JSON Lights]]
