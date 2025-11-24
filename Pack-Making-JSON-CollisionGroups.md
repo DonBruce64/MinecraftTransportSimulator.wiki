@@ -1,5 +1,7 @@
 CollisionGroups is a group of collision boxes, each box with it's own parameters. Useful for grouping a set of boxes, for example, having one group for one door, and another for the other door.
 
+You can use a tool for quickly and easily generating hitboxes here -> LINK PISS
+
 # CollisionGroups Parameters
 Each collisionGroup contains the following parameters
 * health - How much health this collision group has.  When the health reaches 0, this collision group will be disabled.  Useful for armor that can only take so many hits, or parts of models that you want to break off when hit.  If this value is 0, then the collision group will always be present, and damage inflicted will be charged to the entity rather than this collision group.
