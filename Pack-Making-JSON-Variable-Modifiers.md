@@ -15,3 +15,17 @@ The `variableModifiers` section appears in any JSON that uses animation variable
   * `visibility` animations will completely disable the modifier if they are false.
   * `inhibitor` and `activator` work the same as in normal animations.
   * `rotation` animations will multiply the current modified variable value by `xsin(V+X) + ycos(V+Y) + ztan(V+Z)` where `[x, y, z]` is the axis, `[X, Y, Z]` is the centerPoint, and V is the variable value.  Adding an `"inverted": true` will inverse the trig functions.
+
+Translation Examples. 
+
+`C` is the 'current' value (think of a running total). 
+`V` is the `variable` for a specific animation. 
+`x`, `y`, and `z` are the axis values
+
+|axis|Value|
+|-|-|
+|`"axis": [x, 0, 0]`|C * xV|
+|`"axis": [0, y, 0]`|C + yV|
+|`"axis": [0, 0, z]`|zV|
+|`"axis": [x, y, 0]`|C * (xV)^y|
+|`"axis": [0, y, z]`|C + (yV)^z|
