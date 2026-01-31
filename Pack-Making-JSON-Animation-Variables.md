@@ -36,8 +36,8 @@ These variables work on anything you create.
 |-|-|-|
 |`light_sunlight`|Sunlight level / 15|Doesn't include block lights.|
 |`light_total`|Total light level / 15|Sum of block and sun lights.|
-|`snowfall_strength`|0(clear), 1(snowing) |Does take into account if rain is at the position.  Ex. will return 1 in a cave when raining outside.|
-|`rain_strength`|0(clear), 1(rain), 2(thunder)|Does take into account if rain is at the position.  Ex. will return 1 in a cave when raining outside.|
+|`snowfall_strength`|0(clear), 1(snowing) |Does take into account if snow is at the position.  Ex. will return 0 in a cave when snowing outside.|
+|`rain_strength`|0(clear), 1(rain), 2(thunder)|Does take into account if rain is at the position.  Ex. will return 0 in a cave when raining outside.|
 |`rain_sin`|Sin function for rain_strength|Cycles between 0 and 1 in a sine wave. Value means frequency.|
 |`rain_cos`|Cos function for rain_strength|Cycles between 0 and 1 in a cosine wave. Value means frequency.|
 |`tick`|Number of ticks that have elapsed in the world|Useful for things that need to spin or move at a constant rate.|
