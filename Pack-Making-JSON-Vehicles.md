@@ -38,6 +38,7 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * hasStrobeLights – Set this to true if the vehicle has these lights.  This will make the respective switch apper in the panel.
 * hasTaxiLights – Set this to true if the vehicle has these lights.  This will make the respective switch apper in the panel.
 * hasLandingLights – Set this to true if the vehicle has these lights.  This will make the respective switch apper in the panel.
+> * hasAirConditioning - Set this to true if the vehicle should protect all boarded players from temperature related effects added by mods such as Tough As Nails & Cold Sweat. (WIP, IN DEV, NOT YET ADDED)
 * halfHUDOnly - If this is true, the HUD will be always rendered as a half HUD.  Useful if you have a smaller HUD with nothing below the half-height.
 * fullHUDOnly - If this is true, the HUD will be always rendered as a full HUD.  Useful if you have specific large instruments.
 * overrideAutoStart - If this is true, and auto engine start is true, this vehicle will behave as if auto engine start is false.
