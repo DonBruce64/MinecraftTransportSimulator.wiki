@@ -169,34 +169,44 @@ Rename your item icon to have the vehicle name, just like you previously named y
 If you went with the given example, you'd have to name it `fordmustang69_ugly.png`.
 Add it to the other vehicle item icons. 
 
-IMPORTANT! 
-In 1.20, an additional step is needed due to technical reasons!
+### IMPORTANT! 
+In 1.20, an additional step is needed due to funny technical reasons!
+Should you exclusively dev on 1.12 - 1.19, you dont need to do this step, but its generally recommended to do it anyway, just to have the infrastructure in place!
 
 You will encounter two item icon folders! 
- -> "item" - Item icons for 1.20+. There's no order, any icon goes in here, no matter if vehicle, part etc.
- -> "items" - Item icons for 1.12 - 1.19. It has its subfolders for the respective categories.
+- "item" - Item icons for 1.20+. There's no order and its an absolute mess in there, any icon goes in here, no matter if vehicle, part etc.
+- "items" - Item icons for 1.12 - 1.19. It has its subfolders for the respective categories.
 
-Add your `fordmustang69_ugly.png` to both "item" and "items", this will ensure your item icon will be visible on any version.
+Go ahead and add your `fordmustang69_ugly.png` to both **"item"** and **"items"**, this will ensure your item icon will be visible on any version.
 
-Track back to your assets folder, in 1.20 builds of OCP you'll find an "mts" folder. Explore its insides. It should look like this:
+Track back to your assets folder. In 1.20 builds of OCP (or any pack for that matter), you'll find an **"mts"** folder. 
+_Explore_ its insides. It should look like this:
 `assets/mts/models/item`
-You will get jumpscared by a plethora of new .jsons, but worry not, they are easy to handle.
+
+You will get jumpscared by a plethora of new .json files, but worry not, they are easy to handle.
 Each .json is a model file. In it, it references the default flat item icon within the Immersive Vehicles core mod.
 
-All you need to do is duplicate any file you find there, for example we pick `mtsofficialpack.fordmustang69_red.json`. 
-1. First, change the file name to the name of your item icon. In our case, the new file should be named `mtsofficialpack.fordmustang69_ugly.json`
-2. Open the file. You will find a string of code that looks like this:
+All you need to do now is duplicate any file you find there, for example we pick `mtsofficialpack.fordmustang69_red.json`. 
+
+- First, change the file name to the name of your item icon. In our case, the new file should be named `mtsofficialpack.fordmustang69_ugly.json`
+- Open the file. You will find a string of code that looks like this:
 `{"parent":"mts:item/basic","textures":{"layer0": "mtsofficialpack:item/fordmustang69_red"}}`
-This string tells IV what texture it should apply to the basic item model. It currently pulls the red mustang icon from the "item" folder we previously explored.
+
+This string tells IV what texture it should apply to the basic item model. 
+It currently pulls the red mustang icon from the "item" folder we previously explored.
+
 Just change the name of the icon to what you desire, save the file and you're good to go!
 If everything went well, it should look like this now:
+
 `{"parent":"mts:item/basic","textures":{"layer0": "mtsofficialpack:item/fordmustang69_ugly"}}`
 
 
-Save the changes to the jar (Windows) / recompile the assets (Apple), reboot Minecraft and if everything went well, you will now have a proper item icon for your new vehicle texture!
+Save the .json, save changes to the jar (Windows) / recompile the assets (Apple), reboot Minecraft and if everything went well, you will now have a proper item icon for your new vehicle texture!
+
+If you still need help, feel free to ask on our discord server!
 
 ## STEP 4 - Setting up Devmode
-Before we get to code, we must set up the proper environment.
+Before we get to the real code, we must set up the proper environment.
 
 Head to `mtsconfig.json` in your Minecraft config folder and look for an entry called `"devMode"`.
 Delete `"false"` and write `"true"` and save the document.
@@ -212,7 +222,8 @@ The file structure is the same like in the exported .jar.
 Any coding should be done with the .json from the `mts_dev` folder because that allows us to immediately import any changes to the code _without closing or restarting minecraft_. 
 This saves us a ton of time and pain!
 
-Head back to Minecraft, go to settings>controls and look for "mts dev hotkey". Assign a key of your choice, this will be used later to import code with the press of a button.
+Head back to Minecraft, go to settings>controls and look for "mts dev hotkey". Assign a key of your choice, this will be used later to import code with the press of a button. 
+> Me personally, I use the "^" key below esc, since its easy to reach ;D
 
 IMPORTANT! Devmode allows us to import changed codes without any issues, but we can't import assets like new or changed textures / models the same way. Thats why for changes that require new assets to take place, you need to recompile your extracted assets. More on that later.
 
@@ -567,12 +578,39 @@ If all values are left at 0, the default is minDistance 0 blocks, maxDistance 32
 ### Volume & Pitch Animations
 There are more advanced functions that involve dynamically adjusting volume and pitch with translation or even rotation animations.
 These are `"volumeAnimations": [],` and `"pitchAnimations": [],` respectively.
+
+As quick food for thought,  we imagine there's a villager trapped inside the chest, and conveniently, he is scared of high speeds.
+Even more conveniently, you have a scream sound ready. 
+What you could do is have a simple visibility animation that has its `clampMin` set to 10, meaning the villager will suddenly scream when the vehicle the chest sits on goes faster than 10m/s.
+
+But this section is about fancy functions, so we are not content with such low level jsoning.
+In `"volumeAnimations"`, a `translation` animation will increase or decrease a sounds volume depending on what variable you input.
+
+This for example, is a snippet for an easy volume animation.
+```json
+"volumeAnimations": [
+          {
+            "animationType": "translation",
+            "variable": "speed",
+            "axis": [0.0,0.1,0.0],
+            "offset": -1.2
+          }
+        ],
+```
+Axis Y multiplies the underlying variable with its own value. Meaning 10 m/s * 0.1 = 1. As we learned, 1 = 100% volume.
+With other words, the villager will be silent as long as the vehicle stands still, and will scream at full volume when we're going 10m/s.
+But what if we want him to only start screaming at a certain speed?
+
+That's what the `"offset": -1.2` is for. We dont start from 0, we start from -1.2. As vehicle speed increases, so does the volume value.
+As we have a negative value, we only reach 0 after 12m/s, and in return, the Villager will only scream at max volume after passing the 22m/s threshold.
+
+The Pitch animation works similarly, Y value up means higher pitch, Y value down means lower pitch. Only difference is that neutral pitch is 0.5.
+
 For more in-depth info on the "sounds" component, head to [Sounds](https://github.com/DonBruce64/MinecraftTransportSimulator/wiki/Pack-Making-JSON-Sounds)
 
-Bla bla bla snussy snildo 
 
 # Step 8 - Particles
-Aaah Particles... I love particles. You can do so much with them! They are addictive. Be careful with particles. 
+Aaah Particles... I love particles. You can do so much with them! They are addictive. Be careful with particles. I lost my wife to particles.
 
 For our crate, lets make some dust pop up when you close it!
 
@@ -626,11 +664,12 @@ Go to  "particles": [] and paste in the following:
       }
 ```
 
-"WHOA ITS HUGE", is what she said and what you probably thought. Yes, particles can become quite large, especially if you want to give it complex behaviour. But since I am a particle fetishist, I see it as my responsibility to explain particles in a more detailed manner.
+"WHOA ITS HUGE", is what she said and what you probably thought. 
+Yes, particle code can become quite large, especially if you want to give it complex behaviour. You can thank me, I was the culprit of making them so huge. But since I am a particle fetishist, I see it as my responsibility to explain particles in a more detailed manner.
 So, what are we working with in this case?
 
-- `"type"` - Most of the time you are going to use generic. There are also default presets for flame, smoke or bubble types, but those are for very very lazy people with a deficient taste for aesthetics and I will judge you if you use anything else than generic
-- `"spawningOrientation"` - Relative to what the particle spawns. May be the entities coordinates spawning it or the worlds coordinates. More details on the particle wiki page.
+- `"type"` - Most of the time you are going to use `generic`. There are also default presets for `flame` (think default torch particles), `smoke` or `bubble` types, but those are for very very lazy people with a deficient taste for aesthetics and I will judge you if you use anything other than the `generic` type.
+- `"spawningOrientation"` - Relative to what the particle spawns. May be the entities coordinates spawning it or the worlds coordinates. More details on the [particle wiki page](https://github.com/DonBruce64/MinecraftTransportSimulator/wiki/Pack-Making-JSON-Particles).
 - `"renderingOrientation"` - determines where the particle is orientated towards. Player means it always faces the player, fixed means it does not rotate at all etc. 
 - `"quantity"` - Defines how many particles is spawned per operation.
 - `"duration"`- how long the particle lives, in ticks.
@@ -650,7 +689,10 @@ So, what are we working with in this case?
 - `"movementVelocity"` - How much velocity should be added to the particle per tick. Used to make particles float up / fall down etc.
 - `"terminalVelocity"` - Maximum velocity on all defined axis. Particle cannot go faster than the given values, no matter the circumstances. If 0, it's ignored. 
 
-Now all of this is giga fancy, but what odes it actually do.
+**DISCLAIMER:** Luckily, you don't have to actually use / paste in everything you see above in order to have the particle be functional.
+Going with just what you need / barebones functions will still have the particle work normally!
+
+Now all of this is giga fancy, but what does this piece of code actually do?
 It basically spawns five smoke particles with a random velocity on all axis with random textures and colours as soon as the player is no longer interacting with the crate. You can do a lot with particles, more info can be found on the [Particles](https://github.com/DonBruce64/MinecraftTransportSimulator/wiki/Pack-Making-JSON-Particles) wiki page.
 
 But you don't learn much from copy pasting now, do you!
