@@ -49,29 +49,7 @@ The subcategories are:
 
 For more advanced info on file structure, head to [Pack Making General File Structure](https://github.com/DonBruce64/MinecraftTransportSimulator/wiki/Pack-Making-General-File-Structure)
 
-## STEP 2 - Setting up Devmode
-Before we get to code, we must set up the proper environment.
-
-Head to `mtsconfig.json` in your Minecraft config folder and look for an entry called `"devMode"`.
-Delete `"false"` and write `"true"` and save the document.
-
-Start Minecraft, place a vehicle, sit in it, right click with a wrench. A new GUI will pop up.
-You will press `"Export Pack"`. 
-
-In your Minecraft folder, a new folder called `"mts_dev"` will appear. If not, create a folder, name it `"mts_dev"` and hit `"Export Pack"` again.
-
-You will now find all the .json files (the code) of OCP in a folder titled `mtsofficialpack`.
-The file structure is the same like in the exported .jar.
-
-Any coding should be done with the .json from the `mts_dev` folder because that allows us to immediately import any changes to the code _without closing or restarting minecraft_. 
-This saves us a ton of time and pain!
-We want to work with just OCP now, so leave the folder name unchanged and keep it in mts_dev!
-
-Head back to Minecraft, go to settings>controls and look for "mts dev hotkey". Assign a key of your choice, this will be used later to import code with the press of a button.
-
-IMPORTANT! Devmode allows us to import changed codes without any issues, but we can't import assets like new or changed textures / models the same way. Thats why for changes that require new assets to take place, you need to recompile your extracted assets. More on that later.
-
-## STEP 3 - First Tweaks
+## STEP 2 - First Tweaks
 It is advised to, before jumping straight to making your own pack, practice a little within OCP in order to get used to how one generally develops content for MTS.
 
 ### Changing a Texture
@@ -145,7 +123,7 @@ Chance .zip to .jar, hit enter and confirm new suffix. Change your .jars name ba
 
 Run Minecraft again and if everything went right, you should now have successfully changed the crates appearance and added your own custom paint job to the game!
 
-## STEP 4 - Item Icons
+## STEP 3 - Item Icons
 As you may have noticed, while your new fancy Mustang paintjob made it into the game perfectly fine, its item texture is a weird purple-black checker box!
 
 This is because we didn't make an item icon yet. The game is trying to find an icon with the same name as your new texture, but is unsuccessful, therefore it returns the purple-black checker box, aka. the missing-texture icon.
@@ -191,7 +169,52 @@ Rename your item icon to have the vehicle name, just like you previously named y
 If you went with the given example, you'd have to name it `fordmustang69_ugly.png`.
 Add it to the other vehicle item icons. 
 
+IMPORTANT! 
+In 1.20, an additional step is needed due to technical reasons!
+
+You will encounter two item icon folders! 
+ -> "item" - Item icons for 1.20+. There's no order, any icon goes in here, no matter if vehicle, part etc.
+ -> "items" - Item icons for 1.12 - 1.19. It has its subfolders for the respective categories.
+
+Add your `fordmustang69_ugly.png` to both "item" and "items", this will ensure your item icon will be visible on any version.
+
+Track back to your assets folder, in 1.20 builds of OCP you'll find an "mts" folder. Explore its insides. It should look like this:
+`assets/mts/models/item`
+You will get jumpscared by a plethora of new .jsons, but worry not, they are easy to handle.
+Each .json is a model file. In it, it references the default flat item icon within the Immersive Vehicles core mod.
+
+All you need to do is duplicate any file you find there, for example we pick `mtsofficialpack.fordmustang69_red.json`. 
+1. First, change the file name to the name of your item icon. In our case, the new file should be named `mtsofficialpack.fordmustang69_ugly.json`
+2. Open the file. You will find a string of code that looks like this:
+`{"parent":"mts:item/basic","textures":{"layer0": "mtsofficialpack:item/fordmustang69_red"}}`
+This string tells IV what texture it should apply to the basic item model. It currently pulls the red mustang icon from the "item" folder we previously explored.
+Just change the name of the icon to what you desire, save the file and you're good to go!
+If everything went well, it should look like this now:
+`{"parent":"mts:item/basic","textures":{"layer0": "mtsofficialpack:item/fordmustang69_ugly"}}`
+
+
 Save the changes to the jar (Windows) / recompile the assets (Apple), reboot Minecraft and if everything went well, you will now have a proper item icon for your new vehicle texture!
+
+## STEP 4 - Setting up Devmode
+Before we get to code, we must set up the proper environment.
+
+Head to `mtsconfig.json` in your Minecraft config folder and look for an entry called `"devMode"`.
+Delete `"false"` and write `"true"` and save the document.
+
+Start Minecraft, place a vehicle, sit in it, right click with a wrench. A new GUI will pop up.
+You will press `"Export Pack"`. 
+
+In your Minecraft folder, a new folder called `"mts_dev"` will appear. If not, create a folder, name it `"mts_dev"` and hit `"Export Pack"` again.
+
+You will now find all the .json files (the code) of OCP in a folder titled `mtsofficialpack`.
+The file structure is the same like in the exported .jar.
+
+Any coding should be done with the .json from the `mts_dev` folder because that allows us to immediately import any changes to the code _without closing or restarting minecraft_. 
+This saves us a ton of time and pain!
+
+Head back to Minecraft, go to settings>controls and look for "mts dev hotkey". Assign a key of your choice, this will be used later to import code with the press of a button.
+
+IMPORTANT! Devmode allows us to import changed codes without any issues, but we can't import assets like new or changed textures / models the same way. Thats why for changes that require new assets to take place, you need to recompile your extracted assets. More on that later.
 
 ## STEP 5 - Adding a new part
 Lets step it up by adding our own part!
