@@ -12,6 +12,7 @@ These variables work on anything you create.
 |`player_interacting`|At least one player is interacting with this entity via a GUI.||
 |`player_crafteditem`|A player has just crafted an item in the GUI for this entity.||
 |`player_cursor_hovered`|The player has their cursor over this entity.||
+|`collision_x_player_cursor_hovered`|The player has their cursor over this collision group. X represents the index number.||
 |`random_flip`|Randomly 0 or 1.|Updates every tick and is separate between servers and clients, so DO NOT use this for parts animations of any kind.  Use only for client-rendering or server-specific operations like initial spawning properties.|
 |`damage_totaled`|Entity is completely out of health|
 |`collision_X_totaled`|Collision group number X is out of health|
