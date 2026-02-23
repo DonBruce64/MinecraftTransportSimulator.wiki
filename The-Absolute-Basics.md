@@ -699,7 +699,17 @@ But you don't learn much from copy pasting now, do you!
 So I have a task for you: Mess around with the smoke particle by adding more color variants, make the smoke particle move upwards, make it become bigger and last longer while also increasing the quantity spawned. And you must make it move primarily to the left. Go at it!
 
 # Step 9 - Light Objects
+Pray to a god of your choice any you may be enlightened.
+If you're an atheist, stare at a fluorescent lightbulb. 
+If you're offended by this, im sorry.
 
+Back to the lightbulb. It looks like one. It feels like on. Now imagine how it feels to shove that lightbulb into your Blockbench as a reference image and modelling it. Then you add that model to the testchest you previously made.
+But mind you, light objects (or better said, the model objects you want to light up) must be separate from any non-emissive modelobject.
+
+First thing you should do when adding any emissive model object Is to prefix it with a simple `&`.
+What this will do is tell IV that this particular model object will be illuminated. Any object still works without that prefix but you'll save a little performance impact with this.
+
+Its late and I dont want to write anymore, look at OCP models or the light object sections in this wiki sorry
 
 # Step 10 - Text Objects
 
