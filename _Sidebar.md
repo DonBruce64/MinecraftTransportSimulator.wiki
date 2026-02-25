@@ -13,6 +13,7 @@
 * [[Pack Compiling for 1.16.5]]
 * [[JSON Templates]]
 * [[Hitbox Tool|Using the Python Hitbox Generator Tool]]
+* [[BB Blender XYZ Plugin]]
 
 
 ### Models:
