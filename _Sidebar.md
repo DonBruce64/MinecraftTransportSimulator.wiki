@@ -11,6 +11,8 @@
 * [[Pack Making General Conventions]]
 * [[Pack Making JSON Colors]]
 * [[Pack Compiling for 1.16.5]]
+* [[Porting Packs to 1.20.1]]
+* [[Porting Packs to 1.21.1]]
 * [[JSON Templates]]
 * [[Hitbox Tool|Using the Python Hitbox Generator Tool]]
 * [[BB Blender XYZ Plugin]]
