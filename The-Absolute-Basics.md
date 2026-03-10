@@ -738,13 +738,19 @@ Lets see what we are working with:
       }
 ```
 This is as basic as it can get.
-"pos" & "rot" - should be known by now.
-"scale" - is self explanatory. This is the scale of the text. 1.0 = 16px = 1 Meter
-"fieldName" - This is the name of the / above the writable field. Think of titles like "License number" or "Callsign".
-"defaultText" - As the name suggests, the default text that is in the field. Will be empty if left out.
-"renderPosition" - A bit complicated, but where the field is centred. In this case, 1 is left-aligned. For more details see [Text Objects](https://github.com/DonBruce64/MinecraftTransportSimulator/wiki/Pack-Making-JSON-Text)
-"maxLength" - Maximum amounts of characters.
-"color" - Color of the text in Hex code
+`"pos"` & `"rot"` - should be known by now.
+
+`"scale"` - is self explanatory. This is the scale of the text. 1.0 = 16px = 1 Meter
+
+`"fieldName"` - This is the name of the / above the writable field. Think of titles like "License number" or "Callsign".
+
+`"defaultText"` - As the name suggests, the default text that is in the field. Will be empty if left out.
+
+`"renderPosition"` - A bit complicated, but where the field is centred. In this case, 1 is left-aligned. For more details see [Text Objects](https://github.com/DonBruce64/MinecraftTransportSimulator/wiki/Pack-Making-JSON-Text)
+
+`"maxLength"` - Maximum amounts of characters.
+
+`"color"` - Color of the text in Hex code
 
 Grab coordinates from where on your chest the text object should be, for example on the front of the chests over part. Paste the code snippet into mtsdev and import. 
 You will have a huge text on the front of your chest now. If you dont, make sure rotation is correct. You can even rename it with a wrench in case it really does want to be a Chesttest instead!
@@ -772,8 +778,11 @@ What if we wanted to know exactly how many items are in the chest? Or how fast i
 This is a fancier text object.
 The interesting parts are the following:
 `"variableName": "velocity"` - This is where your variable goes. This can be anything from custom variables, to `interactable_count_items` to know the exact count of items in your chest.
+
 `"variableFactor": "1"` - The factor the variable is multiplied by.
+
 `"variableFormat": "(%f)"` - This is a complicated thing. It defines how data is displayed. Read [Text Objects](https://github.com/DonBruce64/MinecraftTransportSimulator/wiki/Pack-Making-JSON-Text) for more info.
+
 `"defaultText": "(%f)" - Same as before.
 
 This is not only useful for fancier displays of data such as x ammunition left, digital feedback of velocity, fuel or mass or custom variables such as the hoist rope length indicator on the OCP™ Bell206. but also a useful tool for debugging, both normal and custom variables.
