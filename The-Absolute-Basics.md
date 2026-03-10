@@ -43,6 +43,7 @@ The subcategories are:
 - `items` - This one is a bit more complicated. 
   - `jsondefs/items` governs the code for any edible or usable item that is solely an item, like the wrench, repair packs, food or crafting materials.
   - `textures/items` has another set of subcategories that ONLY governs the item ICON. This is where you put your 2D Images representing the respective vehicle, item, decor etc.
+  - `textures/item` is just like `textures/items`, but for 1.20+. This may seem questionable, but it is necessary. Unlike `textures/items`, there is no file structure in this one. All icons get dumped in here.
 - `parts` - Code, textures and models for any separate part such as wheels, engines, guns, crate, seat etc.
 - `poles` - code, textures and models for anything related to traffic lights, signs and poles itself. They follow their own logic, that's why they're not in `decor`
 - `vehicles` - code, textures and models for vehicles, the stars of the show and the thing that makes MTS MTS.
