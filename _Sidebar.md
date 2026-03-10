@@ -16,7 +16,6 @@
 * [[JSON Templates]]
 * [[Hitbox Tool|Using the Python Hitbox Generator Tool]]
 * [[BB Blender XYZ Plugin]]
-* [[Googoo gaga I want milk]]
 
 
 ### Models:
