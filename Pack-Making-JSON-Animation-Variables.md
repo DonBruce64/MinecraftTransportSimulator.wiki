@@ -42,8 +42,8 @@ These variables work on anything you create.
 |`rain_sin`|Sin function for rain_strength|Cycles between 0 and 1 in a sine wave. Value means frequency.|
 |`rain_cos`|Cos function for rain_strength|Cycles between 0 and 1 in a cosine wave. Value means frequency.|
 |`tick`|Number of ticks that have elapsed in the world|Useful for things that need to spin or move at a constant rate.|
-|`tick_sin`|sin(`tick`°)||
-|`tick_cos`|cos(`tick`°)||
+|`tick_sin`|sin(`tick`°)|Can be suffixed with `tick_sin_X` X = Frequency coefficient.|
+|`tick_cos`|cos(`tick`°)|Can be suffixed with `tick_cos_X` X = Frequency coefficient.|
 |`time`|Time of day|Same as /time set.|
 |`terrain_distance`|Distance to the ground directly below this entity|Slab height is considered.|
 |`posX`|The precise X coordinate on this entity||
@@ -222,8 +222,8 @@ These variables are used on parts.  The part to use them on must be specified as
 |Variable|Value|Note|
 |-|-|-|
 |`engine_rotation`|Current engine rotation, in degrees|A constantly-increasing number that matches the engine RPM designed for things that need to rotate with the engine speed, such as fans and output shafts.|
-|`engine_sin`|sin(`engine_rotation`°)|Useful for reciprocating parts that move back and forth. Can be suffexed with `_#` to shift the _input_ to the trig function.|
-|`engine_cos`|cos(`engine_rotation`°)|Useful for reciprocating parts that move back and forth. Can be suffexed with `_#` to shift the _input_ to the trig function.|
+|`engine_sin`|sin(`engine_rotation`°)|Useful for reciprocating parts that move back and forth such as pistons. It can be suffixed: `engine_cos_X_Y` X = Offset of the sine in degrees. Y = Frequency coefficient. |
+|`engine_cos`|cos(`engine_rotation`°)|Useful for reciprocating parts that move back and forth such as pistons. It can be suffixed: `engine_cos_X_Y` X = Offset of the sine in degrees. Y = Frequency coefficient. |
 |`engine_driveshaft_rotation`|engine_rotation x gearing x axleRatio|Useful for driveshafts and things that don't turn at the raw engine RPM.
 |`engine_driveshaft_sin`|sin(`engine_driveshaft_rotation`°)|Useful for reciprocating parts that move back and forth. Can be suffexed with `_#` to shift the _input_ to the trig function.|
 |`engine_driveshaft_cos`|cos(`engine_driveshaft_rotation`°)|Useful for reciprocating parts that move back and forth. Can be suffexed with `_#` to shift the _input_ to the trig function.|
