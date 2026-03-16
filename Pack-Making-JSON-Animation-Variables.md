@@ -225,8 +225,8 @@ These variables are used on parts.  The part to use them on must be specified as
 |`engine_sin`|sin(`engine_rotation`°)|Useful for reciprocating parts that move back and forth such as pistons. It can be suffixed: `engine_cos_X_Y` X = Offset of the sine in degrees. Y = Frequency coefficient. |
 |`engine_cos`|cos(`engine_rotation`°)|Useful for reciprocating parts that move back and forth such as pistons. It can be suffixed: `engine_cos_X_Y` X = Offset of the sine in degrees. Y = Frequency coefficient. |
 |`engine_driveshaft_rotation`|engine_rotation x gearing x axleRatio|Useful for driveshafts and things that don't turn at the raw engine RPM.
-|`engine_driveshaft_sin`|sin(`engine_driveshaft_rotation`°)|Useful for reciprocating parts that move back and forth. Can be suffexed with `_#` to shift the _input_ to the trig function.|
-|`engine_driveshaft_cos`|cos(`engine_driveshaft_rotation`°)|Useful for reciprocating parts that move back and forth. Can be suffexed with `_#` to shift the _input_ to the trig function.|
+|`engine_driveshaft_sin`|sin(`engine_driveshaft_rotation`°)|Useful for reciprocating parts that move back and forth. It can be suffixed: `engine_driveshaft_sin_X_Y` X = Offset of the sine in degrees. Y = Frequency coefficient.|
+|`engine_driveshaft_cos`|cos(`engine_driveshaft_rotation`°)|Useful for reciprocating parts that move back and forth. It can be suffixed: `engine_driveshaft_cos_X_Y` X = Offset of the sine in degrees. Y = Frequency coefficient.|
 |`engine_rpm`|Current RPM of the engine||
 |`maxRPM`|The max RPM of the engine||
 |`idleRPM`|The RPM at which this engine idles at||
