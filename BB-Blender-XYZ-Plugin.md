@@ -7,7 +7,7 @@ see no further than to use Mr.Mulles Blender XYZ Plugin!
 Make sure you have the Blockbench modelling software on your Computer.
 Then install the plugin on your computer:
 
-[blender_coordinates.js](https://github.com/user-attachments/files/25555943/blender_coordinates.js)
+[blender_coordinates.js](https://github.com/user-attachments/files/26170302/blender_coordinates.js)
 
 
 ## Step 2:
