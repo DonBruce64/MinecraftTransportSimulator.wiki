@@ -23,6 +23,16 @@ Select "Load Plugin from file" and select "blender_coordinates.js".
 Once you installed it, you can switch between blender & pixel XYZ units by going to the "View" dropdown and ticking "Blender XYZ"
 <img width="906" height="692" alt="image" src="https://github.com/user-attachments/assets/b5756894-0e4a-402b-8d2f-354a7a51d811" />
 
+## Additional functions:
+
+### Copy Coordinates:
+Copy coordinates button next to Pos for easier joshing and coordinate grabbing:
+<img width="906" height="301" alt="among us gay sex" src="https://github.com/user-attachments/assets/585e6e9f-f07d-41b9-a5fb-1c72defaca4d" />
+
+### UV face grouping:
+With the press of the grouping button, group all UV sections of selected faces and place them at the center of the current UV screen, pixel aligned, padding enabled.
+<img width="906" height="433" alt="ass" src="https://github.com/user-attachments/assets/0117a802-911d-4a01-a3fc-0f0efda4af9e" />
+
 
 ***
 Credits to Mr.Mulle for suffering enough they decided to make this thing.
