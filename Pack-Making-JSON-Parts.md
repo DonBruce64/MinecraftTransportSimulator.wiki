@@ -151,10 +151,10 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 * defaultPitch – Used when resetPosition is true. Defaults to 0 if not set.
 * canLockTargets\* - Whether this gun can lock on to targets, regardless of if the loaded bullet is guided."True" required for semi-active bullets.
 * lockOnType – How this gun obtains a lock.
-> * default -Same as before, like a laser designator, locks the entity you are looking at. 
+> * default -Locks the entity you are looking at. Set to 750 meters and 2 degrees if not defined. Can use lockRange & lockMaxAngle to act more like a mouse-aimed boresight.
 > * boresight -Gets the closest target within a cone around the gun's barrel vector. Requires lockRange & lockMaxAngle to be used.
 > * radar -Currently unimplemented.
-> * manual -Beam riding logic. Goes to wherever you are currently looking.
+> * manual -Beam riding logic. Goes to wherever you are currently looking. Think laser-guided weapons.
 * targetType – What type of target the gun will lock on to.
 > * all -Default, will lock any type of target.
 > * aircraft -will only lock aircraft.
