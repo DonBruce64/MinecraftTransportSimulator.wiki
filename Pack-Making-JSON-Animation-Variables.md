@@ -102,6 +102,7 @@ These variables are available only on vehicles.
 |`locked`|Vehicle locked||
 |`beacon_connected`|This vehicle is connected to a valid beacon||
 |`missile_incoming`|Any missile tracking your vehicle|Useful for making a missile warning system|
+|`missile_lockedonto`|Any gun that is locked onto your vehicle|Useful for making a missile warning system|
 |`p_brake`|Parking brake applied|
 |`reverser`|Reverse thrust activated|
 |`reverser_present`|Either a propeller can be reversed, the vehicle has a jet engine, or it is a blimp.|
