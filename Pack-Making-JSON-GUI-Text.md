@@ -4,6 +4,7 @@ See example below:
 https://github.com/user-attachments/assets/6ff4dbba-0844-46eb-b350-563295891965
 <details>
   <summary>Code Example</summary>
+
 ```json
 "guiTextObjects": [
   		{
@@ -48,6 +49,6 @@ https://github.com/user-attachments/assets/6ff4dbba-0844-46eb-b350-563295891965
       }
     ]
   }
-	]
+]
 ```
 </details>
