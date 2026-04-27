@@ -54,6 +54,7 @@
   * [[Rendering|Pack Making JSON Rendering]]
     * [[Light Objects|Pack Making JSON Lights]]
     * [[Text Objects|Pack Making JSON Text]]
+    * [[GUI Text Objects|Pack Making JSON GUI Text]]
     * [[Animated Objects|Pack Making JSON Animated Objects]]
     * [[Sounds|Pack Making JSON Sounds]]
     * [[Particles|Pack Making JSON Particles]]
