@@ -38,7 +38,6 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * hasStrobeLights – Set this to true if the vehicle has these lights.  This will make the respective switch apper in the panel.
 * hasTaxiLights – Set this to true if the vehicle has these lights.  This will make the respective switch apper in the panel.
 * hasLandingLights – Set this to true if the vehicle has these lights.  This will make the respective switch apper in the panel.
-> * hasAirConditioning - Set this to true if the vehicle should protect all boarded players from temperature related effects added by mods such as Tough As Nails & Cold Sweat. (WIP, IN DEV, NOT YET ADDED)
 * halfHUDOnly - If this is true, the HUD will be always rendered as a half HUD.  Useful if you have a smaller HUD with nothing below the half-height.
 * fullHUDOnly - If this is true, the HUD will be always rendered as a full HUD.  Useful if you have specific large instruments.
 * overrideAutoStart - If this is true, and auto engine start is true, this vehicle will behave as if auto engine start is false.
@@ -73,6 +72,8 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * crashSpeedMax - The speed at which 100% damage will be applied.  Leave at 0 to disable crash damage.
 * crashSpeedDestroyed - The speed at which the vehicle will blow up and be destroyed.  Needs to be higher than crashSpeedMax.
 * radioPosition - The position where the radio will play music. Required for most things to get the radio to be in the front of the vehicle.
+* cameraOffset - The position of the third person perspective camera relative to the vehicle center. Format is `"cameraOffset": [0.0, 0.0, 0.0]`.
+* defaultZoom - The vehicles default zoom level for the third person perspective. Zoom can still be changed, it's just the value the vehicle starts with. Closest zoom is 0, levels go up incrementally 1,2,3...X
 * gearSequenceDuration – This parameter is optional.  If included, and set to anything besides 0, the vehicle will be considered to have landing gear, with the transition between up and down having the passed-in duration.
 * litVariable - When this variable is 1, the vehicle will be considered to be 'lit'.  This makes text and instruments light up, provided there's enough battery power to do so.
 * hudTexture – If this is present, MTS will render this texture for the HUD rather than the default texture.  Make sure to include a _lit variant otherwise things will look weird!
