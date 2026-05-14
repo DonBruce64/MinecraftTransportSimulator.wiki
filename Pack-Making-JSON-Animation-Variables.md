@@ -20,6 +20,7 @@ These variables work on anything you create.
 |`repaired`|Entity was repaired by a repair item.|Only set on the vehicle or part that received the repair.  Not set on any sub-parts.|
 |`config_simplethrottle`|simpleThrottle is on|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
 |`config_innerwindows`|innerWindows is on|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
+|`config_arcade`|arcade mode is on|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
 |`radar_detected`|A radar is tracking this vehicle.|
 |`radar_X_detected`|Radar X is tracking this vehicle.|This is for only the Xth radar tracking.  If X=2, and you have 1 radar tracking, it will be 0.  If you have 2+ radars tracking, it will be 1.|
 |`blockname_NAME`|The specific block name is at this position.|
