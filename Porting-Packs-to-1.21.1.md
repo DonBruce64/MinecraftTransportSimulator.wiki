@@ -7,6 +7,9 @@ Download neoforge.mods.toml and put it right next to the normal mods.toml file.
 [neoforge.mods.toml.zip](https://github.com/user-attachments/files/25589665/neoforge.mods.toml.zip)
 Note: This will NOT impair older versions so you can load the pack perfectly fine in versions below 1.21. 
 
+Just remember to **ENTER THE CORRECT VALUES** such as version number, pack id etc. just like in `mods.toml`! The provided file is the default OCP toml!
+
+
 <img width="241" height="211" alt="image" src="https://github.com/user-attachments/assets/fca82b0a-4acb-4008-a22d-7c85f85ceb2b" />
 
 ## 2. Step Two
