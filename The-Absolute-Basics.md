@@ -65,6 +65,11 @@ Save the texture and replace the original with it. Thats it!
 ### Adding a custom vehicle texture
 
 In order to add a NEW vehicle texture, we're going to have to mess with both code AND textures! To make it easier, you could import a vehicle model, `fordmustang69.obj` and one of its textures, `fordmustang69_red` into Blockbench for example.
+
+First, open a "generic model" in Blockbench, then drag and drop `fordmustang69_red` into the workspace.
+Second, at the top left where it says UV, change the 16x16 to the textures resolution, 512x512 in this case.
+Then fo to File>Import>Import OBJ Model and import `fordmustang69.obj`
+
 Select all model objects, right click, texture > fordmustang69_red.png.
 
 You may now mess around by painting on the model or squiggling around in the texture sheet itself. 
