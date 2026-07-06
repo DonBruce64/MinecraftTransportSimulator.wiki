@@ -13,6 +13,7 @@ Text objects are used to render text on models.  This can be used for license pl
 * inheritedColorIndex – If set, then this text will get its color from the definition section's secondColor parameter, if one exists for the specified index.
 * attachedTo – If set, this text will be assumed to be part of the specified Animated Model Object, and will offset itself to always be in the same position relative to the object.  Useful for text on doors, trunks, or anything else that moves.
 * lightsUp – If true, then this text will light up when the model is lit up.
+* flatLighting - If true, this text will ignore directional surface shading while still respecting world light levels.  Useful for flat text on signs and labels. Think white text being grey because Minecraft's rendering is funny.
 * renderPosition – The mode for this text to render.  Position 0 is centered text, with the text anchored at the top-center, position 1 is left-aligned, where pos is the top-left point of the text.  Mode 2 is right-aligned, where pos is the top-right point.
 * autoScale – If true, this text will be auto-scaled to fit inside the wrapWidth rather than actually wrapping to another line.  Has no effect unless you specify a wrapWidth!
 * wrapWidth – If this is set, the rendered text will automatically wrap once it hits this many pixels in width.  Note that scaled text will still wrap based on the non-scaled pixel width, so adjust your wrapWidth accordingly if you're scaling text.
