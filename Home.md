@@ -45,6 +45,6 @@ If you're a new pack creator, get to know the [[Absolute Basics|The Absolute Bas
 * [[Skins|Pack Making JSON Skins]]
 
 # Static Content
-* [[Decors|Pack Making JSON Decors]]
+* [[Decors|Pack Making JSON Decors & Blocks]]
 * [[Poles/Signs|Pack Making JSON Poles]]
 * [[Custom Items|Pack Making JSON Custom Items]]
