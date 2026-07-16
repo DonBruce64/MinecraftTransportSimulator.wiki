@@ -3,6 +3,8 @@ Sometimes, you just want to have something shiny to place in the world that can'
 # Inherited JSON
 Decors inherit the following core JSON sections:
 * [[all animatable sections|Pack Making JSON Animatables]]
+Blocks inherit the following core JSON sections:
+* [[json item/block models|Pack Making General Item Textures and JSONs|]]
 
 
 # Decor
@@ -37,7 +39,8 @@ Properties that are marked with * can be modified using variableModifiers, for m
 # Block
 
 Blocks inherit a few properties from Decors, but are otherwise quite barebones. Useful for solid metal cubes of Tungsten or Terillium-carbonic Alloy, or having more variants of Chiseled Stone. 
+As Blocks are visually defined by JSON models, they're technically closer to Fences or Stairs than they are to solid blocks; they will use blockstates for directional facing and similar jazz, however they are otherwise unable to be animated through the same Immersive Vehicles Animations that Decor OBJ models can use.
 
-* width – How wide and deep a decor is.  1 is a full block width.  Numbers over 1 will result in unpredictable operations, so don't use them. Blocks are non-directional and will not rotate, so width and depth are consolidated.
+* width – How wide and deep a decor is.  1 is a full block width.  Numbers over 1 will result in unpredictable operations, so don't use them. Block hitboxes are non-directional and will not rotate, so width and depth are consolidated.
 * height – How high a decor is.  1 is a full block height.  Numbers over 1 will result in unpredictable operations, so don't use them.
 * lightLevel – How much light this decor gives off.  A value from 0-1, with 1 being full possible light.
