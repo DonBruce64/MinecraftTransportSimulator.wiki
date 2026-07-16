@@ -10,9 +10,25 @@ For example, this is the most basic item JSON format you can have (and is the on
 `{
     "parent": "mts:item/basic",
     "textures": {
-        "layer0": "<yourpackid>:items/XXXXX/YYYYY"
+        "layer0": "<yourpackid>:items/XXXXX/YYYYY",
+        "layer0": "<yourpackid>:items/XXXXX/ZZZZZ"
     }
 }`
 
-Replace XXXXX with the folder the main JSON is in.  (i.e. If this is a part, replace `XXXXX` with the word `parts`).  Then replace `YYYYY` with the name of the part/vehicle/instrument/whatever.  This is the combined name, which includes the main name in the [[general|Pack Making JSON General]] section combined with the subName of the [[definition|Pack Making JSON Definitions]], if applicable.
+Replace XXXXX with the folder the main JSON is in.  (i.e. If this is a part, replace `XXXXX` with the word `parts`).  Then replace `YYYYY` with the name of the part/vehicle/instrument/et cetera, and replace `ZZZZZ` with the name of your overlay texture.  The former should the combined name, which includes the main name in the [[general|Pack Making JSON General]] section combined with the subName of the [[definition|Pack Making JSON Definitions]], if applicable.
 Once you do that, throw it into the correct folder and call it a day.  Rinse and repeat for all items in the pack.
+
+As for more complex visuals such as 3D items or block models, they will go in the same folders as 2D layered items, as seen in the following guide. This page **will not** guide you through model creation as there are days worth of video tutorials online for that; instead this page will demonstrate how to implement your (hopefully finished) JSON models into your pack.
+
+## Version Guide
+For Item Models...
+|MC version|Directory structure|Notes|
+|-|-|-|
+|1.12/1.16|`pack.jar/assets/yourpackid/models/item/XXXXX/YYYYY`||
+|1.20/1.21+|`pack.jar/assets/mts/models/item/XXXXX/YYYYY`|You can combine this structure layout with the above for maximum compatibility.|
+
+For Block Models...
+|MC version|Directory structure|Notes|
+|-|-|-|
+|1.12/1.16|`pack.jar/assets/yourpackid/models/block/XXXXX/YYYYY`||
+|1.20/1.21+|`pack.jar/assets/mts/models/block/XXXXX/YYYYY`|You can combine this structure layout with the above for maximum compatibility.|
