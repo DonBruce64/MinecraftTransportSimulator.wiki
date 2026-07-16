@@ -35,7 +35,7 @@
 * **[[Pack Making JSON Bullets]]**
 * **[[Pack Making JSON Panels]]**
 * **[[Pack Making JSON Instruments]]**
-* **[[Pack Making JSON Decors]]**
+* **[[Pack Making JSON Decors & Blocks]]**
 * **[[Pack Making JSON Roads]]**
 * **[[Pack Making JSON Poles/Signs|Pack Making JSON Poles]]**
 * **[[Pack Making JSON Custom Items]]**
