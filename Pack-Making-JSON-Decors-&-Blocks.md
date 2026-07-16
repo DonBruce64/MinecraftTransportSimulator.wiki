@@ -1,8 +1,9 @@
-Sometimes, you just want to have something shiny to place in the world that can't be driven away by a pesky thief.  In this case, decor is the go-to choice.  Decors are essentially block-based OBJ models that can be placed down.  These come with full animation support, and can even have some additional functions built-in to justify the cost of crafting them.  See the parameters below for details:
+Sometimes, you just want to have something shiny to place in the world that can't be driven away by a pesky thief.  In this case, decor is the go-to choice.  Decors are essentially block-based OBJ models that can be placed down, while Blocks use JSON models appropriate to your Minecraft Version of Choice. Decors come with full animation support, and can even have some additional functions built-in to justify the cost of crafting them - Blocks are as barebones and plain as any Dirt, Cobblestone, or Bedrock Block.  See the parameters below for details:
 
 # Inherited JSON
 Decors inherit the following core JSON sections:
 * [[all animatable sections|Pack Making JSON Animatables]]
+
 
 # Decor
 The `decor` section has the following parameters:
@@ -32,3 +33,11 @@ Properties that are marked with * can be modified using variableModifiers, for m
 * inventoryTexture – The texture for the GUI if the decor has an inventory.  Only used if this decor a chest-type.  If not set, the default is used.
 * fuelCapcacity – The fuel capacity of the decor. Units are in milli-buckets. Only use if this decor is a fuel pump/fluid loader. If not set, a value of 15000 is used.
 * pumpRate – The quantity of fuel or energy to pump per tick. Units are in milli-buckets/electric. Only use if this decor is a fuel pump/fluid loader/charger. If not set, a value of 10 is used.
+
+# Block
+
+Blocks inherit a few properties from Decors, but are otherwise quite barebones. Useful for solid metal cubes of Tungsten or Terillium-carbonic Alloy, or having more variants of Chiseled Stone. 
+
+* width – How wide and deep a decor is.  1 is a full block width.  Numbers over 1 will result in unpredictable operations, so don't use them. Blocks are non-directional and will not rotate, so width and depth are consolidated.
+* height – How high a decor is.  1 is a full block height.  Numbers over 1 will result in unpredictable operations, so don't use them.
+* lightLevel – How much light this decor gives off.  A value from 0-1, with 1 being full possible light.
