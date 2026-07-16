@@ -3,6 +3,7 @@ Sometimes, you just want to have something shiny to place in the world that can'
 # Inherited JSON
 Decors inherit the following core JSON sections:
 * [[all animatable sections|Pack Making JSON Animatables]]
+
 Blocks inherit the following core JSON sections:
 * [[json item/block models|Pack Making General Item Textures and JSONs|]]
 
