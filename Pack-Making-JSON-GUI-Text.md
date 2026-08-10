@@ -93,3 +93,15 @@ https://github.com/user-attachments/assets/6ff4dbba-0844-46eb-b350-563295891965
 `fadeInTime` – The time, in ticks, that this text takes to fade in after its animations return true. If not defined, this defaults to `7` ticks.
 
 `fadeOutTime` – The time, in ticks, that this text takes to fade out after its animations stop returning true. If not defined, this defaults to `7` ticks.
+
+## GUI Text Objects displaying images
+GUI Text Objects can also display images, textures or any form of imaginary.
+Additional parameters:
+
+`textureNames`: List of texture paths to render instead of text. One texture remains static, multiple textures cycle every 20 ticks by default.
+
+`textureDelays`: Optional list of display durations for entries in `textureNames`, similar to how particles work. Value in ticks. Faulty / missing entries default to 20 ticks.
+
+
+Existing `pos`, `rot`, `scale`, `animations`, `fadeInTime`, and `fadeOutTime` also apply to textures. 
+`defaultText` and `color` are not required when `textureNames` is present.
