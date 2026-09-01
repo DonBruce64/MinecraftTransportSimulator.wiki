@@ -11,13 +11,16 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 > * `entity` - Particle spawns relative to the entity that spawned it.
 > * `streak` - Particle spawns relative to the particle before it, creating a continuous streak of particles.
 > * `attached` - Particle spawns attached to the entity that spawned it, and moves with that entity.
+> * `attached` - Particle spawns attached to the entity that spawned it, and moves with that entity, but the texture will be rotated for the Z axis.
 > * `world` - Particle spawns relative to the world and ignores entity orientation.
 > * `world_attached` - Particle spawns relative to the world and ignores entity orientation, but moves with the entity that spawned it.
 > * `facing` - Particle spawns relative to to the face orientation where the bullet that spawned it hit.  If this is an air burst that didn't hit anything, or isn't on a bullet, it will not be spawned.
+> * `trail` - Particle spawns as a segment between the previous and current spawn positions, with the horizontal texture axis aligned to the local Z-axis.
 * renderingOrientation - Defines, what the particle is supposed to face/rotate to:
 > * `fixed` - Particle does not rotate and orients as spawned. Can be rotated with "rot": [x,y,z].
 > * `player` - Particle rotates to always face the player.
 > * `yaxis` - Particle rotates to face the player, but only about the Y-axis.
+> * `yaxis` - Particle rotates to face the player, with particle rotation constrained to the Z-axis relative to the player camera..
 > * `motion` - Particle rotates to face its motion.  Think bullets.
 
 * activeAnimations - A listing of [[conditions|Pack Making JSON Conditions]] for determining if this particle should spawn.  Particles will only spawn when they first become active, unless spawnEveryTick is set.
