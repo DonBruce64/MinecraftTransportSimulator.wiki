@@ -20,7 +20,7 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 > * `fixed` - Particle does not rotate and orients as spawned. Can be rotated with "rot": [x,y,z].
 > * `player` - Particle rotates to always face the player.
 > * `yaxis` - Particle rotates to face the player, but only about the Y-axis.
-> * `yaxis` - Particle rotates to face the player, with particle rotation constrained to the Z-axis relative to the player camera..
+> * `zaxis` - Particle rotates to face the player, with particle rotation constrained to the Z-axis relative to the player camera.
 > * `motion` - Particle rotates to face its motion.  Think bullets.
 
 * activeAnimations - A listing of [[conditions|Pack Making JSON Conditions]] for determining if this particle should spawn.  Particles will only spawn when they first become active, unless spawnEveryTick is set.
