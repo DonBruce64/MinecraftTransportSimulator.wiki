@@ -80,5 +80,7 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * panelTexture – Same as hudTexture, but for the panel.
 * panelTextColor – The [[Color|Pack Making JSON Colors]] for the text in the panel that renders below components.  If this is not included MTS will default to white.
 * panelLitTextColor – Same as panelTextColor, but for the text when the vehicle's lights are on.
+* deployTime – How long, in ticks, this vehicle takes to deploy while holding right-click on the target block.  Values less than or equal to 0 make deployment instant.
+* packTime – How long, in ticks, this vehicle takes to pack while holding sneak and left-click with the required tool.  Values less than or equal to 0 make packing instant."
 * flapNotches - A listing of notches for flap deployment.  These will be used to determine the requested flap setting for vehicles that have them.  Only functional for vehicles where isAircraft is set to true.  Both 0 and the highest notch should be included.
 * hookupVariables - A listing of variables that will be checked from the towing vehicle rather than this one if this vehicle is a trailer and connected.  Used by trailers to get the states of their towing vehicles for light and door animations.
