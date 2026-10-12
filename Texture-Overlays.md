@@ -10,17 +10,17 @@ Texture Overlays work with vehicles, parts, ordinary models etc.
     "texture": "examplepack:textures/vehicles/warning_stripe.png",
     "centerPoint": [16, 32, 0],
     "isBright": true,
-    "blendedAnimations": true,
+    "blendedAnimations": false,
     "animations": [
       {
         "animationType": "translation",
-        "variable": "door",
-        "axis": [32, 0, 0]
+        "variable": "throttle",
+        "axis": [64, 0, 0]
       },
       {
         "animationType": "visibility",
-        "variable": "door",
-        "clampMin": 0,
+        "variable": "engine_on",
+        "clampMin": 1,
         "clampMax": 1
       }
     ]
