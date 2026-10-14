@@ -58,3 +58,22 @@ The `parts` section is simply a list of part slot objects, and what parts can go
 | `interactableVariables` | A listing of [[conditions\|Pack Making JSON Conditions]] for determining if this part can be interacted with (default is always interactable).  If this is set, then all conditions must be true for the part to be intractable.  Additionally, should the part not exist, it will not be able to be placed.  Useful for hoods covering engines, doors covering seats, switches activating sub-parts, and trunks covering luggage.  If this part is a seat, and the player enters the seat, then all of these variables will be set to false.  Similarly, if the player exits this seat, all the variables will be set to true.  Useful for auto opening/closing of doors. |
 | `lockingVariables` | A double-nested list of variables.  If this is set, then this part will be locked in place unless all variables in each of the sets is true (think of variables in a set being an OR condition, and each set being AND ed together). |
 | `constantValues` | Identical to the base json constantValues list, when defined here the part's internal constantValues list is appended with whatever is defined here. Useful if certain slots should activate specific internal features! A Quality UNU Addition! |
+
+| Parameter | Icon |
+|---|---|
+| `part_marker_bumper` | <img width="100" src="https://github.com/user-attachments/assets/0752a2e7-11df-4486-988d-a468b9a7572d" /> |
+| `part_marker_effector` | <img width="100" src="https://github.com/user-attachments/assets/f43701d8-f18b-49ae-b208-a5f74b854060" /> |
+| `part_marker_engine` | <img width="100" src="https://github.com/user-attachments/assets/6d140364-f051-419b-9be4-363872544793" /> |
+| `part_marker_flower` | <img width="100" src="https://github.com/user-attachments/assets/7abc8df7-4a1d-4a1f-8f01-803133c6cac2" /> |
+| `part_marker_gun_bomb` | <img width="100" src="https://github.com/user-attachments/assets/eb8c9fe4-801a-4eac-bbaa-74040998eb22" /> |
+| `part_marker_gun` | <img width="100" src="https://github.com/user-attachments/assets/d1dcfacb-232c-48f2-b63f-743d1a79ba8b" /> |
+| `part_marker_interactable` | <img width="100" src="https://github.com/user-attachments/assets/0df67e26-dec1-4e45-a8fd-36eda1fca20d" /> |
+| `part_marker_propeller` | <img width="100" src="https://github.com/user-attachments/assets/c27664c1-f7e2-4b5e-97bf-e54696ddc939" /> |
+| `part_marker_remove` | <img width="100" src="https://github.com/user-attachments/assets/7e087268-402e-4662-ad42-74c7bd94a39b" /> |
+| `part_marker_salesign` | <img width="100" src="https://github.com/user-attachments/assets/babf66d3-c89a-47c1-bf99-084f4d8246b5" /> |
+| `part_marker_seat` | <img width="100" src="https://github.com/user-attachments/assets/bc33bf4a-7681-4a59-8ab1-6aea8b85833f" /> |
+| `part_marker_star` | <img width="100" src="https://github.com/user-attachments/assets/c8b34b9c-c81d-4107-8b9d-a1202ee110fe" /> |
+| `part_marker_steeringwheel` | <img width="100" src="https://github.com/user-attachments/assets/c9835cbf-faeb-4b14-8fd5-43cf677c1346" /> |
+| `part_marker_unavailable` | <img width="100" src="https://github.com/user-attachments/assets/004e1383-83c9-4104-8c62-3803c6038bf9" /> |
+| `part_marker_wheel` | <img width="100" src="https://github.com/user-attachments/assets/d9376e2b-869c-42c1-9156-3a6bee018fcf" /> |
+| `part_marker` | <img width="100" src="https://github.com/user-attachments/assets/06d27c77-721b-40df-86e4-602c00ba3a06" /> |
