@@ -27,18 +27,49 @@ Bullets inherit the following core JSON sections:
 * diameter – The diameter of the bullet.  This determines what guns can fire it, as well as the damage it inflicts.
 * damage – How much damage this bullet does.  Is set to 1/5 the diameter if left out.  Note that 'water' type bullets don't damage things, no matter this value.
 * caseLength – The case length of the bullet.  This determines what guns can fire it, but does not affect damage.  Units are in mm.
-* blastStrength – Only affects explosive bullets.  The damage dealt and size of the blast radius are normally determined by the diameter of the bullet, but you can override that by setting this value. A value of 1 is about equivalent to a single block of TNT. Useful if you want a little more oomph in your explosions, or if you want to tone them down.
-* blastStrengthRadiusXZ – The maximum horizontal distance (in blocks) that blastStrength can be applied to blocks for destruction.
-* blastStrengthY – The maximum vertical distance (in blocks) that blastStrength can be applied to blocks. If 0, defaults to blastStrengthRadiusXZ.
-* maxStrengthRadius – The radius (in blocks) within which blastStrength is applied to blocks at full power regardless of distance.
-* blastDamage – The base damage dealt at the explosion source. If set, the custom explosion system is used instead of the vanilla Minecraft explosion. Damage falls off linearly from the center to the edge of the blast radius.
-* blastRadiusXZ – The maximum horizontal distance (in blocks) that explosion damage can be received. Used together with blastDamage.
-* blastRadiusY – The maximum vertical distance (in blocks) that explosion damage can be received. If 0, defaults to blastRadiusXZ for a spherical blast.
-* maxDamageRadius – The radius (in blocks) within which maximum damage is dealt regardless of distance. No falloff is applied inside this radius.
-* blastDamageVsVehicles – Damage dealt to all vehicles (both aircraft and ground). If 0, falls back to blastDamage.
-* blastDamageVsAircraft – Damage dealt specifically to aircraft. If 0, falls back to blastDamageVsVehicles, then blastDamage.
-* blastDamageVsGround – Damage dealt specifically to ground vehicles. If 0, falls back to blastDamageVsVehicles, then blastDamage.
-* blastDamageVsLiving – Damage dealt to mobs and players. If 0, falls back to blastDamage.
+### Camera Shake
+
+Gunshots and explosive bullets may define a `cameraShakeParams` object.
+
+<details>
+<summary>Example code snippet:</summary>
+
+```json
+"cameraShakeParams": {
+  "strength": 100.0,
+  "radius": 64.0,
+  "duration": 20,
+  "intensity": 1.0
+}
+```
+</details>
+
+| Variable | Description |
+| --- | --- |
+| `strength` | Shake amplitude before distance attenuation. Set to `0` to disable. |
+| `radius` | Maximum distance in blocks at which the shake is felt. |
+| `duration` | Total shake duration in ticks. |
+| `intensity` | Oscillation frequency multiplier, aka how "fast" the shakes are. Default =`1.0`. |
+
+
+### Blast Strength and Damage
+
+| Variable | Description |
+| --- | --- |
+| `blastStrength` | Explosion power; approximately `1.0` equals one block of TNT. |
+| `blastStrengthRadiusXZ` | Maximum horizontal block-destruction radius. |
+| `blastStrengthY` | Maximum vertical block-destruction radius; `0` uses `blastStrengthRadiusXZ`. |
+| `maxStrengthRadius` | Radius receiving full blast strength without distance falloff. |
+| `blastDamage` | Damage at the explosion’s center, decreasing toward the edge. |
+| `blastRadiusXZ` | Maximum horizontal damage radius. |
+| `blastRadiusY` | Maximum vertical damage radius; `0` uses `blastRadiusXZ`. |
+| `maxDamageRadius` | Radius receiving full damage without distance falloff. |
+| `blastDamageVsVehicles` | Damage applied to all vehicles; `0` uses `blastDamage`. |
+| `blastDamageVsAircraft` | Aircraft damage; `0` falls back to vehicle or general damage. |
+| `blastDamageVsGround` | Ground-vehicle damage; `0` falls back to vehicle or general damage. |
+| `blastDamageVsLiving` | Damage applied to players and mobs; `0` uses `blastDamage`. |
+
+
 * effectDuration – How long, in ticks, after detonation the area inside the blast radius will continue to apply potion effects to entities entering it. Works like lingering potions. If 0, effects are only applied once at the moment of explosion.
 * knockback - If set, this bullet, when it hits an entity, will push it back this far.
 * armorPenetration – How much armor this bullet can penetrate.  This allows the bullet to pass through any [[collision boxes|Pack Making JSON CollisionGroups]] with armorThickness set less than this value.  Note that as the bullet slows down, this value will decrease, so a bullet with 100 penetration may not pass through a collision box with 90 armor if it slows down enough prior to contact.
