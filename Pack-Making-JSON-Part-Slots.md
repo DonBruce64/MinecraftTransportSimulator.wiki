@@ -77,3 +77,5 @@ The `parts` section is simply a list of part slot objects, and what parts can go
 | `part_marker_unavailable` | <img width="100" src="https://github.com/user-attachments/assets/004e1383-83c9-4104-8c62-3803c6038bf9" /> |
 | `part_marker_wheel` | <img width="100" src="https://github.com/user-attachments/assets/d9376e2b-869c-42c1-9156-3a6bee018fcf" /> |
 | `part_marker` | <img width="100" src="https://github.com/user-attachments/assets/06d27c77-721b-40df-86e4-602c00ba3a06" /> |
+| `part_marker_flower` | <img width="100" src="https://github.com/user-attachments/assets/cc9c942b-fe5d-4d87-bf20-7574f50c89bd" /> |
+| `part_marker_barrel` | <img width="100" src="https://github.com/user-attachments/assets/165da9f9-e8b0-4fd4-8306-6e4cd21f91e4" /> |
