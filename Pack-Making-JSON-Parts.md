@@ -135,6 +135,30 @@ Note that if a gun is placed as a part on a seat or an additionalPart on a vehic
 > Note for anyone going for realism: while it may seem counterintuitive, real chain-guns do not need any wind up time at all.
 * muzzleVelocity\* – How fast, in m/s, the bullet will exit the barrel of this gun.  Should be 0 in cases where bombers are concerned, as setting the value to 0 will make the bullet use the velocity of the vehicle that fired it rather than the muzzle.  Critical for proper bomber functionality. Multiply by 10 for 1:1 speeds (800 = 80 blk/s).
 * knockback\* – How much this gun knocks players backwards every time this gun is fired. This does not work like recoil and instead physically pushes the player back.
+### Camera Shake
+
+Gunshots and explosive bullets may define a `cameraShakeParams` object.
+
+<details>
+<summary>Example code snippet:</summary>
+
+```json
+"cameraShakeParams": {
+  "strength": 100.0,
+  "radius": 64.0,
+  "duration": 20,
+  "intensity": 1.0
+}
+```
+</details>
+
+| Variable | Description |
+| --- | --- |
+| `strength` | Shake amplitude before distance attenuation. Set to `0` to disable. |
+| `radius` | Maximum distance in blocks at which the shake is felt. |
+| `duration` | Total shake duration in ticks. |
+| `intensity` | Oscillation frequency multiplier, aka how "fast" the shakes are. Default =`1.0`. |
+
 * pitchRecoil\* - How much pitch recoil this gun provides to the shooter.  This will apply this value every shot.  Only for hand-held mode.
 * pitchRecovery\* - How much pitch recoil should be recovered, over pitchRecoveryTime period.  Only for hand-held mode.
 * pitchRecoveryTime\* - How long to recover the pitch in pitchRecovery.  Only for hand-held mode.
