@@ -23,4 +23,33 @@ One of the main things MTS does differently than any other mod is how it renders
 * flareHeight – The height of the flare to render.
 * flareWidth – The width of the flare to render.
 * beamDiameter – The diameter of the beam to render.
-* beamLength – The length of the beam to render.
+* beamLength – The length of the alpha blending beam to render. 
+* hideWhenDynLightActive - Used for hiding specific blendableComps when dynamic lights  (or shaders) are active. (think fallback classic beams)
+
+### Dynamic Lights:
+| Parameter | Function |
+|---|---|
+| `isDynamicLight` | when true, makes this component a dynamic light which lights up the world and casts shadows. |
+| `lightPreset` | A couple of light shape presets: `headlight_low`, `headlight_high`, `brake_light`, `reverse_light` |
+| `color` | Color of this instance of light, overriding the lights color.|
+| `beamIntensity` | Dynamic Light / Beam brightness. |
+| `beamSoftness` | Cone edge softness, from 0 (hard) to 1 (soft) |
+| `lightReach` | How far the light reaches, in blocks. |
+| `lightAngle` | Full cone angle in degrees. 0 makes |
+| `bloomIntensity` | Intensity / size of the generated bloom of a dynamic light object. 0 hides bloom.|
+| `lightBeamLength` | (0–1): length of visible cone till lightReach. 1.0 would mean the cone is visible to the very end.|
+
+
+### Dynamic Lights on particles:
+A particle can be made light source by adding `"light": {...}` to its code.
+Example:
+```json
+"light": { 
+        	"isDynamicLight": true, 
+        	"color": "FF8C00", 
+        	"beamIntensity": 1.5, 
+        	"lightReach": 10 
+        	},
+```
+This would make a particle a point light with 10 block radius of light and a brightness of 1.5.
+Brightness scales with transparency of parent particle
