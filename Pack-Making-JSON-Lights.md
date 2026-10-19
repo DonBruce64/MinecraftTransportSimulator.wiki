@@ -20,10 +20,10 @@ One of the main things MTS does differently than any other mod is how it renders
 ## Blendable Components
 * pos – The position at which the blendable component will be rendered at.
 * axis – The axis that defines the 'front' of the blendable component.  This will be the 'normal' for the flare texture, or the direction of the beam.
-* flareHeight – The height of the flare to render.
-* flareWidth – The width of the flare to render.
-* beamDiameter – The diameter of the beam to render.
-* beamLength – The length of the alpha blending beam to render. 
+* flareHeight – The height of the flare to render. No effect on dynamicLight.
+* flareWidth – The width of the flare to render. No effect on dynamicLight.
+* beamDiameter – The diameter of the beam to render. Classic cones only, does not have an effect on dynamic light!
+* beamLength – The length of the alpha blending beam to render. Classic cones only, does not have an effect on dynamic light!
 * hideWhenDynLightActive - Used for hiding specific blendableComps when dynamic lights  (or shaders) are active. (think fallback classic beams)
 
 ### Dynamic Lights:
@@ -39,6 +39,7 @@ One of the main things MTS does differently than any other mod is how it renders
 | `bloomIntensity` | Intensity / size of the generated bloom of a dynamic light object. 0 hides bloom.|
 | `lightBeamLength` | (0–1): length of visible cone till lightReach. 1.0 would mean the cone is visible to the very end.|
 
+It is important to note that when BeamWidth and BeamLenght are used in a blendable component together with "isDynamicLight", the beams will be hidden and only appear as classic cones when dynamic lights are disabled in the config / when a shader is active. These parameters have no effect on the dynamic light beam!
 
 ### Dynamic Lights on particles:
 A particle can be made light source by adding `"light": {...}` to its code.
