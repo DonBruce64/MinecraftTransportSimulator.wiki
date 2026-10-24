@@ -38,6 +38,7 @@ One of the main things MTS does differently than any other mod is how it renders
 | `lightAngle` | Full cone angle in degrees. 0 makes |
 | `bloomIntensity` | Intensity / size of the generated bloom of a dynamic light object. 0 hides bloom.|
 | `lightBeamLength` | (0–1): length of visible cone till lightReach. 1.0 would mean the cone is visible to the very end.|
+| `shadowStartDistance`| In blocks, nothing closer to the lamp than this casts a shadow for it (model geometry, bodies, blocks)|
 
 It is important to note that when BeamWidth and BeamLenght are used in a blendable component together with "isDynamicLight", the beams will be hidden and only appear as classic cones when dynamic lights are disabled in the config / when a shader is active. These parameters have no effect on the dynamic light beam!
 
