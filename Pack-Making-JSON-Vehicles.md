@@ -87,7 +87,7 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * packTime – How long, in ticks, this vehicle takes to pack while holding sneak and left-click with the required tool.  Values less than or equal to 0 make packing instant."
 * flapNotches - A listing of notches for flap deployment.  These will be used to determine the requested flap setting for vehicles that have them.  Only functional for vehicles where isAircraft is set to true.  Both 0 and the highest notch should be included.
 * arcadeFlightMode\* - Sets the default control scheme for an aircraft. Players can override this default using the arcade mode keybind and their choice will be remembered for the specific vehicle model. This can be assigned the following values:
-** 1 Arcade (mouse) flight
-** -1 Standard controls
+  * 1 Arcade (mouse) flight
+  * -1 Standard controls
 ** 0 (default) Follows the player’s arcade setting
 * hookupVariables - A listing of variables that will be checked from the towing vehicle rather than this one if this vehicle is a trailer and connected.  Used by trailers to get the states of their towing vehicles for light and door animations.
