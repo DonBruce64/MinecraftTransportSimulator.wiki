@@ -89,5 +89,5 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * arcadeFlightMode\* - Sets the default control scheme for an aircraft. Players can override this default using the arcade mode keybind and their choice will be remembered for the specific vehicle model. This can be assigned the following values:
   * 1 Arcade (mouse) flight
   * -1 Standard controls
-** 0 (default) Follows the player’s arcade setting
+  * 0 (default) Follows the player’s arcade setting
 * hookupVariables - A listing of variables that will be checked from the towing vehicle rather than this one if this vehicle is a trailer and connected.  Used by trailers to get the states of their towing vehicles for light and door animations.
