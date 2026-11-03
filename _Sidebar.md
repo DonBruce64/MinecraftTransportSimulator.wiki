@@ -57,6 +57,7 @@
     * [[GUI Text Objects|Pack Making JSON GUI Text]]
     * [[Texture Overlays|Texture Overlays]]
     * [[Animated Objects|Pack Making JSON Animated Objects]]
+    * [[Player Animations|Pack Making Animated Player Limbs]]
     * [[Sounds|Pack Making JSON Sounds]]
     * [[Particles|Pack Making JSON Particles]]
     * [[Cameras|Pack Making JSON Cameras]]
