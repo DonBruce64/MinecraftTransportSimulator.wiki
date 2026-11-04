@@ -1,3 +1,7 @@
+# Light Objects
+<img width="854" height="490" alt="2026-10-14_18 27 15" src="https://github.com/user-attachments/assets/0fbf5680-dda5-4964-a949-9d4a1539fcb9" />
+
+
 One of the main things MTS does differently than any other mod is how it renders lights.  Rather than messing with Minecraft lighting and causing lots of lighting updates and chunk re-draws, MTS instead opts for simple OpenGL blending, lighting, and some fancy textures.  All of this is done automatically, with lighting configuration being determined from the data in the JSON file.  Each light entry has the following parameters:
 
 * objectName – The name of the object in the model this light definition will act on.
@@ -26,7 +30,10 @@ One of the main things MTS does differently than any other mod is how it renders
 * beamLength – The length of the alpha blending beam to render. Classic cones only, does not have an effect on dynamic light!
 * hideWhenDynLightActive - Used for hiding specific blendableComps when dynamic lights  (or shaders) are active. (think fallback classic beams)
 
-### Dynamic Lights:
+## Dynamic Lights:
+<img width="854" height="490" alt="2026-10-25_00 05 03" src="https://github.com/user-attachments/assets/58243f35-3368-4d3b-afba-1292ead7351b" />
+
+Dynamic Lights represent the next generation of MTS lighting. Unlike traditional beams, these light up blocks and cast shadows properly.
 | Parameter | Function |
 |---|---|
 | `isDynamicLight` | when true, makes this component a dynamic light which lights up the world and casts shadows. |
