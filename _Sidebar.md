@@ -32,6 +32,7 @@
 ### JSON Main Components:
 * **[[Pack Making JSON Vehicles]]**
 * **[[Pack Making JSON Parts]]**
+  * **[[Pack Making JSON Part Slots]]**
 * **[[Pack Making JSON Bullets]]**
 * **[[Pack Making JSON Panels]]**
 * **[[Pack Making JSON Instruments]]**
