@@ -61,16 +61,16 @@ The `parts` section is simply a list of part slot objects, and what parts can go
 
 | Icon Name | Icon | Icon Name | Icon |
 |---|---|---|---|
-| `part_marker_bumper` | <img width="100" src="https://github.com/user-attachments/assets/0752a2e7-11df-4486-988d-a468b9a7572d" /> | `part_marker_mirror`| <img width="128" height="128" alt="2026_10_20_0qq_Kleki-6" src="https://github.com/user-attachments/assets/17a04e20-4f8c-44f7-966a-f22726e84038" /> |
-| `part_marker_effector` | <img width="100" src="https://github.com/user-attachments/assets/f43701d8-f18b-49ae-b208-a5f74b854060" /> | `part_marker_licenseplate`| <img width="128" height="128" alt="2026_10_20_0qq_Kleki" src="https://github.com/user-attachments/assets/bd657022-5113-4cc4-8258-c6e86df3158f" /> |
-| `part_marker_engine` | <img width="100" src="https://github.com/user-attachments/assets/6d140364-f051-419b-9be4-363872544793" /> | `part_marker_suspension`| <img width="128" height="128" alt="2026_10_20_0qq_Kleki-4" src="https://github.com/user-attachments/assets/28d9c847-f3c7-44c5-8a29-0bdf60eb91a8" /> |
-| `part_marker_flower` | <img width="100" src="https://github.com/user-attachments/assets/7abc8df7-4a1d-4a1f-8f01-803133c6cac2" /> | `part_marker_fender`| <img width="128" height="128" alt="2026_10_20_0qq_Kleki-3" src="https://github.com/user-attachments/assets/e5db1a09-4edc-4989-8b48-c32927b30744" /> |
-| `part_marker_gun_bomb` | <img width="100" src="https://github.com/user-attachments/assets/eb8c9fe4-801a-4eac-bbaa-74040998eb22" /> | `part_marker_hood`| <img width="128" height="128" alt="2026_10_20_0qq_Kleki-2" src="https://github.com/user-attachments/assets/614a6deb-6b2b-43e6-a606-779df8b02c57" /> |
-| `part_marker_gun` | <img width="100" src="https://github.com/user-attachments/assets/d1dcfacb-232c-48f2-b63f-743d1a79ba8b" /> | `part_marker_spoiler`| <img width="128" height="128" alt="2026_10_20_0qq_Kleki-5" src="https://github.com/user-attachments/assets/1e5233eb-e3fb-4971-ae6b-593c0ae7e6c9" /> |
-| `part_marker_interactable` | <img width="100" src="https://github.com/user-attachments/assets/0df67e26-dec1-4e45-a8fd-36eda1fca20d" /> | `part_marker_`| |
-| `part_marker_propeller` | <img width="100" src="https://github.com/user-attachments/assets/c27664c1-f7e2-4b5e-97bf-e54696ddc939" /> | `part_marker_`| |
-| `part_marker_remove` | <img width="100" src="https://github.com/user-attachments/assets/7e087268-402e-4662-ad42-74c7bd94a39b" /> | `part_marker_`| |
-| `part_marker_salesign` | <img width="100" src="https://github.com/user-attachments/assets/babf66d3-c89a-47c1-bf99-084f4d8246b5" /> | `part_marker_`| |
+| `part_marker_bumper` | <img width="100" src="https://github.com/user-attachments/assets/0752a2e7-11df-4486-988d-a468b9a7572d" /> | `part_marker_mirror`| <img width="100" src="https://github.com/user-attachments/assets/17a04e20-4f8c-44f7-966a-f22726e84038" /> |
+| `part_marker_effector` | <img width="100" src="https://github.com/user-attachments/assets/f43701d8-f18b-49ae-b208-a5f74b854060" /> | `part_marker_licenseplate`| <img width="100" src="https://github.com/user-attachments/assets/bd657022-5113-4cc4-8258-c6e86df3158f" /> |
+| `part_marker_engine` | <img width="100" src="https://github.com/user-attachments/assets/6d140364-f051-419b-9be4-363872544793" /> | `part_marker_suspension`| <img width="100" src="https://github.com/user-attachments/assets/28d9c847-f3c7-44c5-8a29-0bdf60eb91a8" /> |
+| `part_marker_flower` | <img width="100" src="https://github.com/user-attachments/assets/7abc8df7-4a1d-4a1f-8f01-803133c6cac2" /> | `part_marker_fender`| <img width="100" src="https://github.com/user-attachments/assets/e5db1a09-4edc-4989-8b48-c32927b30744" /> |
+| `part_marker_gun_bomb` | <img width="100" src="https://github.com/user-attachments/assets/eb8c9fe4-801a-4eac-bbaa-74040998eb22" /> | `part_marker_hood`| <img width="100" src="https://github.com/user-attachments/assets/614a6deb-6b2b-43e6-a606-779df8b02c57" /> |
+| `part_marker_gun` | <img width="100" src="https://github.com/user-attachments/assets/d1dcfacb-232c-48f2-b63f-743d1a79ba8b" /> | `part_marker_spoiler`| <img width="100" src="https://github.com/user-attachments/assets/1e5233eb-e3fb-4971-ae6b-593c0ae7e6c9" /> |
+| `part_marker_interactable` | <img width="100" src="https://github.com/user-attachments/assets/0df67e26-dec1-4e45-a8fd-36eda1fca20d" /> | `part_marker_track`| <img width="128"  src="https://github.com/user-attachments/assets/f347f8ab-0be9-4341-8a85-ca1eb9d309bb" /> |
+| `part_marker_propeller` | <img width="100" src="https://github.com/user-attachments/assets/c27664c1-f7e2-4b5e-97bf-e54696ddc939" /> | `part_marker_armor`| <img width="128" src="https://github.com/user-attachments/assets/2ef0c768-21e5-473e-9406-935d729faa13" /> |
+| `part_marker_remove` | <img width="100" src="https://github.com/user-attachments/assets/7e087268-402e-4662-ad42-74c7bd94a39b" /> | `part_marker_pontoon`| <img width="128" src="https://github.com/user-attachments/assets/2edf9113-33a8-4847-a96d-da0f54e6292c" /> |
+| `part_marker_salesign` | <img width="100" src="https://github.com/user-attachments/assets/babf66d3-c89a-47c1-bf99-084f4d8246b5" /> | `part_marker_skid`| <img width="128" src="https://github.com/user-attachments/assets/6b5d3c8a-7cc7-45db-8be1-62c57300d37a" /> |
 | `part_marker_seat` | <img width="100" src="https://github.com/user-attachments/assets/bc33bf4a-7681-4a59-8ab1-6aea8b85833f" /> | `part_marker_`| |
 | `part_marker_star` | <img width="100" src="https://github.com/user-attachments/assets/c8b34b9c-c81d-4107-8b9d-a1202ee110fe" /> | `part_marker_`| |
 | `part_marker_steeringwheel` | <img width="100" src="https://github.com/user-attachments/assets/c9835cbf-faeb-4b14-8fd5-43cf677c1346" /> | `part_marker_`| |
@@ -78,6 +78,9 @@ The `parts` section is simply a list of part slot objects, and what parts can go
 | `part_marker_wheel` | <img width="100" src="https://github.com/user-attachments/assets/d9376e2b-869c-42c1-9156-3a6bee018fcf" /> | `part_marker_`| |
 | `part_marker` | <img width="100" src="https://github.com/user-attachments/assets/06d27c77-721b-40df-86e4-602c00ba3a06" /> | `part_marker_`| |
 | `part_marker_barrel` | <img width="100" src="https://github.com/user-attachments/assets/165da9f9-e8b0-4fd4-8306-6e4cd21f91e4" /> | `part_marker_`| |
+
+
+
 
 
 
