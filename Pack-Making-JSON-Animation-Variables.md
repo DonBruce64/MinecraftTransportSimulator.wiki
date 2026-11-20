@@ -265,6 +265,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |`gun_inhand_aiming`|Like gun_inhand, but only active if the player holding the gun is aiming the gun.||
 |`gun_active`|Gun is active (selected)|Guns without controllers cannot be active as there's nobody controlling them.|
 |`gun_firing`|Gun is trying to fire bullets|A gun will still be marked as firing even if there are no bullets to fire.|
+|`gun_firing_actual`|Like `gun_firing`, but checks for the loaded ammo.|
 |`firingRequested`*|Used for modifying `gun_firing` without making things too icky|Useful for automatic turrets, launchers attached to guns, and the like.|
 |`ableToFire`*|Used to control whether a gun can actually fire, like a safety switch|Useful for locking guns when they shouldn't be able to fire, regardless of loaded ammo or active state.|
 |`gun_lockedon`|Gun is currently locked-on to any entity|Only valid when this gun contains a bullet with lock-on functionality.|
