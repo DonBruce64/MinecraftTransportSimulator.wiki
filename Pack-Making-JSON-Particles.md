@@ -45,6 +45,7 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 * quantity - How many of this particle to spawn at a time. Defaults to 1.
 * duration - How long, in ticks, the particle should remain.  If not set, the age will be auto-calculated the same way it would be if spawned naturally in-game.
 * durationRandomness - Duration will have this value added/subtracted to it by a random factor when created.  Allows for shorter/longer duration particles.
+* scaleRandomness - Random fraction of the rendered scale to add or subtract. A value of 0.25 gives a multiplier between 0.75 and 1.25. Defaults to 0 if are not set.
 * movementDuration - If set, the particle will linearly change its speed from the intialVelocity, to 0, after this many ticks.  If the particle is still present after this, it will not move.  If the particle's duration is less than this value, then the particle will only slow down according to the linear interpolation and will never stop.  Note that movementVelocity and terminalVelocity is still applied if applicable, so the velocity may not follow this exact value if those are present.
 * transparency - A number between 0.0 and 1.0 describing how transparent the particle should be.  If both this and toTransparency are not set, they are assumed to be 1.0 for both and no transparency changes will be performed.
 * toTransparency - Like above, but tells the particle to gradually change from its initial transparency to this value.  If transparency is set and non-zero, then this defaults to 0.0.  Othwerise, it is used as-is.
