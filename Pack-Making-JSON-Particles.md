@@ -57,7 +57,7 @@ Particles are used to spawn particles.  No big surprise here.  Particles consist
 * hitboxSize - The size of the particles hitbox, in blocks. The default size is 0.2.
 * texture - Normally particles use built-in textures.  However, one can specify a texture sheet to use if they wish.  Format is packID:path/to/texture.
 * textureList - If you want your particle to have multiple textures, you can specify the texture PNG files to use here.  The delay between each texture segment is goverend by the textureDelay variable, if it is set.  If you delay past the last texture, the cycle repeats.
-* textureDelay - A list of delays between cycling to the next texture.  If the end of this list is reached, the delay sequence will repeat from the start of the list.
+* textureDelays - A list of delays between cycling to the next texture.  If the end of this list is reached, the delay sequence will repeat from the start of the list.
 * color - A [[Color Value|Pack Making JSON Colors]] representing the particle's color.  Defaults to white if not set, which essentially does no color modification.
 * toColor - Like above, but tells the particle to gradually change from its initial color to this value.  Defaults to be the same as the initial color if not set.
 * colorList - If you want your particle to have multiple colors, you can specify the colors to use here.  The delay between each color is goverend by the colorDelay variable, if it is set.  If you delay past the last color, the cycle repeats.
