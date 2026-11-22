@@ -40,11 +40,11 @@ Dynamic Lights represent the next generation of MTS lighting. Unlike traditional
 | `lightPreset` | A couple of light shape presets: `headlight_low`, `headlight_high`, `brake_light`, `reverse_light` |
 | `color` | Color of this instance of light, overriding the lights color.|
 | `beamIntensity` | Dynamic Light / Beam brightness. |
-| `beamSoftness` | Cone edge softness, from 0 (hard) to 1 (soft) |
+| `beamSoftness` | Cone edge softness, from 0.0001 (hard) to 1 (soft). 0 defaults to 0.4. |
 | `lightReach` | How far the light reaches, in blocks. |
-| `lightAngle` | Full cone angle in degrees. 0 makes |
-| `bloomIntensity` | Intensity / size of the generated bloom of a dynamic light object. 0 hides bloom.|
-| `lightBeamLength` | (0–1): length of visible cone till lightReach. 1.0 would mean the cone is visible to the very end.|
+| `lightAngle` | Full cone angle in degrees. If not defined, it uses auto calculated value based on beamLength & - Diameter. 0 makes it a point light.|
+| `bloomIntensity` | Intensity / size of the generated bloom of a dynamic light object. Use 0.0001 if no bloom should be visible, 0 defaults to 1.|
+| `lightBeamLength` | (0–1): length of visible cone till lightReach. 1.0 would mean the cone is visible to 100% / the very end.|
 | `shadowStartDistance`| In blocks, nothing closer to the lamp than this casts a shadow for it (model geometry, bodies, blocks)|
 
 It is important to note that when BeamWidth and BeamLenght are used in a blendable component together with "isDynamicLight", the beams will be hidden and only appear as classic cones when dynamic lights are disabled in the config / when a shader is active. These parameters have no effect on the dynamic light beam!
