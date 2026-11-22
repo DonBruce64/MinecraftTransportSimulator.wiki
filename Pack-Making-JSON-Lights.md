@@ -49,6 +49,23 @@ Dynamic Lights represent the next generation of MTS lighting. Unlike traditional
 
 It is important to note that when BeamWidth and BeamLenght are used in a blendable component together with "isDynamicLight", the beams will be hidden and only appear as classic cones when dynamic lights are disabled in the config / when a shader is active. These parameters have no effect on the dynamic light beam!
 
+An example:
+```json
+      //This is a dynamic light source
+          {
+            "pos": [0.0,0.0,0.0],
+            "axis": [0.0,0.0,1.0],
+            "flareHeight": 0.01,
+            "flareWidth": 0.01,
+            "isDynamicLight": true,
+            "lightAngle": 60,
+            "lightReach": 48,
+            "beamIntensity": 1.75,
+            "bloomIntensity": 1.2,
+            "color": "fdc674"
+          }
+```
+
 ### Dynamic Lights on particles:
 A particle can be made light source by adding `"light": {...}` to its code.
 Example:
