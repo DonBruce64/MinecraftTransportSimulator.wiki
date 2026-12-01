@@ -74,6 +74,9 @@ altitude and roll.  If this is on a helicopter or VTOL craft, it will cause it t
 * crashSpeedMin - The speed at which 0% damage will be applied during crashes.  Crash damage values are optional and a default will be used if these are missing.
 * crashSpeedMax - The speed at which 100% damage will be applied.  Leave at 0 to disable crash damage.
 * crashSpeedDestroyed - The speed at which the vehicle will blow up and be destroyed.  Needs to be higher than crashSpeedMax.
+- `absorbedDamagePercent` — %-share (0-1) of blocked damage passengers take / direct external projectile hit that is redirected to the vehicle health. example 0.4 = 40%
+- `minDamageAbsorption` — Minimum damage of the original hit before it's redirected to vehicle HP, in hit-points (`1–9999`). 20 = 10 hearts of damage on a player for example.
+- `explosionDmgPassPercentage` — %-Share of explosion damage that still reaches seated players. `0–1`, example 0.4 = 40%
 * radioPosition - The position where the radio will play music. Required for most things to get the radio to be in the front of the vehicle.
 * cameraOffset - Optional offset, relative to the vehicle origin and orientation, to use as the third-person camera orbit point.  If omitted, the camera uses the rider position. Format is `"cameraOffset": [0.0, 0.0, 0.0]`.
 * arcadeCameraOffset - Optional camera offset, relative to the vehicle origin and orientation, ONLY when arcade mode is active. Format is `"arcadeCameraOffset": [0.0, 0.0, 0.0]`.
