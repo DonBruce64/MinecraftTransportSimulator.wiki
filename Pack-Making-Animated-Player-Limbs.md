@@ -6,6 +6,7 @@ https://github.com/user-attachments/assets/e91ce717-9652-4609-8197-d820cbbffc2e
 
 
 Player animations (better said, animations of the players limbs) are defined inside `"rendering":[...]` as `"playerAnimations":[...]`. Entries are evaluated from top to bottom. The upper animations have priority over the lower ones, so temporary actions should be placed above persistent poses.
+Works on vehicles and parts.
 
 *** 
 
@@ -48,7 +49,7 @@ Player animations (better said, animations of the players limbs) are defined ins
 //steering wheel
     {
       "limb": "armright",
-      "seatSlot": 5,
+      "seatSlot": [5],
       "applyAfter": "$steeringwheel",
       "pos": [0.189679, 0.81297, 2.13331],
       "limbScale": [0.75, 1, 0.75],
@@ -98,7 +99,7 @@ Player animations (better said, animations of the players limbs) are defined ins
     }, //R - Right Arm
     {
       "limb": "armleft",
-      "seatSlot": 5,
+      "seatSlot": [5],
       "applyAfter": "$steeringwheel",
       "pos": [0.752179, 0.81297, 2.13331],
       "limbScale": [0.75, 1, 0.75],
@@ -350,7 +351,7 @@ Player animations (better said, animations of the players limbs) are defined ins
         
     {
       "limb": "armright",
-      "seatSlot": 5,
+      "seatSlot": [5],
       "applyAfter": "pedal_handbrake",
       "pos": [-0.0625, 0.1293, 1.774179],
       "duration": 2,
@@ -394,7 +395,7 @@ Player animations (better said, animations of the players limbs) are defined ins
     //light
     {
       "limb": "armleft",
-      "seatSlot": 5,
+      "seatSlot": [5],
       "applyAfter": "switch_light",
       "pos": [0.842804, 0.59375, 2.328125],
       "limbScale": [0.75, 1, 0.75],
@@ -413,7 +414,7 @@ Player animations (better said, animations of the players limbs) are defined ins
 	//look back hand on seat 
 	{
       "limb": "armright",
-      "seatSlot": 5,
+      "seatSlot": [5],
       "applyAfter": "body",
       "pos": [-0.3, 0.8, 1.1],
       "limbScale": [0.75, 1, 0.75],
@@ -437,7 +438,7 @@ Player animations (better said, animations of the players limbs) are defined ins
     //steering wheel
     {
       "limb": "armright",
-      "seatSlot": 5,
+      "seatSlot": [5],
       "applyAfter": "$steeringwheel",
       "pos": [0.238437, 0.529863, 2.138892],
       "limbScale": [0.75, 1, 0.75],
@@ -491,7 +492,7 @@ Player animations (better said, animations of the players limbs) are defined ins
     },
     {
       "limb": "armleft",
-      "seatSlot": 5,
+      "seatSlot": [5],
       "applyAfter": "$steeringwheel",
       "pos": [0.761563, 0.529863, 2.138892],
       "limbScale": [0.75, 1, 0.75],
@@ -533,7 +534,7 @@ Player animations (better said, animations of the players limbs) are defined ins
     
     {
       "limb": "legright",
-      "seatSlot": 5,
+      "seatSlot": [5],
       "applyAfter": "pedal_gas",
       "pos": [0.284991, -0.067428, 2.474404],
       "duration": 4,
@@ -549,7 +550,7 @@ Player animations (better said, animations of the players limbs) are defined ins
     },//gas
     {
       "limb": "legright",
-      "seatSlot": 5,
+      "seatSlot": [5],
       "applyAfter": "pedal_brake",
       "pos": [0.466241, -0.076426, 2.481916],
       "duration": 5,
@@ -566,7 +567,7 @@ Player animations (better said, animations of the players limbs) are defined ins
     
     {
       "limb": "legleft",
-      "seatSlot": 5,
+      "seatSlot": [5],
       "applyAfter": "pedal_clutch",
       "pos": [0.716241, -0.076426, 2.481916],
       "duration": 5,
