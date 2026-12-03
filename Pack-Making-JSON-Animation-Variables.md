@@ -45,6 +45,7 @@ These variables work on anything you create.
 |`rain_strength`|0(clear), 1(rain), 2(thunder)|Does take into account if rain is at the position.  Ex. will return 0 in a cave when raining outside.|
 |`rain_sin`|Sin function for rain_strength|Cycles between 0 and 1 in a sine wave. Value means frequency.|
 |`rain_cos`|Cos function for rain_strength|Cycles between 0 and 1 in a cosine wave. Value means frequency.|
+|`snow_strength`|0(clear), 1(snow)|Does take into account if snow is at the position. Will go 0 when inside a cave/building.|
 |`tick`|Number of ticks that have elapsed in the world|Useful for things that need to spin or move at a constant rate.|
 |`tick_sin`|sin(`tick`°)|Can be suffixed with `tick_sin_X` X = Frequency coefficient.|
 |`tick_cos`|cos(`tick`°)|Can be suffixed with `tick_cos_X` X = Frequency coefficient.|
