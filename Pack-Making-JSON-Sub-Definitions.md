@@ -18,6 +18,7 @@ Each subDefinition group includes a **None** option.
 | `definitions` | The subgroups options/variants in menu order. This is like normal definitions, but for this group. Distinction is done with `subName`. |
 | `description` | Optional text added to the parent item tooltip while the subDef overlay is applied. |
 | `extraMaterialLists` | Optional cost for applying the subDef. |
+(examples are at the bottom of the page)
 
 The first group in `subDefinitions` renders on top of lower groups. "textureOverlays" renders above `subDefinition` regardless. Think mud overlays via animation having priority over a vanity stripe. Mud is better anyway. I love mud.
 `textureNames` is supported and uses the vehicle’s current `textureIndex` value.
