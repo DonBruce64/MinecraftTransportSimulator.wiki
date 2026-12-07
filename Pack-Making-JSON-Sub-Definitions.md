@@ -66,5 +66,6 @@ Textures can be anywhere in vehicles, I just put it in a "subdefs" folder becaus
 ]
 ```
 
+<img src="https://media1.tenor.com/m/xN1G7YsHucUAAAAd/tf2-medic-tf2.gif" alt="Paint Gun demo" width="100">
 
 </details>
