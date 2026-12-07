@@ -46,6 +46,7 @@
 ### JSON Sub-Components:
   * [[General|Pack Making JSON General]]
   * [[Definitions|Pack Making JSON Definitions]]
+  * [[Sub Definitions|Pack Making JSON Sub Definitions]]
   * [[Variable Modifiers|Pack Making JSON Variable Modifiers]]
   * [[Instruments|Pack Making JSON Instrument Slots]]
   * [[Parts|Pack Making JSON Part Slots]]
