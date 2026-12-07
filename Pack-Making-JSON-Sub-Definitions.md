@@ -18,6 +18,7 @@ Each subDefinition group includes a **None** option.
 | `definitions` | The subgroups options/variants in menu order. This is like normal definitions, but for this group. Distinction is done with `subName`. |
 | `description` | Optional text added to the parent item tooltip while the subDef overlay is applied. |
 | `extraMaterialLists` | Optional cost for applying the subDef. |
+
 (examples are at the bottom of the page)
 
 The first group in `subDefinitions` renders on top of lower groups. "textureOverlays" renders above `subDefinition` regardless. Think mud overlays via animation having priority over a vanity stripe. Mud is better anyway. I love mud.
@@ -42,7 +43,7 @@ Defaults subDefs apply when a fresh vehicle is first placed. Players can later c
 
 This would go below `definitions`:, not in definition, below it. Its its own thing.
 This one only adds the stripe group, but more groups can be added. 
-Textures can be anywhere in vehicles, I just put it in subdefs because I dont want five billion overlays to bomb my pc.
+Textures can be anywhere in vehicles, I just put it in a "subdefs" folder because I dont want five billion overlays to bomb my pc.
 ```json
 "subDefinitions": [
   {
