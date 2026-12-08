@@ -222,6 +222,7 @@ These variables are used on parts.  The part to use them on must be specified as
 |`engine_shift_neutral`*|Engine needs to try to shift into neutral this tick|Is set to 0 after the tick.|
 |`engine_jumper_cable`|Engine connected to another engine via a jumper cable||
 |`engine_backfired`|Engine has backfired this tick|Is set to 0 after the tick.|
+|`engine_exploded`|Engine has exploded this tick|Is set to 0 after the tick.|
 | `engine_piston_X_Y_Z_crank`|Divides the crankshaft rotation (`engine_rotation`) into Y sectors, and is '1' when the crank is in sector X. Z is the angle you want to offset this rotation.|Example, `engine_piston_2_4_10_crank` will return `1` when the crank shaft is between 1/4 (90) and 2/4 (180) rotation, but offset by 10 degrees, so between the angles of 100 and 190.|
 |`engine_pistion_X_Y_Z_cam`|Like engine_piston_X_Y_Z_crank, just for the camshaft (1/2 crankshaft rotation).|Example, `engine_piston_2_4_10_cam` will return `1` when the crank shaft is between 1/4/2 (45) and 2/4/2 (90) rotation, but offset by 10 degrees, so between the angles of 55 and 100.|
 
