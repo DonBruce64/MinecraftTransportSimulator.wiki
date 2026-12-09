@@ -24,6 +24,7 @@ These variables work on anything you create.
 |`config_tutorial`|show tutorials is on|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
 |`config_helper`|show hover txt is on|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
 |`config_autostartengines`|show config is on|Read-only variable that reflects the setting in the MTS config menu.  ONLY check for this on clients: servers don't know MTS config menu settings and will crash if you use this.|
+|`config_dynamiclights`|show config is on|Read-only variable that reflects the setting in the MTS config menu.|
 |`radar_detected`|A radar is tracking this vehicle.|
 |`radar_X_detected`|Radar X is tracking this vehicle.|This is for only the Xth radar tracking.  If X=2, and you have 1 radar tracking, it will be 0.  If you have 2+ radars tracking, it will be 1.|
 |`blockname_NAME`|The specific block name is at this position.|
@@ -124,6 +125,7 @@ These variables are available only on vehicles.
 |`beacon_bearing_setpoint`|The bearing of the selected beacon, in degrees|
 |`beacon_bearing_delta`|The delta between the aircraft’s bearing, and the beacon’s bearing, in degrees|
 |`beacon_direction`|The angle to the selected beacon, in degrees|
+|`beacon_direction_true`|Compass bearing to the selected beacon, in degrees.|
 |`beacon_distance`|The distance to the selected beacon, in blocks|
 |`beacon_glideslope_setpoint`|The glideslope of the selected beacon|
 |`beacon_glideslope_actual`|The glideslope of the vehicle, to the selected beacon|
