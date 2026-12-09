@@ -190,7 +190,7 @@ Gunshots and explosive bullets may define a `cameraShakeParams` object.
 > * ground -will lock only ground vehicles.
 > * hard -will lock all vehicles, but not other entities.
 > * soft -Will lock living entities.
-* lockMaxAngle – Used in boresight lockOnType. The maximum angle, in degrees, from the gun's current orientation, that it can lock on to a target.
+* lockMaxAngle – For default and boresight lock-on, the maximum angle in degrees from the gun’s current aim direction at which it can lock onto a target.
 * lockRange – Maximum range that the gun can lock on to a target, in blocks.
 * knockback - How much knocback this gun provides to the shooter.
 * preloadedBullet - The bullet that should be loaded into this gun on spawning.  Useful for single-use weapons, especially hand-helds.  Format is packID:bulletName.
