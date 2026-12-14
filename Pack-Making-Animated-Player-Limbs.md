@@ -588,9 +588,10 @@ Works on vehicles and parts.
 | --- | --- |
 | `limb` | Required. Limb to animate: `armleft`, `armright`, `legleft`, or `legright`. |
 | `seatSlot` | Part-slot index of the applicable seat. May be a single number or an array such as `[6, 7, 8]` for multiple valid seats. Required for seated animations and omitted for exterior (range based) animations. |
-| `applyAfter` | Required. Input any modelObject a limb needs to follow. |
+| `applyAfter` | Required. Input any modelObject a limb needs to follow. `partSlot_X` can also be put here for the limb to follow a part. `pos` becomes relative to that parts xyz0. |
 | `pos` | Required. Coordinate relative to the vehicle. The exact center of the hand or foot end face reaches this point. Coordinates also follow the animatedObject, they are not static if the applyAfter entry is animated.|
 | `limbScale` | Scales the limb along its local X, Y, and Z axes. Default is `[1, 1, 1]`. Scaling remains anchored at the hand or foot end-face center, so the attachment point remains the same. |
+| `stretchingFactor` | How much the limb stretches during animation. 1 means it stays attached to the body and stretches, 0 means the limb stays rigid and is detached from the body while sticking to its model object. Anything in-between, eg 0.4, is a mix of the two.|
 | `range` | Maximum distance in blocks between a defined `pos` and the player. "Exterior" entries require `range` instead of `seatSlot`. |
 | `activeAnimations` | Normal IV animation list controlling whether the entry is active. If not included, the entry is always active. |
 | `duration` | Reach and release interpolation time in ticks. Defaults to `10`. Use `0` for immediate movement. Once attached, the limb follows `applyAfter` directly without transition lag. |
