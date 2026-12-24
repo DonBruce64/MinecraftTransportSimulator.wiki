@@ -433,3 +433,35 @@ These variables are used on bullets.  Mainly for spawning hit particles.
 |`bullet_hit_burst`|Bullet has timed out and is performing its air-burst logic. |This is not the standard age timeout, rather, this is the JSON-defined parameter.|
 |`bullet_hit_penetrated`|Bullet has hit armor and completely penetrated.|Does not detect how much armor, just if it made it through.|
 |`bullet_burntime`|The amount of burn time left on the bullet||
+
+
+
+## Grapples
+All 21 modifiable settings from the [[`grapple` section|Pack Making JSON Parts#Grapples]] (`range`, `hookSpeed`, `reelSpeed`, `winchForce`, `breakForce`, `minLength`, `idleLength`, `maxAimAngleHorizontal`, `maxAimAngleVertical`, `aimStartPitch`, `aimStartYaw`, `hookDamage`, `isFixed`, `disableBlockAttach`, `disableEntityAttach`, `disableVehicleAttach`, `disableMantle`, `disableClimb`, `loseHookOnSnap`, `snapCooldown`, and `cutToolDamage`) are also exposed as variables (booleans read as 1 for true and 0 for false).
+
+### Binary Variables
+|Variable|Value|Note|
+|-|-|-|
+|`grapple_fire`*|Hook is fired and stays out|Input (toggle).  Setting to 1 fires the hook; setting to 0 releases it.  Auto-cleared to 0 whenever the line is released, snapped, cut, inactive, out of health, missing a hook, or cooling down.  Saved with the part: block-anchored hooks persist across reloads, while flying, entity, and vehicle hooks drop.|
+|`grapple_reel`*|Winch is reeling the line in|Input (button).  Reels in at `reelSpeed`, starts and drives wall climbs, and holding it at the top pulls the vehicle over the edge.|
+|`grapple_slack`*|Winch is letting the line out|Input (button).  Lets line out at `reelSpeed` while `grapple_reel` is off.|
+|`grapple_line_out`|Hook is out of the launcher|1 whenever `grapple_state` is not 0 (flying or attached).|
+|`grapple_attached`|Hook is stuck into something|1 when `grapple_state` is 2, 3, or 4.|
+|`grapple_snapped`|Line snapped this tick|1 for a single tick when the line snaps from exceeding `breakForce` or 1.5× `range`.  Use for one-shot snap sounds; not set on normal release or when cut.|
+|`grapple_cut`|Line was cut by a player this tick|1 for a single tick when a player cuts the line with a sharp item.  Use for one-shot cut sounds; `grapple_snapped` is not set when cut.|
+|`grapple_missing_hook`|Hook was lost and needs reloading|1 after a snap or cut when `loseHookOnSnap` and `hookItem` are set, until reloaded by right-clicking with `hookItem`.  Saved with the part.|
+
+### Analog Variables
+|Variable|Value|Note|
+|-|-|-|
+|`grapple_state`|Current state of the grapple (0–4)|0 = idle (retracted), 1 = hook flying, 2 = stuck in a block, 3 = stuck in an entity, 4 = stuck in a vehicle or placed part.|
+|`grapple_rope`|Current line length let out by the winch, in blocks|0 while retracted.|
+|`grapple_mantle`|Current wall-climb / mantle phase (0–5)|0 = none, 1 = climbing wall, 2 = winched in near top and ready to pull over, 3 = pulling over the edge (or slipping back), 4 = flat on top, 5 = driving back down.|
+|`grapple_cooldown`|Ticks remaining before the grapple can fire again|Set to `snapCooldown` when the line snaps or is cut, then counts down to 0.  Saved with the part.|
+|`grapple_body_yaw`|Launcher body yaw, in degrees|Render-time (interpolated, not synced).  Turns launcher body about `grapplePivotPoint` to follow the controller's aim or the hook.  Always 0 when `isFixed` is true.|
+|`grapple_body_pitch`|Launcher body pitch, in degrees|Render-time (interpolated, not synced).  Tilts launcher body about `grapplePivotPoint`.  Always 0 when `isFixed` is true.|
+|`grapple_line_yaw`|Cable and hook yaw, in degrees|Render-time (interpolated, not synced).  Turns cable and hook about the part origin (barrel tip), relative to the turned launcher body.|
+|`grapple_line_pitch`|Cable and hook pitch, in degrees|Render-time (interpolated, not synced).  Tilts cable and hook about the part origin (barrel tip), relative to the turned launcher body.|
+|`grapple_length`|Distance from the barrel tip to the hook, in blocks|Render-time (interpolated, not synced).  Scale a 1-block `+Z` cable along Z and translate the hook along `+Z` by this value.  Also reflects the dangling hook while retracted when `idleLength` > 0.|
+
+> **Internal synced variables:** Grapples also maintain internal bookkeeping variables (`grapple_self_share`, `grapple_anchor_x`, `grapple_anchor_y`, `grapple_anchor_z`, `grapple_mantle_progress`, `grapple_mantle_ready`, `grapple_mantle_origin_x`, `grapple_mantle_origin_z`, `grapple_mantle_base`, `grapple_mantle_yaw`, and `grapple_mantle_side`).  `grapple_anchor_x`/`y`/`z` hold the hook's world coordinates, while the rest are for internal sync and should not be relied on or modified by packs.
