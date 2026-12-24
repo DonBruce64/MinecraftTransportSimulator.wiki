@@ -437,7 +437,7 @@ These variables are used on bullets.  Mainly for spawning hit particles.
 
 
 ## Grapples
-All 21 modifiable settings from the [[`grapple` section|Pack Making JSON Parts#Grapples]] (`range`, `hookSpeed`, `reelSpeed`, `winchForce`, `breakForce`, `minLength`, `idleLength`, `maxAimAngleHorizontal`, `maxAimAngleVertical`, `aimStartPitch`, `aimStartYaw`, `hookDamage`, `isFixed`, `disableBlockAttach`, `disableEntityAttach`, `disableVehicleAttach`, `disableMantle`, `disableClimb`, `loseHookOnSnap`, `snapCooldown`, and `cutToolDamage`) are also exposed as variables (booleans read as 1 for true and 0 for false).
+All 21 modifiable settings from the [[grapple section|Pack Making JSON Parts#Grapples]] (`range`, `hookSpeed`, `reelSpeed`, `winchForce`, `breakForce`, `minLength`, `idleLength`, `maxAimAngleHorizontal`, `maxAimAngleVertical`, `aimStartPitch`, `aimStartYaw`, `hookDamage`, `isFixed`, `disableBlockAttach`, `disableEntityAttach`, `disableVehicleAttach`, `disableMantle`, `disableClimb`, `loseHookOnSnap`, `snapCooldown`, and `cutToolDamage`) are also exposed as variables (booleans read as 1 for true and 0 for false).
 
 ### Binary Variables
 |Variable|Value|Note|
