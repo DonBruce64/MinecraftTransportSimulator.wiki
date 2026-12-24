@@ -323,6 +323,225 @@ test n stuff
 </details>
 
 <details>
+  <summary>Grapple Template</summary>
+
+  ```json
+{
+  "generic": {
+    "type": "grapple_winch",
+    "width": 0.375,
+    "height": 0.25,
+    "mass": 40
+  },
+  "grapple": {
+    "range": 100,
+    "hookSpeed": 80,
+    "reelSpeed": 5,
+    "minLength": 0.5,
+    // Must match the centerPoint of the launcher body's yaw/pitch rotations below
+    "grapplePivotPoint": [0.0, -0.125, -0.5],
+    "cutToolDamage": 30
+  },
+  "customKeybinds": [
+    {
+      "name": "Grapple (Fire/Release)",
+      "keyIndex": 3,
+      "action": {
+        "action": "toggle",
+        "variable": "grapple_fire"
+      }
+    },
+    {
+      "name": "Winch In (Hold)",
+      "keyIndex": 4,
+      "action": {
+        "action": "button",
+        "variable": "grapple_reel",
+        "value": 1.0
+      }
+    },
+    {
+      "name": "Winch Out (Hold)",
+      "keyIndex": 5,
+      "action": {
+        "action": "button",
+        "variable": "grapple_slack",
+        "value": 1.0
+      }
+    }
+  ],
+  "definitions": [
+    {
+      "subName": "",
+      "name": "Sample Grapple Winch",
+      "extraMaterialLists": [
+        []
+      ]
+    }
+  ],
+  "rendering": {
+    "animatedObjects": [
+      {
+        "objectName": "launcher_housing",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "grapple_body_yaw",
+            "centerPoint": [0.0, -0.125, -0.5],
+            "axis": [0.0, 1.0, 0.0]
+          },
+          {
+            "animationType": "rotation",
+            "variable": "grapple_body_pitch",
+            "centerPoint": [0.0, -0.125, -0.5],
+            "axis": [1.0, 0.0, 0.0]
+          }
+        ]
+      },
+      {
+        // Model cable 1 block long along +Z from [0, 0, 0] (the barrel tip)
+        "objectName": "grapple_cable",
+        "applyAfter": "launcher_housing",
+        "animations": [
+          {
+            "animationType": "visibility",
+            "variable": "grapple_line_out",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "rotation",
+            "variable": "grapple_line_yaw",
+            "centerPoint": [0.0, 0.0, 0.0],
+            "axis": [0.0, 1.0, 0.0]
+          },
+          {
+            "animationType": "rotation",
+            "variable": "grapple_line_pitch",
+            "centerPoint": [0.0, 0.0, 0.0],
+            "axis": [1.0, 0.0, 0.0]
+          },
+          {
+            "animationType": "scaling",
+            "variable": "grapple_length",
+            "centerPoint": [0.0, 0.0, 0.0],
+            "axis": [0.0, 0.0, 1.0]
+          }
+        ]
+      },
+      {
+        // Model hook at [0, 0, 0] (the barrel tip)
+        "objectName": "grapple_hook",
+        "applyAfter": "launcher_housing",
+        "animations": [
+          {
+            "animationType": "rotation",
+            "variable": "grapple_line_yaw",
+            "centerPoint": [0.0, 0.0, 0.0],
+            "axis": [0.0, 1.0, 0.0]
+          },
+          {
+            "animationType": "rotation",
+            "variable": "grapple_line_pitch",
+            "centerPoint": [0.0, 0.0, 0.0],
+            "axis": [1.0, 0.0, 0.0]
+          },
+          {
+            "animationType": "translation",
+            "variable": "grapple_length",
+            "axis": [0.0, 0.0, 1.0]
+          }
+        ]
+      }
+    ],
+    "sounds": [
+      {
+        "name": "examplepack:grapple_launch",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "grapple_line_out",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "maxDistance": 32.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "examplepack:grapple_winch_reel",
+        "looping": true,
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "grapple_reel",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          },
+          {
+            "animationType": "visibility",
+            "variable": "grapple_attached",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "maxDistance": 24.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "examplepack:grapple_line_snap",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "grapple_snapped",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "maxDistance": 48.0,
+        "maxDistanceVolume": 0.0
+      },
+      {
+        "name": "examplepack:grapple_line_cut",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "grapple_cut",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "maxDistance": 48.0,
+        "maxDistanceVolume": 0.0
+      }
+    ],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "Sample Grapple Winch",
+    "health": 40,
+    "materialLists": [
+      [
+        "minecraft:iron_ingot:4",
+        "minecraft:string:16",
+        "minecraft:tripwire_hook:1",
+        "minecraft:piston:1"
+      ]
+    ]
+  }
+}
+```
+</details>
+
+<details>
   <summary>Seat Template</summary>
   
   ```json
