@@ -323,6 +323,136 @@ test n stuff
 </details>
 
 <details>
+  <summary>Seat Template</summary>
+  
+  ```json
+{
+  "generic": {
+    "type": "seat",
+    "forwardsDamageMultiplier": 1.0,
+    "mass": 10,
+    "movementAnimations": []
+  },
+  "seat": {},
+  "definitions": [
+    {
+      "subName": "",
+      "name": "Sample Seat",
+      "extraMaterialLists": [
+        [
+        ]
+      ]
+    }
+  ],
+  "rendering": {
+    "lightObjects": [],
+    "animatedObjects": [],
+    "sounds": [
+      //Plays a Place sound when placing the seat / part
+      {
+        "name": "mtsofficialpack:placesound/seat_place0",
+        "soundVariations": [
+        	"mtsofficialpack:placesound/seat_place0",
+        	"mtsofficialpack:placesound/seat_place1",
+        	"mtsofficialpack:placesound/seat_place2"
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "part_added_vehicle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "maxDistance": 24.0,
+        "maxDistanceVolume": 0.0
+      },
+      //Plays a Remove sound when removing the seat / part
+      {
+        "name": "mtsofficialpack:placesound/engine_remove0",
+        "soundVariations": [
+        	"mtsofficialpack:placesound/engine_remove0",
+        	"mtsofficialpack:placesound/engine_remove1",
+        	"mtsofficialpack:placesound/engine_remove2"
+        ],
+        "activeAnimations": [
+        {
+            "animationType": "visibility",
+            "variable": "part_removed_vehicle",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 1.0,
+        "maxDistance": 16.0,
+        "maxDistanceVolume": 0.0
+      },
+      // Sitting down plays a seatbelt sound
+      {
+        "name": "mtsofficialpack:bucklein",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "seat_occupied",
+            "clampMin": 1.0,
+            "clampMax": 1.0
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 10.0,
+        "maxDistanceVolume": 0.0
+      },
+      // Getting up plays a seatbelt opening sound
+      {
+        "name": "mtsofficialpack:buckleout",
+        "activeAnimations": [
+          {
+            "animationType": "visibility",
+            "variable": "seat_occupied"
+          }
+        ],
+        "minDistance": 0.0,
+        "minDistanceVolume": 0.0,
+        "middleDistance": 0.0,
+        "middleDistanceVolume": 0.0,
+        "maxDistance": 10.0,
+        "maxDistanceVolume": 0.0
+      }
+    ],
+    "particles": [],
+    "modelType": "obj"
+  },
+  "general": {
+    "name": "Sample Seat",
+    "description": "Lorem ipsum dollar seat amethyst",
+    "materialLists": [
+      [
+        "mts:mtsofficialpack.plating:2",
+	"mts:mtsofficialpack.metaltube:2"
+      ]
+    ],
+    "radarWidth": 0.0,
+    "radarRange": 0.0
+  }
+}
+```
+</details>
+
+<details>
+  <summary>Gun Template 🚧</summary>
+  
+  ```
+
+```
+</details>
+
+<details>
   <summary>Grapple Template</summary>
 
   ```json
@@ -538,136 +668,6 @@ test n stuff
     ]
   }
 }
-```
-</details>
-
-<details>
-  <summary>Seat Template</summary>
-  
-  ```json
-{
-  "generic": {
-    "type": "seat",
-    "forwardsDamageMultiplier": 1.0,
-    "mass": 10,
-    "movementAnimations": []
-  },
-  "seat": {},
-  "definitions": [
-    {
-      "subName": "",
-      "name": "Sample Seat",
-      "extraMaterialLists": [
-        [
-        ]
-      ]
-    }
-  ],
-  "rendering": {
-    "lightObjects": [],
-    "animatedObjects": [],
-    "sounds": [
-      //Plays a Place sound when placing the seat / part
-      {
-        "name": "mtsofficialpack:placesound/seat_place0",
-        "soundVariations": [
-        	"mtsofficialpack:placesound/seat_place0",
-        	"mtsofficialpack:placesound/seat_place1",
-        	"mtsofficialpack:placesound/seat_place2"
-        ],
-        "activeAnimations": [
-        {
-            "animationType": "visibility",
-            "variable": "part_added_vehicle",
-            "clampMin": 1.0,
-            "clampMax": 1.0
-          }
-        ],
-        "minDistance": 0.0,
-        "minDistanceVolume": 1.0,
-        "maxDistance": 24.0,
-        "maxDistanceVolume": 0.0
-      },
-      //Plays a Remove sound when removing the seat / part
-      {
-        "name": "mtsofficialpack:placesound/engine_remove0",
-        "soundVariations": [
-        	"mtsofficialpack:placesound/engine_remove0",
-        	"mtsofficialpack:placesound/engine_remove1",
-        	"mtsofficialpack:placesound/engine_remove2"
-        ],
-        "activeAnimations": [
-        {
-            "animationType": "visibility",
-            "variable": "part_removed_vehicle",
-            "clampMin": 1.0,
-            "clampMax": 1.0
-          }
-        ],
-        "minDistance": 0.0,
-        "minDistanceVolume": 1.0,
-        "maxDistance": 16.0,
-        "maxDistanceVolume": 0.0
-      },
-      // Sitting down plays a seatbelt sound
-      {
-        "name": "mtsofficialpack:bucklein",
-        "activeAnimations": [
-          {
-            "animationType": "visibility",
-            "variable": "seat_occupied",
-            "clampMin": 1.0,
-            "clampMax": 1.0
-          }
-        ],
-        "minDistance": 0.0,
-        "minDistanceVolume": 0.0,
-        "middleDistance": 0.0,
-        "middleDistanceVolume": 0.0,
-        "maxDistance": 10.0,
-        "maxDistanceVolume": 0.0
-      },
-      // Getting up plays a seatbelt opening sound
-      {
-        "name": "mtsofficialpack:buckleout",
-        "activeAnimations": [
-          {
-            "animationType": "visibility",
-            "variable": "seat_occupied"
-          }
-        ],
-        "minDistance": 0.0,
-        "minDistanceVolume": 0.0,
-        "middleDistance": 0.0,
-        "middleDistanceVolume": 0.0,
-        "maxDistance": 10.0,
-        "maxDistanceVolume": 0.0
-      }
-    ],
-    "particles": [],
-    "modelType": "obj"
-  },
-  "general": {
-    "name": "Sample Seat",
-    "description": "Lorem ipsum dollar seat amethyst",
-    "materialLists": [
-      [
-        "mts:mtsofficialpack.plating:2",
-	"mts:mtsofficialpack.metaltube:2"
-      ]
-    ],
-    "radarWidth": 0.0,
-    "radarRange": 0.0
-  }
-}
-```
-</details>
-
-<details>
-  <summary>Gun Template 🚧</summary>
-  
-  ```
-
 ```
 </details>
 
