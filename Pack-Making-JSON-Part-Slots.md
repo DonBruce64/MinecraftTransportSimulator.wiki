@@ -76,12 +76,9 @@ Some default markers are in the base mod and can be set for any part slot via `m
 | `part_marker_star` | <img width="100" src="https://github.com/user-attachments/assets/c8b34b9c-c81d-4107-8b9d-a1202ee110fe" /> | `part_marker_headlight`| <img width="100" src="https://github.com/user-attachments/assets/d635f586-c352-4e5d-9cee-1b13d19121ee" /> |
 | `part_marker_steeringwheel` | <img width="100" src="https://github.com/user-attachments/assets/c9835cbf-faeb-4b14-8fd5-43cf677c1346" /> | `part_marker_exhaust`| <img width="100" src="https://github.com/user-attachments/assets/e3d8b7f5-109d-4ade-b732-670fc91a5e51" /> |
 | `part_marker_unavailable` | <img width="100" src="https://github.com/user-attachments/assets/004e1383-83c9-4104-8c62-3803c6038bf9" /> | `part_marker_scoop`| <img width="100" src="https://github.com/user-attachments/assets/78f6280a-f1d7-4a27-93e6-03e9ecc1f125" /> |
-| `part_marker_wheel` | <img width="100" src="https://github.com/user-attachments/assets/d9376e2b-869c-42c1-9156-3a6bee018fcf" /> | `part_marker_`| |
+| `part_marker_wheel` | <img width="100" src="https://github.com/user-attachments/assets/d9376e2b-869c-42c1-9156-3a6bee018fcf" /> | `part_marker_door`| <img width="100" src="https://github.com/user-attachments/assets/8282a603-9b4c-481c-983a-fd1b3dd8349d" /> |
 | `part_marker` | <img width="100" src="https://github.com/user-attachments/assets/06d27c77-721b-40df-86e4-602c00ba3a06" /> | `part_marker_`| |
 | `part_marker_barrel` | <img width="100" src="https://github.com/user-attachments/assets/165da9f9-e8b0-4fd4-8306-6e4cd21f91e4" /> | `part_marker_`| |
-
-
-
 
 
 
