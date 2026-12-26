@@ -59,6 +59,7 @@ The `parts` section is simply a list of part slot objects, and what parts can go
 | `lockingVariables` | A double-nested list of variables.  If this is set, then this part will be locked in place unless all variables in each of the sets is true (think of variables in a set being an OR condition, and each set being AND ed together). |
 | `constantValues` | Identical to the base json constantValues list, when defined here the part's internal constantValues list is appended with whatever is defined here. Useful if certain slots should activate specific internal features! A Quality UNU Addition! |
 
+Some default markers are in the base mod and can be set for any part slot via `markerIcon`.
 | Icon Name | Icon | Icon Name | Icon |
 |---|---|---|---|
 | `part_marker_bumper` | <img width="100" src="https://github.com/user-attachments/assets/0752a2e7-11df-4486-988d-a468b9a7572d" /> | `part_marker_mirror`| <img width="100" src="https://github.com/user-attachments/assets/17a04e20-4f8c-44f7-966a-f22726e84038" /> |
@@ -71,10 +72,10 @@ The `parts` section is simply a list of part slot objects, and what parts can go
 | `part_marker_propeller` | <img width="100" src="https://github.com/user-attachments/assets/c27664c1-f7e2-4b5e-97bf-e54696ddc939" /> | `part_marker_armor`| <img width="128" src="https://github.com/user-attachments/assets/2ef0c768-21e5-473e-9406-935d729faa13" /> |
 | `part_marker_remove` | <img width="100" src="https://github.com/user-attachments/assets/7e087268-402e-4662-ad42-74c7bd94a39b" /> | `part_marker_pontoon`| <img width="128" src="https://github.com/user-attachments/assets/2edf9113-33a8-4847-a96d-da0f54e6292c" /> |
 | `part_marker_salesign` | <img width="100" src="https://github.com/user-attachments/assets/babf66d3-c89a-47c1-bf99-084f4d8246b5" /> | `part_marker_skid`| <img width="128" src="https://github.com/user-attachments/assets/6b5d3c8a-7cc7-45db-8be1-62c57300d37a" /> |
-| `part_marker_seat` | <img width="100" src="https://github.com/user-attachments/assets/bc33bf4a-7681-4a59-8ab1-6aea8b85833f" /> | `part_marker_`| |
-| `part_marker_star` | <img width="100" src="https://github.com/user-attachments/assets/c8b34b9c-c81d-4107-8b9d-a1202ee110fe" /> | `part_marker_`| |
-| `part_marker_steeringwheel` | <img width="100" src="https://github.com/user-attachments/assets/c9835cbf-faeb-4b14-8fd5-43cf677c1346" /> | `part_marker_`| |
-| `part_marker_unavailable` | <img width="100" src="https://github.com/user-attachments/assets/004e1383-83c9-4104-8c62-3803c6038bf9" /> | `part_marker_`| |
+| `part_marker_seat` | <img width="100" src="https://github.com/user-attachments/assets/bc33bf4a-7681-4a59-8ab1-6aea8b85833f" /> | `part_marker_emerlt`| <img width="100" src="https://github.com/user-attachments/assets/7c3a71dc-c2a4-499f-99c1-bb3602ca2af7" /> |
+| `part_marker_star` | <img width="100" src="https://github.com/user-attachments/assets/c8b34b9c-c81d-4107-8b9d-a1202ee110fe" /> | `part_marker_headlight`| <img width="100" src="https://github.com/user-attachments/assets/d635f586-c352-4e5d-9cee-1b13d19121ee" /> |
+| `part_marker_steeringwheel` | <img width="100" src="https://github.com/user-attachments/assets/c9835cbf-faeb-4b14-8fd5-43cf677c1346" /> | `part_marker_exhaust`| <img width="100" src="https://github.com/user-attachments/assets/e3d8b7f5-109d-4ade-b732-670fc91a5e51" /> |
+| `part_marker_unavailable` | <img width="100" src="https://github.com/user-attachments/assets/004e1383-83c9-4104-8c62-3803c6038bf9" /> | `part_marker_scoop`| <img width="100" src="https://github.com/user-attachments/assets/78f6280a-f1d7-4a27-93e6-03e9ecc1f125" /> |
 | `part_marker_wheel` | <img width="100" src="https://github.com/user-attachments/assets/d9376e2b-869c-42c1-9156-3a6bee018fcf" /> | `part_marker_`| |
 | `part_marker` | <img width="100" src="https://github.com/user-attachments/assets/06d27c77-721b-40df-86e4-602c00ba3a06" /> | `part_marker_`| |
 | `part_marker_barrel` | <img width="100" src="https://github.com/user-attachments/assets/165da9f9-e8b0-4fd4-8306-6e4cd21f91e4" /> | `part_marker_`| |
@@ -91,6 +92,10 @@ The `parts` section is simply a list of part slot objects, and what parts can go
 
 
 
+<img width="128" height="128" alt="2026_12_26_0rx_Kleki-4" src="https://github.com/user-attachments/assets/7c3a71dc-c2a4-499f-99c1-bb3602ca2af7" />
+<img width="128" height="128" alt="2026_12_26_0rx_Kleki-3" src="https://github.com/user-attachments/assets/d635f586-c352-4e5d-9cee-1b13d19121ee" />
+<img width="128" height="128" alt="2026_12_26_0rx_Kleki-2" src="https://github.com/user-attachments/assets/e3d8b7f5-109d-4ade-b732-670fc91a5e51" />
+<img width="128" height="128" alt="2026_12_26_0rx_Kleki" src="https://github.com/user-attachments/assets/78f6280a-f1d7-4a27-93e6-03e9ecc1f125" />
 
 
 
